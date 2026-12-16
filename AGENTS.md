@@ -1,0 +1,3 @@
+- Never run model inference or download weights locally.
+- Do not touch unrelated directories under `/data0/liyanlei/` or kill other users' GPU processes.
+- Use published baselines only; do not create custom attacks.

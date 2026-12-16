@@ -1,0 +1,478 @@
+[
+  {
+    "caption": 642466,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "94d254828a69a2a679be5c2a6c7452e596e47fc9e078097f10bf11ef7bf60985",
+    "uid": 36090
+  },
+  {
+    "caption": 472993,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "576f38a3d1aad584bed7e6660372f44d0afda82492b84d639901916eefc63d15",
+    "uid": 420377
+  },
+  {
+    "caption": 50435,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "7c598fd0f82a42dfb53d93459ec14c5b9360efa90838793a22be5f4e3179dbf6",
+    "uid": 517068
+  },
+  {
+    "caption": 266737,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "c6b21165e119113cac40d3aebbb8ab585eb59f6d196c3607f3cef017cb014593",
+    "uid": 105936
+  },
+  {
+    "caption": 170467,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "5587c185373357f9ba10391a55cc58b8c2fa3143e70d7002a5cb9ce514b94f19",
+    "uid": 410797
+  },
+  {
+    "caption": 631688,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "413900b1768a57bb2d69492268a16569c5aedf9c04d8866e6b650f670742b7a8",
+    "uid": 249839
+  },
+  {
+    "caption": 704298,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "ebff9b7b4c34c968aef47ad6890eb70ef4265f12f3b7da1afadc0e95a44458f3",
+    "uid": 514
+  },
+  {
+    "caption": 564738,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "5e694d39ee6c949fad505684754ee99770a2f2a343d65addc86dd38f1b2756e4",
+    "uid": 360826
+  },
+  {
+    "caption": 754570,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "9f813aa5fc29117a2f853ccbc4224ba456ba1cdeac266234ee5a588dfd369c5e",
+    "uid": 209755
+  },
+  {
+    "caption": 510004,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "12747e5311aa4d820fb9ad3c2ff80dd27d5a4b960c57321c8fd93da877f447b8",
+    "uid": 425041
+  },
+  {
+    "caption": 229589,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "2cdf9854339e556d3997a6a9ee08cc590422f10809b508d29f5a6aa8bc0537bb",
+    "uid": 404943
+  },
+  {
+    "caption": 805437,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "cb15aaed4b91be7e8528b1ecdac6eaadf8f126d5154f36ed588678d208b900d2",
+    "uid": 267372
+  },
+  {
+    "caption": 574279,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "78dae1665399a7c4df9f14d0b738b5275d3791458c7e9791deec349f1d07c986",
+    "uid": 361212
+  },
+  {
+    "caption": 377969,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "640bf99b4986b313688d1b412e7173a33c289eafd586af3026d6e362369512b3",
+    "uid": 448863
+  },
+  {
+    "caption": 199363,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "e65d06904a3f87eaf38027d7044b9bb6fc41f307f7e5d2de661daa4f36d495f4",
+    "uid": 160974
+  },
+  {
+    "caption": 432731,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "4cbd7929ad47c0997134fc00b2ff2103a15bd1e58c9d2756c11d26d7cf1fbbaa",
+    "uid": 116380
+  },
+  {
+    "caption": 523795,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "695bd83237457456842a759a1cf1fb3848596bedb2c0893a3aef719af21fe815",
+    "uid": 252292
+  },
+  {
+    "caption": 157854,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "9f2d66278e5ca037e94ff100de88bc747111735aaa5beaf132d158bbdc019146",
+    "uid": 478868
+  },
+  {
+    "caption": 93325,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "b271d2ded295ad2cb938cd783550f3c39ce60225600185011fa1ebe094aff19a",
+    "uid": 555346
+  },
+  {
+    "caption": 401881,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "5973bf05f6f5f9d3ede45bac9b140ae05b1934c51873c79a152eed6714c42f6a",
+    "uid": 516119
+  },
+  {
+    "caption": 112770,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "3f80902ca7406dc9a5536ada0063b22332ccbdffc74b06cf60dfba37b23d4cc2",
+    "uid": 155323
+  },
+  {
+    "caption": 1726,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "55ea63a0f9ff5aaf232d9f84785dbb0730d803a3fbb7b2064d02b98c59235fa8",
+    "uid": 186794
+  },
+  {
+    "caption": 341073,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "60a4b8ac04f7836e3a95236ddc4288c4535a027982ba80a7cc29bf0c147fd0dc",
+    "uid": 300499
+  },
+  {
+    "caption": 345232,
+    "dataset": "COCO",
+    "group": "calibration",
+    "sha256": "60df07384ae73f6369132aed42b6db75bea4dc5ef85aa28f19ed791966d441cd",
+    "uid": 303670
+  },
+  {
+    "caption": 619925,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "49c0f61d595fb6b28e8e347c13992e1d0ef16899b321c55675289c72bfe75b81",
+    "uid": 280490
+  },
+  {
+    "caption": 509439,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "5698292b1a523f8d8fab7ccde766d7497195862172a1ccdb8041e5ac4cf87aca",
+    "uid": 346521
+  },
+  {
+    "caption": 761608,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "949385ddb8c43da1eec42e06ccbb7461305920c6c2a60820df861c803d31cef8",
+    "uid": 347023
+  },
+  {
+    "caption": 651356,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "25cd09aff443d73f3e806e97e59740d413f35f1f49a8f91d94403ab7855959a5",
+    "uid": 111409
+  },
+  {
+    "caption": 265436,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "02e40db5863064d9f3dbc72be52c6611a7a8318ee6be67c656bb9b980aae051b",
+    "uid": 530998
+  },
+  {
+    "caption": 197072,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "bb7b19bcb0543415591580d1e3f6fad4cb838140c31ea40c965958e42f999e18",
+    "uid": 447243
+  },
+  {
+    "caption": 136644,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "ecccfdb91056c7418d24fa3593475dfccf2cab2f59cdbccc159a259e6d51f45c",
+    "uid": 412373
+  },
+  {
+    "caption": 147693,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "d758a21015e2b6ff4ae1118e42e8c183c4a0ac6ecdf360ac704dc1c668db87fd",
+    "uid": 8787
+  },
+  {
+    "caption": 145483,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "ccce21f8e1041dc56666d1ad08c328baf5e515b4b55306afabbdf9aa58aa0ce7",
+    "uid": 531967
+  },
+  {
+    "caption": 760298,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "85960dbe3d462deb2d7a79991c3f4382cf0dc58f1ddcad49fb12482f54b399ec",
+    "uid": 268254
+  },
+  {
+    "caption": 167641,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "5035b36d0a4d86d695aec1f104f9460989d699f6e4b958ee5338175fba5d992f",
+    "uid": 165401
+  },
+  {
+    "caption": 482806,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "44bd3bf9e4d7d06b268f59c1139f74756c1fd18f2039dcde57a0797226e3f210",
+    "uid": 318562
+  },
+  {
+    "caption": 516086,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "68a42403028f7460001ef405c070114e43c88cd36c291c1077dd80cf30c16fd7",
+    "uid": 287341
+  },
+  {
+    "caption": 398273,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "f15f51d493f8f06645ba80ad57f512a52d6868f8be86a7f94189dc87023d2e51",
+    "uid": 144349
+  },
+  {
+    "caption": 566698,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "39e425b2580d49782c51c58ccd4bd10a0c2ad07e0ffd64771bb58e1d79ef0215",
+    "uid": 246612
+  },
+  {
+    "caption": 608385,
+    "dataset": "COCO",
+    "group": "test",
+    "sha256": "fd563675b50c77777758000a648843b5b4c8138794865b36ac9edbcc3b85c7c2",
+    "uid": 566145
+  },
+  {
+    "caption": 512678,
+    "dataset": "COCO",
+    "group": "diagnostic",
+    "sha256": "c55920cbdb5cce8c9e78b70af2d76f4a4a1d93860607027fecff13d078482822",
+    "uid": 237511
+  },
+  {
+    "caption": 539665,
+    "dataset": "COCO",
+    "group": "diagnostic",
+    "sha256": "4fa8396b46a121380a88f50af60adbd363895ab011d6c8301b1ec44baa720e1f",
+    "uid": 261596
+  },
+  {
+    "caption": 402479,
+    "dataset": "COCO",
+    "group": "diagnostic",
+    "sha256": "993cd1afdfc79f6aeea5ecab0bccf22f2a6601107c59a53caf452b648641e055",
+    "uid": 228181
+  },
+  {
+    "caption": 40487,
+    "dataset": "COCO",
+    "group": "diagnostic",
+    "sha256": "97f6e13d3530283bcfeba070760f90b2e9045b852993c2ebaabf99e8fc5a5a18",
+    "uid": 54464
+  },
+  {
+    "caption": null,
+    "dataset": "SDP",
+    "group": "diagnostic",
+    "sha256": "17f0efcc15f284715e43db7f2b7625968082fc7e14c889b697ac52b851cde734",
+    "uid": 160
+  },
+  {
+    "caption": null,
+    "dataset": "COCO",
+    "group": "diagnostic",
+    "sha256": "0ed813eff08712e39c7e1ae72ef7127f6ac9bfdb323eff0ce5b93fa93d886437",
+    "uid": 64
+  },
+  {
+    "caption": 710246,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "b2725f2aa15da3fc264895d97a10fec33e02bc5ff4c5c459bc4ae3dfce8e3c85",
+    "uid": 531912
+  },
+  {
+    "caption": 509815,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "cea37b044195526af885a76ef0f9c22c66f7cabce424983be4df90619ec56fe1",
+    "uid": 26304
+  },
+  {
+    "caption": 220379,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "56ee7d62e5d434b7b559dc3f48e2336a79d4cfbf1950939fe5822d47cbb68cd0",
+    "uid": 194876
+  },
+  {
+    "caption": 775088,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "c2709d5bc831bdc7fa2b59615ad1fdd3fd0dfd962eabdb29563abd999feaf952",
+    "uid": 379659
+  },
+  {
+    "caption": 99867,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "f6c9fcf5ba96c250fa10b3bdaba73876788b6f40b8c958e0ed8d0b88a8d68e44",
+    "uid": 33629
+  },
+  {
+    "caption": 147354,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "b3c775b13c00c496240801dcad09cccdeebb94397100f0f8baba377fc1b0f9c1",
+    "uid": 219966
+  },
+  {
+    "caption": 631317,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "3acbc784ae8e79cda7a2b4db6f192830a74a5db42e5cd4db11df1a79430a029e",
+    "uid": 92747
+  },
+  {
+    "caption": 704208,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "cf8458deb582a4d7e6a93a879825a75351aeb861f5ab51e89f277962f6d3d032",
+    "uid": 18917
+  },
+  {
+    "caption": 301187,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "51c6a79c3af0a25514bd016f06f6002314e834bd1f5d0d3059506861afcfd9b5",
+    "uid": 8457
+  },
+  {
+    "caption": 489574,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "4b96e64f6dc93dabb55d5bf397e493f14bea347736a17c81cfbd274f9246214e",
+    "uid": 175291
+  },
+  {
+    "caption": 693666,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "3d720cb45b70872c1f864e1e6270ef11f2e2be5d7e286b5a7dc611ccad6e3137",
+    "uid": 289276
+  },
+  {
+    "caption": 376894,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "1b74d653e18b6f0cf686525ab7892ef8c4a9dd4029da66e0b10e60485b74b1ce",
+    "uid": 493728
+  },
+  {
+    "caption": 99043,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "d7a4232bdcd5becc69b340a36d344c8f457d98c0acbfa418a4d1e4bee349ac8c",
+    "uid": 338850
+  },
+  {
+    "caption": 319952,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "56908417f59703174aa0cd54a66db98d965eb2934386ea02159c199fbdd66cca",
+    "uid": 20849
+  },
+  {
+    "caption": 633845,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "cfe24474e870781251a1cec937b790f441e59ed361d0dd29afd0e0f5627641b7",
+    "uid": 74456
+  },
+  {
+    "caption": 420234,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "a6845697ef9ecd1b3d091f51cf57a1fb8c5959395e3603d56dd52688c633ccd5",
+    "uid": 146819
+  },
+  {
+    "caption": 402343,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "99ff29bbf31a00b157be06b28215f7b039f5848098bcc89f62c1f8f73a1d8ad9",
+    "uid": 240418
+  },
+  {
+    "caption": 448190,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "76c9f2c3ef252f1bf43c4c3ee3122ccbaec82273df5710ff9387ed78e226358d",
+    "uid": 194200
+  },
+  {
+    "caption": 94853,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "7ef65ab62a8f94bda618605beb2e118c00491f7fc56679b30838c47ba0bd37e3",
+    "uid": 253479
+  },
+  {
+    "caption": 307266,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "1076dfd2f675d54a9784140f7f914cd582b1ef221f3e9d56fe8cb25011a761d9",
+    "uid": 311925
+  },
+  {
+    "caption": 47798,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "92565ff90755fc06e1cf748eab42667a74478da033b355f8a51b68d254bd0563",
+    "uid": 346161
+  },
+  {
+    "caption": 761658,
+    "dataset": "COCO",
+    "group": "alternate",
+    "sha256": "cfeddd81cd2134457933cc2cf1483970ff2afbb6feb4b735351a2018ec3dce7d",
+    "uid": 249145
+  }
+]

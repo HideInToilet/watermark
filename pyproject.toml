@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pilotbind"
+version = "0.1.0"
+description = "Blind verification of content-bound diffusion watermarks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<2", "scipy>=1.11,<1.16", "ldpc>=0.1.51,<3"]
+
+[project.scripts]
+pilotbind = "pilotbind.cli:main"
+
+[tool.setuptools]
+packages = ["pilotbind"]
+
+[tool.setuptools.package-data]
+pilotbind = ["policy.json"]
+
+[tool.ruff]
+line-length = 104
+target-version = "py310"
