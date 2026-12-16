@@ -1,4 +1,5 @@
 """Frozen split, reproducible paired issue seeds and asset checks for the SD 2.1 pilot."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +13,17 @@ SOURCE_HASH = "20b06538b6f77ac9a0c40ead7ce7447d8c41dad2e4a4251cce485c40f3f31407"
 NULL_HASH = "676fcc56df5836e9e70720a5d10b3312204cf7bc184be4c547e3dc7687d4e448"
 ARMS = ("main", "instance")
 CHUNKS = {"calibration": (8, 8, 8), "test": (4, 4, 4, 4), "diagnostic": (3, 3)}
-EDITS = ("jpeg70", "jpeg25", "blur3", "noise001", "noise005", "median7", "resize05", "bright2", "erasing25")
+EDITS = (
+    "jpeg70",
+    "jpeg25",
+    "blur3",
+    "noise001",
+    "noise005",
+    "median7",
+    "resize05",
+    "bright2",
+    "erasing25",
+)
 CAL = ("clean", "jpeg25", "blur3", "erasing25")
 REPROMPT = ("reprompt_sd21", "reprompt_sd15")
 PANEL = ("clean", *EDITS, "regen06", *REPROMPT)
@@ -26,8 +37,11 @@ def hash_bytes(b):
 
 
 def digest(doc):
-    return hash_bytes(json.dumps(doc, ensure_ascii=False, sort_keys=True, allow_nan=False,
-                                 separators=(",", ":")).encode())
+    return hash_bytes(
+        json.dumps(
+            doc, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":")
+        ).encode()
+    )
 
 
 def source_table():
@@ -85,6 +99,7 @@ def source_index(position):
 def transforms(im, kind, seed):
     """Benign image processing at the original 512-pixel resolution."""
     from io import BytesIO
+
     from PIL import Image, ImageEnhance, ImageFilter
 
     if kind == "clean":
@@ -96,21 +111,23 @@ def transforms(im, kind, seed):
         with Image.open(f) as saved:
             return saved.convert("RGB")
     if kind == "blur3":
-        return im.filter(ImageFilter.GaussianBlur(radius=3.))
+        return im.filter(ImageFilter.GaussianBlur(radius=3.0))
     if kind == "median7":
         return im.filter(ImageFilter.MedianFilter(size=7))
     if kind == "resize05":
-        return im.resize((256, 256), Image.Resampling.BICUBIC).resize((512, 512), Image.Resampling.BICUBIC)
+        return im.resize((256, 256), Image.Resampling.BICUBIC).resize(
+            (512, 512), Image.Resampling.BICUBIC
+        )
     if kind == "bright2":
-        return ImageEnhance.Brightness(im).enhance(2.)
+        return ImageEnhance.Brightness(im).enhance(2.0)
     rng = rng_for(seed)
     if kind in ("noise001", "noise005"):
-        x = np.asarray(im, dtype=np.float32) / 255.
-        delta = rng.normal(0., .01 if kind == "noise001" else .05, size=x.shape).astype(np.float32)
-        return Image.fromarray((np.clip(x + delta, 0., 1.) * 255.).round().astype(np.uint8))
+        x = np.asarray(im, dtype=np.float32) / 255.0
+        delta = rng.normal(0.0, 0.01 if kind == "noise001" else 0.05, size=x.shape).astype(np.float32)
+        return Image.fromarray((np.clip(x + delta, 0.0, 1.0) * 255.0).round().astype(np.uint8))
     if kind == "erasing25":
         x, y = rng.integers(0, 257, size=2).tolist()
         out = im.copy()
-        out.paste((0, 0, 0), (x, y, x+256, y+256))
+        out.paste((0, 0, 0), (x, y, x + 256, y + 256))
         return out
     raise ValueError("Unknown edit")

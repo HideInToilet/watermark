@@ -1,4 +1,5 @@
 """Unit-vector SSCD, DINOv2 and spatial luminance descriptors."""
+
 from __future__ import annotations
 
 import hashlib
@@ -28,7 +29,7 @@ def orthogonal(dimension: int, width: int, tag: str) -> np.ndarray:
     seed = int.from_bytes(hashlib.sha256(label.encode()).digest()[:16], "big")
     rng = np.random.default_rng(seed)
     q, r = np.linalg.qr(rng.standard_normal((dimension, width)), mode="reduced")
-    reduction = np.ascontiguousarray(q * np.where(np.diag(r) < 0., -1., 1.))
+    reduction = np.ascontiguousarray(q * np.where(np.diag(r) < 0.0, -1.0, 1.0))
     reduction.flags.writeable = False
     return reduction
 
@@ -47,14 +48,14 @@ def luminance(rgb: np.ndarray) -> np.ndarray:
     h, w, _ = image.shape
     if h % 16 or w % 16:
         raise ValueError("Resize spatial dimensions to multiples of 16 before binding")
-    y = image @ np.array([.299, .587, .114])
+    y = image @ np.array([0.299, 0.587, 0.114])
     boxes = y.reshape(16, h // 16, 16, w // 16).mean(axis=(1, 3))
     return unit(boxes.reshape(-1), center=True)
 
 
 def visual_bundle(sscd: np.ndarray, cls: np.ndarray, patches: np.ndarray, rgb: np.ndarray) -> dict:
     """DINOv2 giant at 224 pixels, without CLS or register tokens in patches."""
-    sscd, cls, patches = map(lambda v: np.asarray(v, np.float64), (sscd, cls, patches))
+    sscd, cls, patches = (np.asarray(v, np.float64) for v in (sscd, cls, patches))
     if sscd.shape != (512,) or cls.shape != (1536,) or patches.shape != (256, 1536):
         raise ValueError("Expected SSCD-512, DINOv2-giant CLS and 16 by 16 patch tokens")
     cells = patches.reshape(4, 4, 4, 4, 1536).mean(axis=(1, 3)).reshape(16, 1536)
@@ -72,5 +73,7 @@ def drift(raw: np.ndarray, purified: np.ndarray) -> dict:
     if x.shape != y.shape or x.ndim != 1:
         raise ValueError("PC requires two matching vectors")
     q = orthogonal(x.size, min(128, x.size), "pc_sscd")
-    return {"cos": float(1. - np.clip(x @ y, -1., 1.)),
-            "bits": int(np.count_nonzero((x @ q >= 0) != (y @ q >= 0)))}
+    return {
+        "cos": float(1.0 - np.clip(x @ y, -1.0, 1.0)),
+        "bits": int(np.count_nonzero((x @ q >= 0) != (y @ q >= 0))),
+    }

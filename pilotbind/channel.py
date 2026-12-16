@@ -1,10 +1,11 @@
 """Continuous spectral content binding and gain-aware readout in DCT coordinates."""
+
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
 import hmac
 import math
+from dataclasses import dataclass
 from types import MappingProxyType
 
 import numpy as np
@@ -14,7 +15,6 @@ from scipy.stats import rankdata
 from .carrier import dct_radial_grid, dct_to_latent
 from .descriptors import unit
 
-
 SIZE = 4 * 64 * 64
 RADIUS = dct_radial_grid()
 RADIUS.flags.writeable = False
@@ -23,14 +23,16 @@ SHELL = RADIUS >= 24
 BANDS = tuple(
     (name, (RADIUS >= lo) & (RADIUS < hi), strength)
     for name, lo, hi, strength in (
-        ("core", 0, 12, 0.0), ("low", 12, 24, .30),
-        ("middle", 24, 40, .45), ("high", 40, np.inf, .55)
+        ("core", 0, 12, 0.0),
+        ("low", 12, 24, 0.30),
+        ("middle", 24, 40, 0.45),
+        ("high", 40, np.inf, 0.55),
     )
 )
 GAMMA = sum(mask * strength for _, mask, strength in BANDS)
 GAMMA.flags.writeable = False
-WEIGHTS = MappingProxyType({"sscd": .35, "dinov2": .25, "local_grid": .2, "phys_lf": .2})
-INSTANCE = MappingProxyType({"sscd": 1.})
+WEIGHTS = MappingProxyType({"sscd": 0.35, "dinov2": 0.25, "local_grid": 0.2, "phys_lf": 0.2})
+INSTANCE = MappingProxyType({"sscd": 1.0})
 MIN_SIGNED_Z = 2.5
 
 
@@ -43,17 +45,17 @@ def _rng(secret: bytes, index: int, tag: str) -> np.random.Generator:
 
 
 def half_normal(g: np.ndarray) -> np.ndarray:
-    return ndtri(.5 * (1. + np.clip(ndtr(g), 1e-12, 1. - 1e-12)))
+    return ndtri(0.5 * (1.0 + np.clip(ndtr(g), 1e-12, 1.0 - 1e-12)))
 
 
 def _rank_alignment(x: np.ndarray, pilot: np.ndarray) -> float:
     ranks = rankdata(np.abs(x), method="average")
-    return float(ndtri((ranks - .5) / x.size) @ pilot / np.linalg.norm(pilot))
+    return float(ndtri((ranks - 0.5) / x.size) @ pilot / np.linalg.norm(pilot))
 
 
 def _sign_vector(x: np.ndarray) -> np.ndarray:
     x = np.asarray(x, np.float64)
-    if x.shape != (SIZE,) or not (np.abs(x) == 1.).all():
+    if x.shape != (SIZE,) or not (np.abs(x) == 1.0).all():
         raise ValueError("Expected a full binary sign vector")
     return x
 
@@ -74,8 +76,8 @@ class Band:
     @property
     def information(self) -> float:
         if not self.active:
-            return 0.
-        return self.n * (self.gain * self.gamma)**2 / self.residual
+            return 0.0
+        return self.n * (self.gain * self.gamma) ** 2 / self.residual
 
 
 @dataclass(frozen=True)
@@ -98,18 +100,19 @@ class Reading:
         term is essential away from zero cosine. See docs/theory.md.
         """
         weights = INSTANCE if self.instance_only else WEIGHTS
-        share = {"pooled": 1., **weights}
+        share = {"pooled": 1.0, **weights}
         if not self.instance_only:
-            share["cell"] = weights["local_grid"] / 16.
+            share["cell"] = weights["local_grid"] / 16.0
         alpha = share[channel]
         total = self.information
         if total <= 1e-6:
             return math.inf
         extra = sum(
-            b.information * (b.gamma * candidate)**2 / ((1. - b.gamma**2) * b.residual)
-            for b in self.bands.values() if b.active
+            b.information * (b.gamma * candidate) ** 2 / ((1.0 - b.gamma**2) * b.residual)
+            for b in self.bands.values()
+            if b.active
         )
-        return math.sqrt(1. / (alpha * total) + extra / total**2)
+        return math.sqrt(1.0 / (alpha * total) + extra / total**2)
 
 
 class Sketch:
@@ -148,7 +151,7 @@ class Sketch:
                 for j, cell in enumerate(feature):
                     g = self._matrix(f"{key}|cell{j:02d}", cell.size)
                     cells.append((g @ cell.astype(np.float32)).astype(np.float64))
-                x = np.sum(cells, axis=0) / 4.
+                x = np.sum(cells, axis=0) / 4.0
             else:
                 if feature.ndim != 1:
                     raise ValueError("Expected a global descriptor")
@@ -166,11 +169,17 @@ class Sketch:
 
     def embed(self, signs: np.ndarray, bundle: dict, *, instance_only: bool = False) -> np.ndarray:
         _, _, signal = self._project(bundle, INSTANCE if instance_only else WEIGHTS)
-        g = np.sqrt(1. - GAMMA**2) * self.pilot + GAMMA * signal
+        g = np.sqrt(1.0 - GAMMA**2) * self.pilot + GAMMA * signal
         return dct_to_latent(_sign_vector(signs) * half_normal(g)).astype(np.float32)
 
-    def observe(self, coefficients: np.ndarray, recovered_signs: np.ndarray, bundle: dict,
-                *, instance_only: bool = False) -> Reading:
+    def observe(
+        self,
+        coefficients: np.ndarray,
+        recovered_signs: np.ndarray,
+        bundle: dict,
+        *,
+        instance_only: bool = False,
+    ) -> Reading:
         """Read only after blind index recovery. Coefficients must be the full DCT endpoint."""
         w = np.asarray(coefficients, np.float64)
         if w.shape != (SIZE,) or not np.isfinite(w).all():
@@ -186,11 +195,12 @@ class Sketch:
             u = (signed - signed.mean()) / (signed.std() + 1e-12)
             pp = float(p @ p)
             beta = float(u @ p) / pp
-            gain = max(beta / math.sqrt(1. - gamma**2), 0.)
+            gain = max(beta / math.sqrt(1.0 - gamma**2), 0.0)
             residual = u - beta * p
             variance = max(float(np.mean(residual**2)), 1e-4)
-            band = Band(len(p), gamma, _rank_alignment(w[mask], p),
-                        beta * math.sqrt(pp), gain, variance)
+            band = Band(
+                len(p), gamma, _rank_alignment(w[mask], p), beta * math.sqrt(pp), gain, variance
+            )
             bands[name] = band
             if band.active:
                 operator[mask] = residual * (gain * gamma / variance)
@@ -203,5 +213,11 @@ class Sketch:
             scores = {k: float(operator @ h) / math.sqrt(weights[k]) for k, h in components.items()}
             scores["pooled"] = float(operator @ mix)
             grid = tuple(float(operator @ x) / math.sqrt(weights["local_grid"] / 16) for x in cells)
-        return Reading(scores, grid, bands, _rank_alignment(w, self.pilot),
-                       _rank_alignment(w[SHELL], self.pilot[SHELL]), instance_only)
+        return Reading(
+            scores,
+            grid,
+            bands,
+            _rank_alignment(w, self.pilot),
+            _rank_alignment(w[SHELL], self.pilot[SHELL]),
+            instance_only,
+        )

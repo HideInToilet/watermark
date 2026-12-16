@@ -133,7 +133,7 @@ def calibration(folder=ARCHIVE, pin=PIN):
     policy = {}
     for arm in ARMS:
         policy[arm] = Policy.load(folder / f"{arm}.json")
-        equivalent(fit(rows[arm], arm), policy[arm])
+        equivalent(fit(rows[arm], arm, escalation=pin != PIN), policy[arm])
     return rows, policy
 
 

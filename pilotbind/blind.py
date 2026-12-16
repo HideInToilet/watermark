@@ -1,30 +1,30 @@
 """Blind extraction from the query path and the verification key."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Optional
 
 import numpy as np
 
 from .carrier import BlindGSPP, latent_to_dct
 from .channel import Band, Reading, Sketch
 from .descriptors import drift
-from .trajectory import PathStats, STEPS, measure
+from .trajectory import STEPS, PathStats, measure
 
 
 @dataclass(frozen=True)
 class Observation:
     status: str
-    index: Optional[int] = None
-    reading: Optional[Reading] = None
-    path: Optional[PathStats] = None
-    pc: Optional[dict] = None
+    index: int | None = None
+    reading: Reading | None = None
+    path: PathStats | None = None
+    pc: dict | None = None
 
     def record(self) -> dict:
         return asdict(self)
 
     @classmethod
-    def parse(cls, item: dict) -> "Observation":
+    def parse(cls, item: dict) -> Observation:
         values = dict(item)
         if item.get("reading") is not None:
             obj = item["reading"]
@@ -45,8 +45,9 @@ class Reader:
         self._cache = cache
         self._last = None
 
-    def read(self, trace: dict[int, np.ndarray], descriptors: dict,
-             purified_sscd: np.ndarray) -> Observation:
+    def read(
+        self, trace: dict[int, np.ndarray], descriptors: dict, purified_sscd: np.ndarray
+    ) -> Observation:
         if set(trace) != set(STEPS) or any(
             np.shape(x) != (4, 64, 64) or not np.isfinite(x).all() for x in trace.values()
         ):

@@ -1,8 +1,9 @@
 """Key material and monotone, crash-safe issue numbers for one local issuer."""
-from contextlib import closing
+
 import os
-from pathlib import Path
 import sqlite3
+from contextlib import closing
+from pathlib import Path
 
 from .carrier import BlindGSPP
 
@@ -14,8 +15,10 @@ def create(path: Path) -> None:
     fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     os.close(fd)
     with closing(sqlite3.connect(path)) as db, db:
-        db.execute("CREATE TABLE issuer (id INTEGER PRIMARY KEY CHECK(id=1), "
-                   "seed BLOB NOT NULL CHECK(length(seed)=32), next_id INTEGER NOT NULL)")
+        db.execute(
+            "CREATE TABLE issuer (id INTEGER PRIMARY KEY CHECK(id=1), "
+            "seed BLOB NOT NULL CHECK(length(seed)=32), next_id INTEGER NOT NULL)"
+        )
         db.execute("INSERT INTO issuer VALUES (1,?,0)", (os.urandom(32),))
 
 
@@ -29,7 +32,7 @@ def _connect(path: Path, mode: str):
 
 def verifier_key(path: Path) -> BlindGSPP:
     with closing(_connect(path, "ro")) as db:
-        seed, = db.execute("SELECT seed FROM issuer WHERE id=1").fetchone()
+        (seed,) = db.execute("SELECT seed FROM issuer WHERE id=1").fetchone()
     return BlindGSPP.keygen("pilotbind-v1", seed)
 
 
@@ -37,8 +40,8 @@ def reserve(path: Path) -> int:
     """Commit first so a generation failure cannot cause reuse on retry."""
     with closing(_connect(path, "rw")) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        number, = db.execute("SELECT next_id FROM issuer WHERE id=1").fetchone()
+        (number,) = db.execute("SELECT next_id FROM issuer WHERE id=1").fetchone()
         if type(number) is not int or not 0 <= number < 2**32:
             raise OverflowError("Rotate the key before issuing further images")
-        db.execute("UPDATE issuer SET next_id=? WHERE id=1", (number+1,))
+        db.execute("UPDATE issuer SET next_id=? WHERE id=1", (number + 1,))
     return number

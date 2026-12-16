@@ -1,4 +1,5 @@
 """Command-line interface to the calibrated, four-channel method."""
+
 import argparse
 import json
 from pathlib import Path
@@ -34,6 +35,7 @@ def main(argv=None):
         result = {"index": index, "image": str(args.out)}
     else:
         from PIL import Image
+
         policy = Policy.load(Path(__file__).with_name("policy.json"))
         key = verifier_key(args.key)
         with Image.open(args.image) as im:

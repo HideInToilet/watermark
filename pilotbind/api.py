@@ -1,4 +1,5 @@
 """Image-level method. The verifier receives no prompt, issued image or expected index."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -22,9 +23,13 @@ class Verdict:
 
     def summary(self) -> dict:
         r = self.observation.reading
-        return {"verdict": self.decision.verdict, "reason": self.decision.reason,
-                "index": self.observation.index, "scores": r.scores if r else {},
-                "local_similarity": list(r.cells) if r else []}
+        return {
+            "verdict": self.decision.verdict,
+            "reason": self.decision.reason,
+            "index": self.observation.index,
+            "scores": r.scores if r else {},
+            "local_similarity": list(r.cells) if r else [],
+        }
 
 
 def issue(backend: Any, store: Path, prompt: str):

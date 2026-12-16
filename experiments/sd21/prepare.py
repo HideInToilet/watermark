@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .protocol import NULL_HASH, N_NULL, ROOT, hash_bytes, read_inputs, source_table
+from .protocol import N_NULL, NULL_HASH, ROOT, hash_bytes, read_inputs, source_table
 
 
 def prepare(captions, extras, table):

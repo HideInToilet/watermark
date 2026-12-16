@@ -1,8 +1,11 @@
 """Directional measurements on the same inversion used to recover the sign carrier."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 import numpy as np
+
 from .carrier import latent_to_dct
 from .channel import RADIUS, SIZE
 
@@ -67,13 +70,14 @@ def measure(trace: dict[int, np.ndarray], reference: np.ndarray) -> PathStats:
             end = xs[-1].reshape(-1)
             end = end / np.linalg.norm(end)
             u, v = xs[3].reshape(-1), k.reshape(-1)
-            u, v = u - (u @ end)*end, v - (v @ end)*end
-            den = np.linalg.norm(u)*np.linalg.norm(v)
+            u, v = u - (u @ end) * end, v - (v @ end) * end
+            den = np.linalg.norm(u) * np.linalg.norm(v)
             if not np.isfinite(den) or den <= 1e-10:
                 raise ValueError("Degenerate late alignment")
-            late.append(float(np.clip((u @ v) / den, -1., 1.)))
+            late.append(float(np.clip((u @ v) / den, -1.0, 1.0)))
     transfer, residual = np.array(transfer), np.array(residual)
     if not np.isfinite(transfer).all() or not np.isfinite(residual).all():
         raise ValueError("Non-finite path statistics")
-    return PathStats(tuple(transfer.ravel().tolist()), tuple(residual.ravel().tolist()),
-                     float(np.mean(late)))
+    return PathStats(
+        tuple(transfer.ravel().tolist()), tuple(residual.ravel().tolist()), float(np.mean(late))
+    )

@@ -10,7 +10,8 @@ from experiments.sd21.calibrate import cutoff, fit
 from experiments.sd21.prepare import prepare
 from experiments.sd21.protocol import ARMS, blocks, digest, hash_bytes, source_table
 from experiments.sd21.run import load_block, write_locked
-from pilotbind.decision import Policy
+from pilotbind.blind import Observation
+from pilotbind.decision import F, Policy, U, decide
 
 
 class TestProtocol(unittest.TestCase):
@@ -21,9 +22,9 @@ class TestProtocol(unittest.TestCase):
     def test_recalibration_and_package(self):
         for arm in ARMS:
             self.assertEqual(len(self.rows[arm]), 96)
-            equivalent(fit(self.rows[arm][::-1], arm), self.policy[arm])
+            equivalent(fit(self.rows[arm][::-1], arm, escalation=False), self.policy[arm])
         public = Policy.load(Path(__file__).resolve().parents[1] / "pilotbind" / "policy.json")
-        equivalent(public, self.policy["main"])
+        equivalent(public, fit(self.rows["main"], "main"))
         self.assertFalse(public.instance_only)
         self.assertTrue(self.policy["instance"].instance_only)
 
@@ -38,6 +39,20 @@ class TestProtocol(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 fit(altered, "main")
+
+    def test_content_escalation_preserves_acceptance(self):
+        for arm in ARMS:
+            policy = fit(self.rows[arm], arm)
+            count = 0
+            for r in self.rows[arm]:
+                obs = Observation.parse(r["observation"])
+                nominal = decide(obs, self.policy[arm])
+                revised = decide(obs, policy)
+                self.assertEqual(nominal.accepted, revised.accepted)
+                if nominal.verdict != revised.verdict:
+                    self.assertEqual((nominal.verdict, revised.verdict), (F, U))
+                    count += 1
+            self.assertEqual(count, 5 if arm == "main" else 0)
 
     def test_retention_exact(self):
         self.assertEqual(cutoff(list(range(20)), 0.95), 1.0)

@@ -2,17 +2,19 @@
 Standalone Blind GS++ Sign Layer (PRC 32-bit unique index + 256-bit stream-encrypted owner ID)
 with bit-exact fast uint64 GF(2) solver and orthonormal 2D-DCT utilities.
 """
+
 from __future__ import annotations
 
 import hashlib
 import math
 import os
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
 
 import numpy as np
 from scipy.fft import dctn, idctn
 from scipy.sparse import csr_matrix
 from scipy.special import binom, erf
+
 
 # ---------------------------------------------------------------------------
 # Orthonormal 2D-DCT, Radial Grid & Haar-LL Geometry Utilities
@@ -48,7 +50,7 @@ def haar_ll_2x2(z_4x64x64: np.ndarray) -> np.ndarray:
 # ---------------------------------------------------------------------------
 # Bit-Exact Fast uint64 GF(2) Row-Reduction + Linear Solve (1 <= k <= 127)
 # ---------------------------------------------------------------------------
-def _pack_gf2_matrix(G_u8: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+def _pack_gf2_matrix(G_u8: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     n, k = G_u8.shape
     if not 1 <= k <= 127:
         raise ValueError("Expected between 1 and 127 GF(2) columns")
@@ -69,7 +71,7 @@ def gf2_row_reduce_and_solve_packed(
     hi_ord: np.ndarray,
     x_u8_ord: np.ndarray,
     k: int,
-) -> Optional[np.ndarray]:
+) -> np.ndarray | None:
     if not 1 <= k <= 127:
         raise ValueError("Expected between 1 and 127 GF(2) columns")
     lo_work = lo_ord.copy()
@@ -122,7 +124,7 @@ class BlindGSPP:
     GS_REPS = 32
     GS_RAW_THRESH = 4312  # Ideal independent-sign null only
 
-    def __init__(self, key_dict: Dict[str, Any]):
+    def __init__(self, key_dict: dict[str, Any]):
         self.G_u8 = np.ascontiguousarray(key_dict["G_u8"], dtype=np.uint8)
         self.G_lo, self.G_hi = _pack_gf2_matrix(self.G_u8)
         self.H = csr_matrix(
@@ -142,7 +144,9 @@ class BlindGSPP:
         self._otp_sign = 1.0 - 2.0 * self.otp_u8.astype(np.float64)
 
     @classmethod
-    def keygen(cls, key_id: str = "pilot_key_0", secret_entropy: Optional[bytes] = None, t: int = 3) -> "BlindGSPP":
+    def keygen(
+        cls, key_id: str = "pilot_key_0", secret_entropy: bytes | None = None, t: int = 3
+    ) -> BlindGSPP:
         if t != 3:
             raise ValueError("This carrier uses row weight 3")
         entropy = secret_entropy if secret_entropy is not None else os.urandom(32)
@@ -154,7 +158,7 @@ class BlindGSPP:
         n = cls.HALF
         secpar = int(np.log2(binom(n, t)))  # 36
         g = secpar
-        noise_rate = float(1.0 - 2.0 ** (-secpar / (g ** 2)))
+        noise_rate = float(1.0 - 2.0 ** (-secpar / (g**2)))
         k = cls.INDEX_BITS + g  # 68
         r = n - k - secpar  # 8088
 
@@ -178,7 +182,12 @@ class BlindGSPP:
 
         sk_c = hashlib.sha256(master_bytes + b"|sk_c").digest()
         k_prng = hashlib.sha256(master_bytes + b"|k_prng").digest()
-        owner_s = np.frombuffer(hashlib.shake_256(master_bytes + b"|owner_s").digest(cls.OWNER_BITS), dtype=np.uint8) & 1
+        owner_s = (
+            np.frombuffer(
+                hashlib.shake_256(master_bytes + b"|owner_s").digest(cls.OWNER_BITS), dtype=np.uint8
+            )
+            & 1
+        )
 
         key_dict = {
             "key_id": key_id,
@@ -210,10 +219,14 @@ class BlindGSPP:
         return int(val)
 
     def _gs_stream_bits(self, index_i: int) -> np.ndarray:
-        raw = hashlib.shake_256(b"gs++|stream|" + int(index_i).to_bytes(4, "big") + self.sk_c).digest(self.HALF)
+        raw = hashlib.shake_256(b"gs++|stream|" + int(index_i).to_bytes(4, "big") + self.sk_c).digest(
+            self.HALF
+        )
         return (np.frombuffer(raw, dtype=np.uint8) & 1).astype(np.uint8)
 
-    def encode_signs(self, index_i: int, rng: np.random.Generator) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def encode_signs(
+        self, index_i: int, rng: np.random.Generator
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         if type(index_i) is not int or not 0 <= index_i < 2**32:
             raise ValueError("Index outside the unsigned 32-bit space")
         idx_bits = self._index_to_bits(index_i)
@@ -229,7 +242,7 @@ class BlindGSPP:
         sigma_noiseless = np.concatenate([1.0 - 2.0 * c_clean, 1.0 - 2.0 * bits_2]).astype(np.float64)
         return sigma_written, sigma_noiseless, payload
 
-    def decode_blind(self, z_hat_1d: np.ndarray, default_var: float = 1.5) -> Dict[str, Any]:
+    def decode_blind(self, z_hat_1d: np.ndarray, default_var: float = 1.5) -> dict[str, Any]:
         if not math.isfinite(default_var) or default_var <= 0:
             raise ValueError("Expected positive decode variance")
         z = np.asarray(z_hat_1d, dtype=np.float64).reshape(-1)
@@ -266,7 +279,9 @@ class BlindGSPP:
         conf = 2.0 * np.abs(0.5 - bpd_probs)
         order = np.argsort(-conf, kind="mergesort")
 
-        rec_u8 = gf2_row_reduce_and_solve_packed(self.G_lo[order], self.G_hi[order], x_dec[order], self.k)
+        rec_u8 = gf2_row_reduce_and_solve_packed(
+            self.G_lo[order], self.G_hi[order], x_dec[order], self.k
+        )
         if rec_u8 is None:
             return {
                 "detected": False,
@@ -282,7 +297,9 @@ class BlindGSPP:
         obs_bits_2 = (z2 < 0.0).astype(np.uint8)
         dec_bits_2 = obs_bits_2 ^ stream_hat
         raw_match = int(np.sum(dec_bits_2 == self.owner_rep))
-        maj_bits = (dec_bits_2.reshape(self.GS_REPS, self.OWNER_BITS).sum(axis=0) > (self.GS_REPS // 2)).astype(np.uint8)
+        maj_bits = (
+            dec_bits_2.reshape(self.GS_REPS, self.OWNER_BITS).sum(axis=0) > (self.GS_REPS // 2)
+        ).astype(np.uint8)
         maj_match = int(np.sum(maj_bits == self.owner_s))
 
         if raw_match < self.GS_RAW_THRESH:
