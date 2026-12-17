@@ -1,6 +1,6 @@
 # Research provenance and limits
 
-PilotBind is an independent research implementation with a single packaged operating point. The issuer, reader, calibration logic and measurement replay are maintained here.
+PilotBind is an independent research implementation. This repository contains the [v2 issuer and reader](../pilotbind/recovery), the original v1 implementation, the calibration logic and the numeric evidence needed for offline replay.
 
 ## Implementation lineage
 

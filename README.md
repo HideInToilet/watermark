@@ -2,9 +2,22 @@
 
 `watermark` 是论文主方法的独立仓库。签发器给 SD 2.1 生成的图片写入编号与内容特征。验证器只需要**待检图和签发方密钥**，可以在缺少生成提示词、签发草图和预期编号的情况下验证。
 
-主方法固定使用 **SSCD、DINOv2 全局特征、DINOv2 局部特征和低频亮度**。用正常图片按编辑类型分组校准，最终只部署一套[固定参数](pilotbind/policy.json)。实际验图时无需提供编辑类型，也不需要其他研究仓库。
+## 主方法 PilotBind v2
 
-## 独立验证
+新图使用 [PilotBind v2](pilotbind/recovery/verified.py) 签发。每张图用同一个编号和同一帧做一次草图、四次内容更新，共生成五次。读取时从同一条反演轨迹恢复编号，再用分频带的导频估计核验 SSCD、DINOv2 全局与局部特征、低频亮度。只有返回 `Watermarked` 时，`authenticated_index` 才是通过认证的编号。
+
+| 使用场景 | 独立入口 |
+|---|---|
+| 查看 v2 配置，无需加载模型 | `python -m pilotbind.recovery info` |
+| 新图签发与验证 | `python -m pilotbind.recovery issue` 与 `verify` |
+| 读取已签发的 v1 图片 | `python -m pilotbind.recovery verify-v1`，沿用原签发密钥与 v1 内容阈值 |
+| 复现 v1 原始结果 | `python -m pilotbind` 与[原始参数](pilotbind/policy.json) |
+
+[滤波与编号恢复](docs/recovery.md) · [独立比较协议](experiments/frontier/protocol.md) · [开发数据复核表](evidence/frontier/development.csv)
+
+在参与开发的 96 个来源上，用 v2 重新签发后，高斯模糊和中值滤波各有 96/96 通过。已签发的 v1 图片经兼容入口读取时，两项分别有 85/96 与 90/96 通过。开发结果用于检验机制，统一比较另用 200 个新来源。
+
+## v1 独立验证
 
 | 验证问题 | 结果 |
 |---|---|
@@ -32,11 +45,11 @@
 
 仅恢复出编号不足以通过验证。论文中分别统计“改写图被放行”和“未能明确判伪”，也分别报告正常图被误判和无法确认的数量。
 
-## 为什么采用这套方法
+## v1 选型依据
 
 在[64 个来源的配对比较](docs/selection.md)中，四套配置只有它同时达到预定的原图通过、编辑通过和误报要求。它通过 62/64 张原图和 495/576 次正常编辑。384 次 Reprompt 中有 3 次被放行。选型结束后，固定签发方式、全部阈值与模型，另用 8 把新密钥、32 个新来源及 96 条替换提示词进行上面的独立验证。
 
-## 方法
+## v1 方法
 
 1. **签发。** 在正交 DCT 坐标中用符号承载随机编码的编号与归属信息。用同一编号的导频生成草图，把四项内容特征分频带写入幅值，再用同一提示词生成签发图。
 2. **盲解。** 用空提示词反演，从终点恢复编号与符号，用密钥重建导频和盲解模板。计算内容相似度及计入共享增益误差的标准误。
@@ -50,17 +63,18 @@
 
 ~~~sh
 python -m pip install -r requirements/cpu.txt
-python -m pilotbind info
+python -m pilotbind.recovery info
 python -m unittest discover -s tests -q
 python -m experiments.audit
+python -m experiments.frontier.development evidence/frontier
 ~~~
 
 图像签发和盲验仅在已配置离线资产的远程 Linux GPU 上运行。先按[复现指南](docs/reproduction.md)配置运行环境。新建私有密钥库后，后续签发沿用同一个库，避免复用编号。
 
 ~~~sh
-python -m pilotbind keygen --key private/issuer.sqlite
-python -m pilotbind issue --key private/issuer.sqlite --prompt "A blue ceramic bowl beside a window." --out runs/release.png
-python -m pilotbind verify --key private/issuer.sqlite --image runs/release.png
+python -m pilotbind.recovery keygen --key private/issuer.sqlite
+python -m pilotbind.recovery issue --key private/issuer.sqlite --prompt "A blue ceramic bowl beside a window." --out runs/release.png
+python -m pilotbind.recovery verify --key private/issuer.sqlite --image runs/release.png
 ~~~
 
 安装包只包含主方法和校准参数。实验使用可复现的公开随机流，不能用于真实签发。仓库保留观测记录、程序与数据指纹，不分发模型权重、数据集原图或签发密钥。结果限于所测系统和已发表的基本 Reprompt 流程，无法证明面向任意伪造方式的安全性。
