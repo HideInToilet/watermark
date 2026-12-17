@@ -14,7 +14,8 @@ from pilotbind.decision import Policy, content_thresholds
 from .decision_tables import EVIDENCE
 from .sd21.archive import HOME, require
 from .sd21.controls import DRAWS
-from .sd21.replay import as_csv, publish
+from .sd21.protocol import hash_bytes
+from .sd21.replay import as_csv, as_json, publish
 from .trajectory_tables import combine
 
 
@@ -56,7 +57,13 @@ def compare(audit, extra):
     samples = {k: pool(r["withdrawn"]) for k, r in audit["random"].items()}
     samples.update(extra["random"])
     for test, values in sorted(samples.items()):
-        yield {"test": test, **joint(values, exposure, cost)}
+        summary = {"test": test, **joint(values, exposure, cost)}
+        sample = np.asarray(values)
+        detected = sample[:, 3] > 0
+        burdens = sample[detected, :3].sum(axis=1)
+        histogram = np.bincount(burdens, minlength=1)
+        require(int(histogram.sum()) == summary["any"], "Unmatched cost counts")
+        yield summary, histogram.tolist()
 
 
 def explain(row, thresholds):
@@ -82,39 +89,65 @@ def explain(row, thresholds):
     }
 
 
+def panel_data(path, chosen, gates):
+    panel = path.name
+    hashes = {}
+
+    def verified(filename):
+        raw = (path / filename).read_bytes().replace(b"\r\n", b"\n")
+        hashes[filename] = hash_bytes(raw)
+        return json.loads(raw)
+
+    summary = verified("summary.json")
+    controls = verified("controls.json")
+    extra = verified("diagnostics.json")["profiles"][chosen]
+    require(chosen == summary["chosen"], "Inconsistent selected method")
+    audit = controls["profiles"][chosen] if panel == "selection" else controls["method"]
+    comparisons, histograms, cases = [], {}, []
+    for item, hist in compare(audit, extra):
+        comparisons.append({"panel": panel, **item})
+        histograms[item["test"]] = hist
+    records = path / "queries.csv"
+    hashes[records.name] = hash_bytes(records.read_bytes().replace(b"\r\n", b"\n"))
+    with records.open(encoding="utf8", newline="") as stream:
+        missed = [
+            r
+            for r in csv.DictReader(stream)
+            if r.get("profile", chosen) == chosen
+            and r["condition"].startswith("reprompt_")
+            and r["integrated"] == "W"
+        ]
+    require(
+        [(r["uid"], r["condition"]) for r in missed]
+        == [(str(r["uid"]), r["condition"]) for r in extra["misses"]],
+        "Inconsistent Reprompt identities or order",
+    )
+    bound = extra["monotone"]
+    limits = bound["per_miss_lower_bounds"] if bound else [None] * len(missed)
+    for row, cost in zip(missed, limits, strict=True):
+        cases.append({"panel": panel, **explain(row, gates), "minimum_benign_loss": cost})
+    return {
+        "profile": chosen,
+        "panel": panel,
+        "sources_sha256": hashes,
+        "accepted_benign": extra["accepted_benign"],
+        "minimum_joint_loss": bound["min_lost_if_all_rejected"] if bound else None,
+        "cases": cases,
+        "random": comparisons,
+        "loss_counts_given_detection": histograms,
+    }
+
+
 def compute(root=EVIDENCE):
     method = Policy.load(root / "selection/policy.json")
-    gates = content_thresholds(method)
-    comparisons, cases = [], []
     selection = json.loads((root / "selection/summary.json").read_bytes())
-    chosen = selection["chosen"]
-    for panel in ("selection", "holdout"):
-        path = root / panel
-        summary = json.loads((path / "summary.json").read_bytes())
-        controls = json.loads((path / "controls.json").read_bytes())
-        extra = json.loads((path / "diagnostics.json").read_bytes())["profiles"][chosen]
-        require(chosen == summary["chosen"], "Inconsistent selected method")
-        audit = controls["profiles"][chosen] if panel == "selection" else controls["method"]
-        comparisons.extend({"panel": panel, **r} for r in compare(audit, extra))
-        with (path / "queries.csv").open(encoding="utf8", newline="") as stream:
-            missed = [
-                r
-                for r in csv.DictReader(stream)
-                if r.get("profile", chosen) == chosen
-                and r["condition"].startswith("reprompt_")
-                and r["integrated"] == "W"
-            ]
-        require(
-            [(r["uid"], r["condition"]) for r in missed]
-            == [(str(r["uid"]), r["condition"]) for r in extra["misses"]],
-            "Inconsistent Reprompt identities or order",
-        )
-        if missed:
-            bound = extra["monotone"]
-            limits = bound["per_miss_lower_bounds"] if bound else [None] * len(missed)
-            for row, cost in zip(missed, limits, strict=True):
-                cases.append({"panel": panel, **explain(row, gates), "minimum_benign_loss": cost})
-    outputs = {"projection_cost.csv": as_csv(comparisons)}
+    panels = [
+        panel_data(root / panel, selection["chosen"], content_thresholds(method))
+        for panel in ("selection", "holdout")
+    ]
+    cases = [row for panel in panels for row in panel["cases"]]
+    comparisons = [row for panel in panels for row in panel["random"]]
+    outputs = {"projection_cost.csv": as_csv(comparisons), "mechanism.json": as_json(panels[0])}
     if cases:
         outputs["accepted_reprompts.csv"] = as_csv(cases)
     return outputs

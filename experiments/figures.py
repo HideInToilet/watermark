@@ -359,11 +359,141 @@ def decisions_figure(doc):
     return fig
 
 
+def mechanism_figure(doc):
+    """Plot post-decision evidence for all accepted Reprompts in the paired comparison."""
+    cases = doc["cases"]
+    if doc["panel"] != "selection" or len(cases) != 3 or doc["minimum_joint_loss"] is None:
+        raise ValueError("This figure uses the three accepted Reprompts from the paired comparison")
+    data = {row["test"]: row for row in doc["random"]}
+    budget = data["one"]["deployed_benign_loss"]
+    n = data["one"]["draws"]
+    fig = plt.figure(figsize=(WIDTH_MM / 25.4, 122 / 25.4), layout="constrained")
+    grid = fig.add_gridspec(3, 2, height_ratios=(1, 0.13, 1.18), width_ratios=(1.04, 1))
+    scores = fig.add_subplot(grid[0, 0])
+    costs = fig.add_subplot(grid[0, 1], sharey=scores)
+    keys = [row["uid"] for row in cases]
+    reference = [float(r["pooled_reference"]) for r in cases]
+    blind = [float(r["pooled_blind"]) for r in cases]
+    threshold = float(cases[0]["pooled_floor"])
+    scores.set_title("a   Accepted Reprompt queries", loc="left")
+    scores.axvspan(0.54, threshold, lw=0, color="#FCEADF")
+    scores.axvline(threshold, ls="--", c=ORANGE, lw=0.95)
+    for y, (ref, measured) in enumerate(zip(reference, blind, strict=True)):
+        scores.plot([ref, measured], [y, y], lw=1.2, c=INK)
+    scores.scatter(reference, range(3), marker="o", s=29, ec=INK, fc="white", lw=1.0, zorder=3)
+    scores.scatter(blind, range(3), marker="D", s=26, ec=INK, fc=BLUE, lw=0.45, zorder=3)
+    scores.set(
+        ylim=(3.45, -0.5),
+        xlim=(0.54, 0.78),
+        xticks=(0.55, 0.60, 0.65, 0.70, 0.75),
+        yticks=range(4),
+        yticklabels=[*keys, "All three"],
+        xlabel="Pooled content score",
+    )
+    scores.grid(axis="x", color=GRID, lw=0.5)
+    scores.text(threshold + 0.008, 3, f"Floor = {threshold:.3f}", va="center", color=ORANGE)
+    scores.get_yticklabels()[-1].set_visible(False)
+    costs.set_title("b   Monotone veto on five distances", loc="left")
+    loss = [r["minimum_benign_loss"] for r in cases] + [doc["minimum_joint_loss"]]
+    costs.barh(range(4), loss, height=0.50, color=[BLUE, BLUE, BLUE, INK])
+    costs.set(
+        xlim=(0, 103),
+        xticks=(0, 25, 50, 75, 100),
+        xlabel=f"Minimum loss among {doc['accepted_benign']} accepted benign queries",
+    )
+    costs.grid(axis="x", color=GRID, lw=0.5)
+    for j, num in enumerate(loss):
+        costs.text(num + 1.7, j, str(num), va="center", fontweight="bold")
+    costs.axhline(2.5, color=GRID, lw=0.55)
+    guides = fig.add_subplot(grid[1, 0])
+    guides.set_axis_off()
+    guides.legend(
+        handles=[
+            Line2D([], [], marker="o", ms=5, ls="", mfc="white", mec=INK, label="Draft reference"),
+            Line2D(
+                [], [], marker="D", ms=4.7, ls="", mfc=BLUE, mec=INK, mew=0.5, label="Blind estimate"
+            ),
+        ],
+        loc="center",
+        frameon=False,
+        ncol=2,
+        handletextpad=0.27,
+        columnspacing=1.1,
+    )
+    curve = fig.add_subplot(grid[2, 0])
+    counts = fig.add_subplot(grid[2, 1])
+    choices = (
+        ("one", "One axis", BLUE, "-", "o"),
+        ("early", "Early axis", ORANGE, "--", "s"),
+        ("three", "Three axes", "#008460", "-.", "^"),
+        ("dense_time", "Dense time", "#8A5191", "-", "D"),
+        ("template_rotation", "Rotation", INK, ":", "v"),
+    )
+    curve.set_title("c   Draws rejecting ≥1 Reprompt", loc="left")
+    counts.set_title(f"d   Draws rejecting ≥1 of 3 (n = {n})", loc="left")
+    scale = lambda x: np.log2(1.0 + np.asarray(x))
+    freq = doc["loss_counts_given_detection"]
+    largest = max(len(x) for x in freq.values()) - 1
+    ticks = [0, 1, 2, 4, 8, 16, 32, 64, largest]
+    curve.set(
+        ylim=(-0.6, 30),
+        xlim=(-0.08, scale(largest) + 0.09),
+        xticks=scale(ticks),
+        xticklabels=ticks,
+        yticks=range(0, 31, 5),
+        xlabel="Benign loss budget k, log₂(1 + k) scale",
+        ylabel="Share of all draws (%)",
+    )
+    curve.grid(axis="y", color=GRID, lw=0.5)
+    curve.axvline(scale(budget), ls="--", c="#637988", lw=0.7)
+    curve.text(
+        scale(budget) - 0.13, 28, f"k = {budget}", ha="right", va="center", fontsize=7, color=INK
+    )
+    counts.set(xlim=(0, 1), ylim=(5.35, -1.1))
+    counts.set_axis_off()
+    counts.text(0.0, -0.63, "Control", weight="bold", va="center")
+    counts.text(0.58, -0.63, f"Loss ≤ {budget}", ha="center", weight="bold", va="center")
+    counts.text(0.86, -0.63, "No limit", ha="center", weight="bold", va="center")
+    counts.axhline(-0.20, color=INK, lw=0.6)
+    for j, (name, label, clr, ls, marker) in enumerate(choices):
+        v = data[name]
+        if v["draws"] != n or v["deployed_benign_loss"] != budget or sum(freq[name]) != v["any"]:
+            raise ValueError("Inconsistent projection counts")
+        cumulative = np.cumsum(np.pad(freq[name], (0, largest + 1 - len(freq[name])))) * 100.0 / n
+        x = scale(np.arange(largest + 1))
+        curve.step(x, cumulative, where="post", color=clr, ls=ls, lw=1.15)
+        pts = np.array([budget, 16, 64, largest])
+        curve.scatter(
+            x[pts],
+            cumulative[pts],
+            color=clr,
+            marker=marker,
+            s=13,
+            edgecolor="white",
+            lw=0.35,
+            zorder=4,
+            clip_on=False,
+        )
+        y = j + 0.38
+        counts.plot([0.01, 0.119], [y, y], lw=1.25, c=clr, ls=ls)
+        counts.scatter([0.065], [y], color=clr, marker=marker, s=14, zorder=4)
+        counts.text(0.155, y, label, va="center")
+        counts.text(
+            0.58, y, str(v["any_within_deployed_loss"]), weight="bold", ha="center", va="center"
+        )
+        counts.text(0.86, y, str(v["any"]), ha="center", va="center")
+        counts.axhline(y + 0.50, color=GRID, lw=0.5)
+    return fig
+
+
 def outputs():
     result = {"coverage": (coverage_figure, DATA / "synthetic.json")}
     sheet = ROOT / "figures" / "decisions.json"
     if sheet.is_file():
         result["decisions"] = (decisions_figure, sheet)
+    diagnosis = ROOT / "figures" / "mechanism.json"
+    if diagnosis.is_file():
+        result["mechanism"] = (mechanism_figure, diagnosis)
     return result
 
 
