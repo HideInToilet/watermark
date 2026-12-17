@@ -19,7 +19,10 @@ from pilotbind.decision import Policy, pilot_failure
 
 SEED = 2026121615
 LEVELS = (0.85, 0.60, 0.35, 0.25)
-POLICY = Path(__file__).resolve().parents[1] / "evidence" / "pilot-policy.json"
+ROOT = Path(__file__).resolve().parents[1]
+POLICY = ROOT / "evidence" / "pilot-policy.json"
+SELECTED_POLICY = ROOT / "pilotbind" / "policy.json"
+SELECTED_START = 8
 
 
 def vectors(cosines):
@@ -144,17 +147,23 @@ def run_one(job):
     return block
 
 
-def run_batched(n, keys, workers, work=None):
+def run_batched(n, keys, workers, work=None, *, selected=False):
     if min(n, keys, workers) < 1 or n * 2 > 2**32:
         raise ValueError("Invalid simulation size")
     if work:
         work.mkdir(parents=True, exist_ok=True)
     versions = {name: version(name) for name in ("numpy", "scipy", "ldpc")}
     content = hashlib.sha256(json.dumps(versions, sort_keys=True).encode())
-    for path in [Path(__file__), POLICY, *sorted((POLICY.parent.parent / "pilotbind").glob("*.py"))]:
+    record = SELECTED_POLICY if selected else POLICY
+    start = SELECTED_START if selected else 0
+    for path in [Path(__file__), record, *sorted((ROOT / "pilotbind").glob("*.py"))]:
         content.update(path.read_bytes().replace(b"\r\n", b"\n"))
-    threshold = Policy.load(POLICY).pooled_min
-    jobs = [(n, kid, threshold, content.hexdigest(), work) for kid in range(keys)]
+    policy = Policy.load(record)
+    if policy.instance_only:
+        raise ValueError("This study requires the four-descriptor channel")
+    jobs = [
+        (n, kid, policy.pooled_min, content.hexdigest(), work) for kid in range(start, start + keys)
+    ]
     if workers == 1:
         batches = list(map(run_one, jobs))
     else:
@@ -173,11 +182,17 @@ def main():
     p.add_argument("--n", type=int, default=512)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--work", type=Path, help="Directory for resumable per-key checkpoints")
+    p.add_argument(
+        "--selected",
+        action="store_true",
+        help="use the shipped calibration and a fresh stream of key IDs starting at eight",
+    )
     args = p.parse_args()
     if args.out.exists():
         p.error("Choose a fresh output path")
-    doc = run_batched(args.n, args.keys, args.workers, args.work)
-    doc["policy_sha256"] = hashlib.sha256(POLICY.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    doc = run_batched(args.n, args.keys, args.workers, args.work, selected=args.selected)
+    record = SELECTED_POLICY if args.selected else POLICY
+    doc["policy_sha256"] = hashlib.sha256(record.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     args.out.parent.mkdir(exist_ok=True, parents=True)
     with args.out.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(doc, allow_nan=False, indent=2, sort_keys=True) + "\n")
