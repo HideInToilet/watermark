@@ -1,0 +1,7 @@
+# Paired fidelity check
+
+This supplementary analysis measures how much a release differs from its own draft. It cannot affect the [operating-point choice](protocol.md). Use every one of the 64 comparison sources and both carriers with their existing deterministic keys and prompts. Regenerate the paired drafts and releases within the frozen four-image blocks. Check the SHA-256 of every RGB buffer against the corresponding receipt, including both copies of each draft. A mismatch stops acquisition. Keep partial measurements separate if any pair cannot be reproduced.
+
+Report [LPIPS](https://arxiv.org/abs/1801.03924) with AlexNet, RGB mean squared error on $[0,1]$ and per-image PSNR in decibels. The LPIPS input is the RGB image scaled to $[-1,1]$, with no additional resizing. Each measurement compares the initial draft with the release at 512 pixels. Summaries include per-arm means and medians, a paired mean difference (four descriptors minus one) and the 2.5th and 97.5th percentiles over the same 50,000 whole-key resamples as the main comparison. An exact RGB match has unbounded PSNR, in which case the mean PSNR is omitted. A small paired distance cannot establish semantic accuracy, aesthetic quality, distributional fidelity or human preference.
+
+The supplementary dependency is `lpips==0.1.4` with two already staged files. [The acquisition module](quality.py) checks both hashes before loading the model and disables the Torch Hub download path. No evaluation image, network credential or private production material is stored with the measurements.
