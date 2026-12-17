@@ -50,7 +50,14 @@ def register(work, name):
     evidence["batches"] = digest(
         [load(score_file(work / "tune", name, i))["digest"] for i in range(0, 80, 4)]
     )
-    release = package(name, candidate, evidence)
+    if getattr(candidate, "response", None) is not None:
+        from .screen import choose
+
+        decision = choose(work)
+        if name != decision["selected"] or evidence["batches"] != decision["tune"][name]["batches"]:
+            raise ValueError("Proposed release differs from the paired tuning decision")
+        evidence["selection"] = digest(decision)
+    release = package(name, candidate, json.loads(json.dumps(evidence, allow_nan=False)))
     lock(work / "choice.json", release)
     lock(work / "policy.json", release["policy"])
     return release
