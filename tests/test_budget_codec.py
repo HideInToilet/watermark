@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from experiments.budget.profile import inputs
+from experiments.budget.profile import direct_scores, inputs
 from pilotbind.carrier import latent_to_dct
 from pilotbind.lite.backend import step_map
 from pilotbind.lite.codec import Reader, Recipe, decision, issue, scores
@@ -46,8 +46,11 @@ class TestCodec(unittest.TestCase):
             z = latent_to_dct(s.embed(signs, f)).ravel()
             ref = projected_scores(z, s, signs, f)
             fast = scores(z, s, signs, f, 1.0)
+            direct = direct_scores(z, s, signs, f)
+            self.assertEqual(set(direct), set(fast))
             for k, v in fast.items():
                 self.assertAlmostEqual(ref[k], v, places=11)
+                self.assertAlmostEqual(direct[k], v, places=11)
             bad = z.copy()
             bad[4] = np.nan
             with self.assertRaises(ValueError):

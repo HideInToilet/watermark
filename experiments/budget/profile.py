@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import statistics
@@ -15,7 +16,7 @@ from itertools import permutations
 
 import numpy as np
 
-from pilotbind.channel import SIZE, Sketch
+from pilotbind.channel import BANDS, SIZE, WEIGHTS, Band, Sketch
 from pilotbind.descriptors import unit
 from pilotbind.recovery.multitime import equalize, projected_scores
 from pilotbind.recovery.trellis import SignTrellis
@@ -32,6 +33,49 @@ def inputs(seed):
         "phys_lf": unit(rng.normal(size=256), center=True),
     }
     return key, i, rng, views
+
+
+def direct_scores(estimate, sketch, signs, data):
+    """Seven decision inputs via the explicit per-feature projection, without rank diagnostics."""
+    if (
+        estimate.shape != (SIZE,)
+        or not np.isfinite(estimate).all()
+        or signs.shape != (SIZE,)
+        or not np.all(np.abs(signs) == 1)
+    ):
+        raise ValueError("Invalid direct score inputs")
+    bands = []
+    operator = np.zeros(SIZE)
+    for _, mask, gamma in BANDS:
+        p = sketch.pilot[mask]
+        w = signs[mask] * estimate[mask]
+        u = (w - w.mean()) / (w.std() + 1e-12)
+        ss = float(p @ p)
+        beta = float(u @ p) / ss
+        residual = u - beta * p
+        band = Band(
+            len(p),
+            gamma,
+            0.0,
+            beta * math.sqrt(ss),
+            max(beta / math.sqrt(1.0 - gamma**2), 0.0),
+            max(float(np.mean(residual**2)), 1e-4),
+        )
+        bands.append(band)
+        if band.active:
+            operator[mask] = residual * (band.gain * gamma / band.residual)
+    total = sum(b.information for b in bands)
+    if total < 1e-4:
+        return {}
+    operator /= total
+    components, _, mix = sketch._project(data, WEIGHTS)
+    out = {k: float(operator @ v) / math.sqrt(WEIGHTS[k]) for k, v in components.items()}
+    out.update(
+        pooled=float(operator @ mix),
+        precision=math.sqrt(total),
+        signed=sum(b.signed_z * math.sqrt(b.n / SIZE) for b in bands),
+    )
+    return out
 
 
 def once(which, seed):
@@ -69,6 +113,8 @@ def once(which, seed):
     eq = time.perf_counter()
     if which == "adjoint":
         scores = adjoint_scores(fused, other, with_key, data, 1.0)
+    elif which == "structured":
+        scores = direct_scores(fused, other, with_key, data)
     else:
         scores = projected_scores(fused, other, with_key, data)
     read = time.perf_counter()
