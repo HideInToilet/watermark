@@ -224,6 +224,24 @@ def check_costs(tables):
             "combined_clean_s": mean(issue) + mean(clean),
         }.items():
             require(close(row[k], v), "Test timing " + k)
+    times = {r["method"]: r for r in tables["timing"]}
+    for p in tables["paired_costs"]:
+        metric = p["operation"] + "_s"
+        ours = float(times[LITE][metric])
+        ref = float(times[p["comparator"]][metric])
+        require(
+            close(ours, p["lite_s"])
+            and close(ref, p["reference_s"])
+            and close(ref - ours, p["saved_s"])
+            and close(1 - ours / ref, p["fraction_saved"]),
+            "Cost comparison mismatch",
+        )
+        require(
+            int(p["batches"]) == 125
+            and int(p["n"]) == 500
+            and float(p["fraction_lo"]) <= float(p["fraction_hi"]),
+            "Incomplete cost data",
+        )
     for r in tables["benchmark"]:
         g = [
             x

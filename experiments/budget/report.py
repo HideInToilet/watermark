@@ -9,7 +9,7 @@ from statistics import mean, median
 
 import numpy as np
 
-from experiments.frontier.inference import BOOTSTRAPS, clopper, holm, interval, paired
+from experiments.frontier.inference import BOOTSTRAPS, clopper, holm, interval, paired, resamples
 from experiments.frontier.report import canonical, encode
 from experiments.frontier.suite import ATTACKS, QUERY
 from experiments.sd21.protocol import hash_bytes
@@ -318,6 +318,53 @@ def measurements(data):
     return {"batches": timed, "benchmark_batches": bench, "clip": scores}
 
 
+def cost_pairs(batches):
+    """Descriptive cost ratios resampled on the same 25 key blocks for all arms."""
+    cards = None
+    values = {}
+    for method in ARMS:
+        g = [r for r in batches if r["method"] == method]
+        if [v["first"] for v in g] != list(range(0, 500, 4)):
+            raise ValueError("Expected 125 ordered paired batches per method")
+        devices = np.array([v["card"] for v in g])
+        if cards is not None and not np.array_equal(cards, devices):
+            raise ValueError("Cannot compare timings on mismatched devices")
+        cards = devices
+        issue = np.array([v["issue_s"] for v in g])
+        check = np.array([mean(v[t + "_s"] for t in QUERY) for v in g])
+        for measure, x in (("issue", issue), ("verify", check), ("combined", issue + check)):
+            if not np.all(np.isfinite(x) & (x > 0)):
+                raise ValueError("Invalid per-image time")
+            values[method, measure] = x
+    results = []
+    draws = resamples(25)
+    for m in BASES:
+        for measure in ("issue", "verify", "combined"):
+            x = values[CANDIDATE, measure]
+            ref = values[m, measure]
+            by_card = [1 - x[cards == c].mean() / ref[cards == c].mean() for c in sorted(set(cards))]
+            samples = draws @ np.stack([v.reshape(25, 5).mean(axis=1) for v in (x, ref)], axis=1)
+            lo, hi = np.quantile(1 - samples[:, 0] / samples[:, 1], [0.025, 0.975])
+            results.append(
+                {
+                    "comparator": m,
+                    "operation": measure,
+                    "n": 500,
+                    "lite_s": float(x.mean()),
+                    "reference_s": float(ref.mean()),
+                    "saved_s": float((ref - x).mean()),
+                    "fraction_saved": float(1 - x.mean() / ref.mean()),
+                    "fraction_lo": float(lo),
+                    "fraction_hi": float(hi),
+                    "min_by_card": float(min(by_card)),
+                    "max_by_card": float(max(by_card)),
+                    "faster_batches": int((x < ref).sum()),
+                    "batches": len(x),
+                }
+            )
+    return results
+
+
 def rows(data):
     vectors, results = summarize(data)
     keys = {k: [r["key"] for r in public()[k]] for k in STRATA}
@@ -326,6 +373,7 @@ def rows(data):
     results["benchmark"] = per_card(data["timing"])
     results.update(alignment(data, vectors, keys["test"]))
     results.update(measurements(data))
+    results["paired_costs"] = cost_pairs(results["batches"])
     return results
 
 

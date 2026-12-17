@@ -82,6 +82,31 @@ class TestBudgetMetrics(unittest.TestCase):
         self.assertEqual(result["n_verifications"], 64)
         self.assertEqual(result["guided_steps"], 100)
 
+    def test_cost_pairs_retain_key_blocks_and_devices(self):
+        rows = []
+        for m in ARMS:
+            for i in range(0, 500, 4):
+                speed = 1.0 if m == CANDIDATE else 3.0
+                v = (1 + i / 1000) * speed
+                rows.append(
+                    {
+                        "method": m,
+                        "first": i,
+                        "card": str(i // 180),
+                        "issue_s": v,
+                        **{t + "_s": v / 2 for t in QUERY},
+                    }
+                )
+        summary = report.cost_pairs(rows)
+        self.assertEqual(len(summary), 15)
+        for row in summary:
+            for name in ["fraction_saved", "fraction_lo", "fraction_hi", "min_by_card", "max_by_card"]:
+                self.assertAlmostEqual(row[name], 2 / 3)
+            self.assertEqual(row["faster_batches"], 125)
+        rows[-1]["card"] = "9"
+        with self.assertRaises(ValueError):
+            report.cost_pairs(rows)
+
     def test_no_negative_panel_leakage(self):
         data = [
             {"position": i, "task": "unmarked", "raw": {"index_hat": None}, "query": str(i)}
