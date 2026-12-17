@@ -14,7 +14,8 @@ from pilotbind.images import Assets
 from pilotbind.lite.backend import LiteBackend
 from pilotbind.lite.codec import Recipe
 
-from .engine import BASES, System, Variant, execute, fingerprint_files, ready
+from . import shaping
+from .engine import BASES, Variant, execute, fingerprint_files, ready
 
 OPTIONS = {
     "one28": Variant(Recipe((28,), (1.0,), 1.0), 32),
@@ -38,6 +39,7 @@ def shortened(name, steps):
     return f"{name}_d{steps}"
 
 
+OPTIONS.update(shaping.OPTIONS)
 BASE_OPTIONS = tuple(OPTIONS)
 READER_STEPS = (12, 16, 20, 24, 40)
 OPTIONS.update(
@@ -55,6 +57,9 @@ def stamp(method, variant):
     sources = [root / "experiments/budget/engine.py"]
     if variant:
         sources += [root / "pilotbind/lite" / f for f in ("codec.py", "projection.py", "backend.py")]
+    if isinstance(variant, shaping.Measured):
+        sources += [root / "pilotbind/lite" / f for f in ("subbands.py", "response.py")]
+        sources.append(root / "experiments/budget/shaping.py")
     return digest(
         {
             "base": fingerprint("test"),
@@ -90,7 +95,7 @@ def run():
     ready(args.wait)
     b = LiteBackend(Assets.from_env(transfer=True, instance_only=args.methods == ["seal"]))
     for method, variant, release in methods:
-        s = System(method, b, variant)
+        s = shaping.system_for(method, b, variant)
         execute(s, rows[args.first : args.stop], directory, release)
         del s
         b.torch.cuda.empty_cache()
