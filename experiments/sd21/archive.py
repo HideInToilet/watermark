@@ -73,8 +73,10 @@ def check_obs(x, arm):
         require(abs(float(np.mean(r.cells)) - r.scores["local_grid"]) < 1e-9, "Incoherent local scores")
 
 
-def validate(rows, group, block, indices, arm, table):
-    expected = {(i, table[i]["uid"], c) for i in indices for c in GROUPS[group]}
+def validate(rows, group, block, indices, arm, table, *, conditions=None):
+    if conditions is None:
+        conditions = GROUPS[group]
+    expected = {(i, table[i]["uid"], c) for i in indices for c in conditions}
     actual = {(r["position"], r["uid"], r["condition"]) for r in rows}
     require(
         actual == expected and len(rows) == len(expected), "Missing, duplicate or misassigned query"
