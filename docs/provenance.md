@@ -11,7 +11,9 @@ PilotBind is an independent research implementation. This repository contains th
 | Gain uncertainty and calibration | The [derivation](theory.md) accounts for the normalizing gain estimated on the same coordinates. The empirical escalation rule addresses the additional variability in real images. The [test protocol](../experiments/confirm/protocol.md) fixes how thresholds and descriptor allocations are compared. |
 | Reproducible issuance and auditing | The package uses a private SQLite issuer store and a query-only reader. Experiment code keeps labels outside the verification call, binds inputs and measurements to hashes and records failed queries in the denominator. A separate numerical replay is independent of GPU inference. |
 
-The two snapshot links identify research inputs. Access may require permission on the original repositories. Neither repository is imported, installed, cloned or invoked by PilotBind. A model path can point to an existing shared asset store.
+The [Lite frequency study](../experiments/budget/allocation.py) draws on the protected low-frequency region in [ClaimBind v4](https://github.com/HideInToilet/watermark2/blob/83935ded5b13f5b67e43c87774a7bcf4d20b27a9/experiments/run_claimbind_v4.py) and the subband power allocation in [GeoPilotBind](https://github.com/HideInToilet/watermark3/blob/373dc690a35a7904bb199847446df711cb171693/pilotbind/v3_geopilot.py). It fits four DCT-band statistics using the earlier PilotBind observations. The [conditional preview study](../experiments/budget/conditional.py) tests the ClaimBind concept of repeating a content update after disagreement using cosine similarity between short previews. Each method has a distinct carrier, task definition and evaluation protocol.
+
+The snapshot links identify research inputs. Access may require permission on the original repositories. Neither repository is imported, installed, cloned or invoked by PilotBind. A model path can point to an existing shared asset store.
 
 ## External work and claims
 
