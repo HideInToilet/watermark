@@ -41,10 +41,28 @@ def estimates(values, keys, scale=1):
     }
 
 
+def decisions(method, mode, tags, rows, *, null):
+    """Export verdicts and ID equality only, never the issuer key or actual IDs."""
+    tasks = ("unmarked",) if null else CONDITIONS
+    for i, row in enumerate(rows):
+        values = {
+            "method": method,
+            "mode": mode,
+            "position": i,
+            "block": row["key"],
+            "dataset": row["dataset"],
+            **{t: tags[i, t][0] for t in tasks},
+        }
+        if not null:
+            values.update({"id_" + t: tags[i, t][1] for t in QUERY})
+        yield values
+
+
 def summarize(data):
     """One vector per source. Edits and rewrites stay paired within an image."""
     rates, verdicts, blocks = [], [], []
     vectors = {}
+    ledger = {t + "_decisions": [] for t in STRATA}
     for part in STRATA:
         rows = public()[part]
         null = part == "negative"
@@ -55,6 +73,7 @@ def summarize(data):
             for mode in MODES:
                 tags, counts = labels(rows, m, data[m][part], mode, null=null)
                 vectors.setdefault((m, mode), {}).update(counts)
+                ledger[part + "_decisions"].extend(decisions(m, mode, tags, rows, null=null))
                 for t, values in counts.items():
                     basic = {"method": m, "mode": mode, "metric": t}
                     scale = SCALES[t]
@@ -89,7 +108,7 @@ def summarize(data):
                             "accepted_wrong_id": len(accepted) - sum(accepted) if defined else None,
                         }
                     )
-    return vectors, {"rates": rates, "verdicts": verdicts, "blocks": blocks}
+    return vectors, {"rates": rates, "verdicts": verdicts, "blocks": blocks, **ledger}
 
 
 def comparisons(vectors, keys):
@@ -251,6 +270,54 @@ def alignment(data, vectors, keys):
     return {"alignment": quality, "target_preference": subset}
 
 
+def measurements(data):
+    """Provide paired numerical inputs for checking times and image-text alignment."""
+    devices = archive.devices(data)
+    timed = []
+    bench = []
+    scores = []
+    for m in ARMS:
+        for item in data[m]["test"]:
+            timing = item["runtime"]
+            timed.append(
+                {
+                    "method": m,
+                    "first": item["first"],
+                    "card": devices[item["device"]["gpu"]],
+                    "issue_s": timing["clean"]["render"] / 4,
+                    **{t + "_s": timing[t]["verify"] / 4 for t in QUERY},
+                }
+            )
+        for batch in (1, 4):
+            for order, trial in zip(
+                ("forward", "reverse"), data["timing"][str(batch)]["runs"][m], strict=True
+            ):
+                for row in trial["observations"]:
+                    bench.append(
+                        {
+                            "method": m,
+                            "batch": batch,
+                            "order": order,
+                            "first": row["first"],
+                            "issue_s": row["issue"] / batch,
+                            "clean_verify_s": row["verify"] / batch,
+                            "issue_bytes": row["issue_peak"],
+                            "verify_bytes": row["verify_peak"],
+                        }
+                    )
+    for m in METHODS:
+        entries = data[m] if m == "unsigned" else data[m]["quality"]
+        for d in entries:
+            for q in d["points"]:
+                scores.append(
+                    {
+                        "method": m,
+                        **{k: q[k] for k in ("position", "task", "source", "target", "clean_image")},
+                    }
+                )
+    return {"batches": timed, "benchmark_batches": bench, "clip": scores}
+
+
 def rows(data):
     vectors, results = summarize(data)
     keys = {k: [r["key"] for r in public()[k]] for k in STRATA}
@@ -258,6 +325,7 @@ def rows(data):
     results["timing"] = [signed_times(m, data[m]["test"]) for m in ARMS]
     results["benchmark"] = per_card(data["timing"])
     results.update(alignment(data, vectors, keys["test"]))
+    results.update(measurements(data))
     return results
 
 

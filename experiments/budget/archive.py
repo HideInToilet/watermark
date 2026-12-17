@@ -86,6 +86,9 @@ def timing(work):
 def check_timing(table):
     if set(table) != set(map(str, SCHEDULE)):
         raise ValueError("Missing single-image or batch timing")
+    cards = {(v["card"]["uuid"], v["card"]["model"], v["card"]["torch"]) for v in table.values()}
+    if len(cards) != 1:
+        raise ValueError("The single-image and batch runs must share one timing environment")
     for batch, n in SCHEDULE.items():
         data = table[str(batch)]
         device = data["card"]["uuid"]
@@ -99,10 +102,22 @@ def check_timing(table):
                 benchmark.check(row, method, stamp, k * 40, n, batch, device)
 
 
+def devices(data):
+    """Require the identical physical device on each paired batch across all six arms."""
+    first = [r["device"]["gpu"] for r in data[ARMS[0]]["test"]]
+    if len(first) != 125 or any(
+        [r["device"]["gpu"] for r in data[m]["test"]] != first for m in ARMS[1:]
+    ):
+        raise ValueError("Unpaired test GPU assignments")
+    cards = dict.fromkeys(first)
+    return {gpu: str(i) for i, gpu in enumerate(cards, 1)}
+
+
 def audit(data):
     if set(data) != set(quality.METHODS) | {"timing", "calibrated"}:
         raise ValueError("Unexpected groups in numeric archive")
     check_timing(data["timing"])
+    devices(data)
     calibration_queries = negative_queries = negative_traces = None
     for m in ARMS:
         group = data[m]
@@ -184,6 +199,8 @@ def clean(data):
             "private",
             "image",
             "latents",
+            "weights",
+            "intercept",
             "pixels",
         }:
             raise ValueError("Unexpected private field in numerical export")

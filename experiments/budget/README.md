@@ -40,4 +40,5 @@
 - [panel.py](panel.py) 抽样。[protocol.py](protocol.py) 重新计算上一研究的校准点，并核验程序与样本摘要。
 - [develop.py](develop.py) 运行开发集或调参集。[replay.py](replay.py) 只在开发集复用已保存图像比较读出预算。[select.py](select.py) 登记一个配置并核验独立校准组。
 - [study.py](study.py) 分段生成参考图、无水印图，签发并盲验各组样本。[quality.py](quality.py) 复核同图质量指标。[benchmark.py](benchmark.py) 同卡复测。
-- [archive.py](archive.py) 检查每个批次、配对、校准点和时延，生成数值归档。[report.py](report.py) 仅依赖归档与本仓库重算统计表。
+- [archive.py](archive.py) 检查每个批次、配对、校准点和时延，生成数值归档。[report.py](report.py) 在服务器核对已登记的校准参数，再从归档生成数值表。
+- [recount.py](recount.py) 只依赖 Python 标准库。从导出的逐项判决、计时记录与 CLIP 数值独立复算通过数、配对检验、Holm 校正及耗时。每项签发比较都检查同批次同卡，单张与批量复测要求相同显卡与运行环境。此复核覆盖已保存的判决至统计表的计算，不读取图片或重新运行验证器。
