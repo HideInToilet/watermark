@@ -1,0 +1,4131 @@
+{
+  "keys": 8,
+  "levels": [
+    0.85,
+    0.6,
+    0.35,
+    0.25
+  ],
+  "per_key": 512,
+  "policy_sha256": "5bca551b1f4b79b50846d9b88640fc7e73dff1a9aae0c2e12360646ca2b3061f",
+  "results": [
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 493,
+          "before": 485,
+          "below_after": 8,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": 0.6990179634,
+          "sum_squared_error": 0.9000729631
+        },
+        "local_grid": {
+          "after": 480,
+          "before": 475,
+          "below_after": 15,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": 0.0693257143,
+          "sum_squared_error": 1.1269602587
+        },
+        "phys_lf": {
+          "after": 488,
+          "before": 479,
+          "below_after": 7,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 0.6623291376,
+          "sum_squared_error": 1.1970846364
+        },
+        "pooled": {
+          "after": 483,
+          "before": 456,
+          "below_after": 15,
+          "below_before": 29,
+          "n": 512,
+          "sum_error": -0.129299089,
+          "sum_squared_error": 0.3009410304
+        },
+        "sscd": {
+          "after": 486,
+          "before": 480,
+          "below_after": 13,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -1.2868130006,
+          "sum_squared_error": 0.6773842483
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 492,
+          "before": 488,
+          "below_after": 8,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": 0.978562925,
+          "sum_squared_error": 3.147105882
+        },
+        "local_grid": {
+          "after": 477,
+          "before": 476,
+          "below_after": 15,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.2040397862,
+          "sum_squared_error": 3.9898569796
+        },
+        "phys_lf": {
+          "after": 488,
+          "before": 483,
+          "below_after": 9,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 1.4571230364,
+          "sum_squared_error": 4.0669681684
+        },
+        "pooled": {
+          "after": 484,
+          "before": 457,
+          "below_after": 16,
+          "below_before": 28,
+          "n": 512,
+          "sum_error": -0.3634792542,
+          "sum_squared_error": 1.0030425825
+        },
+        "sscd": {
+          "after": 485,
+          "before": 481,
+          "below_after": 16,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -2.4535332443,
+          "sum_squared_error": 2.3637730351
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 20,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 21,
+          "sum_error": 1.0053907283,
+          "sum_squared_error": 0.4637505814
+        },
+        "local_grid": {
+          "after": 19,
+          "before": 19,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": -0.3045657298,
+          "sum_squared_error": 0.6282220415
+        },
+        "phys_lf": {
+          "after": 21,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": 0.9416523373,
+          "sum_squared_error": 0.4410340483
+        },
+        "pooled": {
+          "after": 18,
+          "before": 18,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": 0.5302264467,
+          "sum_squared_error": 0.18034402
+        },
+        "sscd": {
+          "after": 20,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 21,
+          "sum_error": 0.4327469805,
+          "sum_squared_error": 0.3994066113
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "no_sign": 491,
+        "scored": 21
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 487,
+          "before": 486,
+          "below_after": 13,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -1.2257816137,
+          "sum_squared_error": 0.8813809657
+        },
+        "local_grid": {
+          "after": 487,
+          "before": 483,
+          "below_after": 11,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.0237466416,
+          "sum_squared_error": 1.104740981
+        },
+        "phys_lf": {
+          "after": 493,
+          "before": 487,
+          "below_after": 12,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -1.1987078379,
+          "sum_squared_error": 1.0299735071
+        },
+        "pooled": {
+          "after": 481,
+          "before": 469,
+          "below_after": 18,
+          "below_before": 24,
+          "n": 512,
+          "sum_error": -0.7608448947,
+          "sum_squared_error": 0.2524947496
+        },
+        "sscd": {
+          "after": 490,
+          "before": 487,
+          "below_after": 11,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": -0.6268778629,
+          "sum_squared_error": 0.5769496471
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 484,
+          "before": 482,
+          "below_after": 13,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -1.1024291247,
+          "sum_squared_error": 3.1960686621
+        },
+        "local_grid": {
+          "after": 483,
+          "before": 481,
+          "below_after": 16,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.2679393337,
+          "sum_squared_error": 3.8953055722
+        },
+        "phys_lf": {
+          "after": 495,
+          "before": 493,
+          "below_after": 12,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -1.9102277557,
+          "sum_squared_error": 3.5952311077
+        },
+        "pooled": {
+          "after": 482,
+          "before": 475,
+          "below_after": 17,
+          "below_before": 20,
+          "n": 512,
+          "sum_error": -1.304999319,
+          "sum_squared_error": 0.8689177424
+        },
+        "sscd": {
+          "after": 490,
+          "before": 486,
+          "below_after": 10,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": -1.6964532,
+          "sum_squared_error": 1.9954521535
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 19,
+          "before": 19,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": 0.1661556675,
+          "sum_squared_error": 0.77675483
+        },
+        "local_grid": {
+          "after": 20,
+          "before": 20,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": -0.2436694366,
+          "sum_squared_error": 0.6830178121
+        },
+        "phys_lf": {
+          "after": 21,
+          "before": 21,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 21,
+          "sum_error": -0.3994913914,
+          "sum_squared_error": 0.2968510747
+        },
+        "pooled": {
+          "after": 18,
+          "before": 18,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": -0.2172106197,
+          "sum_squared_error": 0.1746277162
+        },
+        "sscd": {
+          "after": 20,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 21,
+          "sum_error": -0.3717639172,
+          "sum_squared_error": 0.3501125512
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "no_sign": 491,
+        "scored": 21
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 0,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 488,
+          "before": 482,
+          "below_after": 11,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": 0.2929488193,
+          "sum_squared_error": 1.0025898957
+        },
+        "local_grid": {
+          "after": 488,
+          "before": 483,
+          "below_after": 17,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -0.8826627114,
+          "sum_squared_error": 1.0327953026
+        },
+        "phys_lf": {
+          "after": 487,
+          "before": 483,
+          "below_after": 16,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -0.3820315353,
+          "sum_squared_error": 1.1578315111
+        },
+        "pooled": {
+          "after": 483,
+          "before": 455,
+          "below_after": 18,
+          "below_before": 31,
+          "n": 512,
+          "sum_error": -0.2191741058,
+          "sum_squared_error": 0.3042703315
+        },
+        "sscd": {
+          "after": 487,
+          "before": 478,
+          "below_after": 15,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -0.1127784608,
+          "sum_squared_error": 0.6832160782
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 484,
+          "before": 479,
+          "below_after": 13,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": 0.3232090589,
+          "sum_squared_error": 3.4549342159
+        },
+        "local_grid": {
+          "after": 487,
+          "before": 483,
+          "below_after": 16,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -1.0164902618,
+          "sum_squared_error": 3.6437332844
+        },
+        "phys_lf": {
+          "after": 484,
+          "before": 482,
+          "below_after": 15,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.1272061052,
+          "sum_squared_error": 4.1584850841
+        },
+        "pooled": {
+          "after": 483,
+          "before": 465,
+          "below_after": 17,
+          "below_before": 26,
+          "n": 512,
+          "sum_error": -0.102334564,
+          "sum_squared_error": 1.0005602897
+        },
+        "sscd": {
+          "after": 484,
+          "before": 479,
+          "below_after": 13,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": 0.130292699,
+          "sum_squared_error": 2.4183716232
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 29,
+          "before": 28,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 29,
+          "sum_error": -1.3154760358,
+          "sum_squared_error": 0.4451265511
+        },
+        "local_grid": {
+          "after": 28,
+          "before": 28,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 29,
+          "sum_error": 0.5429441715,
+          "sum_squared_error": 0.9605324171
+        },
+        "phys_lf": {
+          "after": 27,
+          "before": 27,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 29,
+          "sum_error": 1.5643729094,
+          "sum_squared_error": 0.8903685234
+        },
+        "pooled": {
+          "after": 28,
+          "before": 27,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 29,
+          "sum_error": 0.113324017,
+          "sum_squared_error": 0.1643520842
+        },
+        "sscd": {
+          "after": 29,
+          "before": 29,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 29,
+          "sum_error": 0.0592274566,
+          "sum_squared_error": 0.3572221366
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "no_sign": 483,
+        "scored": 29
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 485,
+          "before": 482,
+          "below_after": 13,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.8593880948,
+          "sum_squared_error": 0.897210654
+        },
+        "local_grid": {
+          "after": 482,
+          "before": 476,
+          "below_after": 16,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -0.6538497704,
+          "sum_squared_error": 1.1963148133
+        },
+        "phys_lf": {
+          "after": 491,
+          "before": 489,
+          "below_after": 10,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": 1.0155549224,
+          "sum_squared_error": 1.0058821269
+        },
+        "pooled": {
+          "after": 491,
+          "before": 477,
+          "below_after": 12,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": 0.428934334,
+          "sum_squared_error": 0.2346022651
+        },
+        "sscd": {
+          "after": 489,
+          "before": 482,
+          "below_after": 10,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": 1.6326866495,
+          "sum_squared_error": 0.6398903847
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 489,
+          "before": 487,
+          "below_after": 13,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -1.5205730142,
+          "sum_squared_error": 3.0343345345
+        },
+        "local_grid": {
+          "after": 484,
+          "before": 481,
+          "below_after": 16,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -1.9160731658,
+          "sum_squared_error": 4.0454763616
+        },
+        "phys_lf": {
+          "after": 496,
+          "before": 492,
+          "below_after": 9,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": 2.1342138397,
+          "sum_squared_error": 3.5479363055
+        },
+        "pooled": {
+          "after": 491,
+          "before": 485,
+          "below_after": 9,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": 1.0183375502,
+          "sum_squared_error": 0.7832812674
+        },
+        "sscd": {
+          "after": 487,
+          "before": 486,
+          "below_after": 6,
+          "below_before": 7,
+          "n": 512,
+          "sum_error": 3.8710076258,
+          "sum_squared_error": 2.3201656736
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 31,
+          "before": 31,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 32,
+          "sum_error": -0.4804945754,
+          "sum_squared_error": 0.6297610628
+        },
+        "local_grid": {
+          "after": 32,
+          "before": 32,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 32,
+          "sum_error": -0.9962499717,
+          "sum_squared_error": 0.6640434194
+        },
+        "phys_lf": {
+          "after": 31,
+          "before": 31,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 32,
+          "sum_error": 0.5205226973,
+          "sum_squared_error": 0.6349771392
+        },
+        "pooled": {
+          "after": 31,
+          "before": 31,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 32,
+          "sum_error": 0.0426458128,
+          "sum_squared_error": 0.1787611066
+        },
+        "sscd": {
+          "after": 28,
+          "before": 27,
+          "below_after": 1,
+          "below_before": 2,
+          "n": 32,
+          "sum_error": 0.7368997471,
+          "sum_squared_error": 0.8732792511
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "no_sign": 480,
+        "scored": 32
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 1,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 490,
+          "before": 485,
+          "below_after": 11,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -0.7368986133,
+          "sum_squared_error": 0.8570544305
+        },
+        "local_grid": {
+          "after": 489,
+          "before": 486,
+          "below_after": 13,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": 0.3585324025,
+          "sum_squared_error": 1.0496728066
+        },
+        "phys_lf": {
+          "after": 487,
+          "before": 481,
+          "below_after": 17,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -0.5948430096,
+          "sum_squared_error": 1.1396811883
+        },
+        "pooled": {
+          "after": 485,
+          "before": 458,
+          "below_after": 11,
+          "below_before": 32,
+          "n": 512,
+          "sum_error": -0.5486549909,
+          "sum_squared_error": 0.2820616512
+        },
+        "sscd": {
+          "after": 492,
+          "before": 484,
+          "below_after": 11,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -0.9061949033,
+          "sum_squared_error": 0.6066020905
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 489,
+          "before": 482,
+          "below_after": 13,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -1.3074754934,
+          "sum_squared_error": 3.024906588
+        },
+        "local_grid": {
+          "after": 489,
+          "before": 489,
+          "below_after": 12,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": -0.5295847045,
+          "sum_squared_error": 3.5979954437
+        },
+        "phys_lf": {
+          "after": 484,
+          "before": 481,
+          "below_after": 17,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -0.0312686423,
+          "sum_squared_error": 3.9191454301
+        },
+        "pooled": {
+          "after": 485,
+          "before": 462,
+          "below_after": 11,
+          "below_before": 27,
+          "n": 512,
+          "sum_error": -1.1876015161,
+          "sum_squared_error": 0.9588209761
+        },
+        "sscd": {
+          "after": 486,
+          "before": 478,
+          "below_after": 14,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -2.1387484952,
+          "sum_squared_error": 2.1570499165
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 16,
+          "before": 16,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": 0.98050403,
+          "sum_squared_error": 0.4258748363
+        },
+        "local_grid": {
+          "after": 16,
+          "before": 16,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": -0.438589872,
+          "sum_squared_error": 0.4293111915
+        },
+        "phys_lf": {
+          "after": 16,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 16,
+          "sum_error": -1.3576281664,
+          "sum_squared_error": 0.5112398671
+        },
+        "pooled": {
+          "after": 15,
+          "before": 15,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 16,
+          "sum_error": -0.3295659939,
+          "sum_squared_error": 0.0534362037
+        },
+        "sscd": {
+          "after": 16,
+          "before": 16,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": -0.6155668392,
+          "sum_squared_error": 0.1435465785
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "no_sign": 496,
+        "scored": 16
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 491,
+          "before": 490,
+          "below_after": 9,
+          "below_before": 9,
+          "n": 512,
+          "sum_error": 0.2243198244,
+          "sum_squared_error": 0.8533845519
+        },
+        "local_grid": {
+          "after": 485,
+          "before": 482,
+          "below_after": 11,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": -0.3193987239,
+          "sum_squared_error": 1.0640372097
+        },
+        "phys_lf": {
+          "after": 480,
+          "before": 479,
+          "below_after": 20,
+          "below_before": 21,
+          "n": 512,
+          "sum_error": -0.573275649,
+          "sum_squared_error": 1.0470156238
+        },
+        "pooled": {
+          "after": 486,
+          "before": 476,
+          "below_after": 11,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -0.3095026278,
+          "sum_squared_error": 0.2454642495
+        },
+        "sscd": {
+          "after": 486,
+          "before": 482,
+          "below_after": 13,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.5344220267,
+          "sum_squared_error": 0.6021102251
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 487,
+          "before": 483,
+          "below_after": 12,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": 1.4170380335,
+          "sum_squared_error": 3.1394568834
+        },
+        "local_grid": {
+          "after": 483,
+          "before": 482,
+          "below_after": 12,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -0.5643820676,
+          "sum_squared_error": 3.8144378966
+        },
+        "phys_lf": {
+          "after": 481,
+          "before": 478,
+          "below_after": 17,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -0.4800523028,
+          "sum_squared_error": 3.8580894038
+        },
+        "pooled": {
+          "after": 485,
+          "before": 473,
+          "below_after": 10,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.1145967612,
+          "sum_squared_error": 0.8721559863
+        },
+        "sscd": {
+          "after": 488,
+          "before": 484,
+          "below_after": 16,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -0.7427697014,
+          "sum_squared_error": 2.1355081894
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 15,
+          "sum_error": -0.0448724992,
+          "sum_squared_error": 0.2686588696
+        },
+        "local_grid": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 15,
+          "sum_error": -0.836099186,
+          "sum_squared_error": 0.2488804145
+        },
+        "phys_lf": {
+          "after": 13,
+          "before": 13,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 15,
+          "sum_error": -0.075126858,
+          "sum_squared_error": 0.5013825968
+        },
+        "pooled": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 15,
+          "sum_error": -0.2794593638,
+          "sum_squared_error": 0.0870708474
+        },
+        "sscd": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 15,
+          "sum_error": -0.2457029433,
+          "sum_squared_error": 0.258378341
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "no_sign": 497,
+        "scored": 15
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 2,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 495,
+          "before": 484,
+          "below_after": 7,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": 1.1150385945,
+          "sum_squared_error": 0.8310867682
+        },
+        "local_grid": {
+          "after": 483,
+          "before": 478,
+          "below_after": 13,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -0.000641911,
+          "sum_squared_error": 1.1068453238
+        },
+        "phys_lf": {
+          "after": 484,
+          "before": 479,
+          "below_after": 16,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": 0.5471057111,
+          "sum_squared_error": 1.1252958812
+        },
+        "pooled": {
+          "after": 489,
+          "before": 469,
+          "below_after": 8,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": 0.8474952035,
+          "sum_squared_error": 0.2793917659
+        },
+        "sscd": {
+          "after": 491,
+          "before": 480,
+          "below_after": 6,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 1.3126936997,
+          "sum_squared_error": 0.6400944675
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 487,
+          "before": 485,
+          "below_after": 9,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 1.3834667696,
+          "sum_squared_error": 2.9903272815
+        },
+        "local_grid": {
+          "after": 484,
+          "before": 481,
+          "below_after": 11,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": 0.4826794692,
+          "sum_squared_error": 3.954357907
+        },
+        "phys_lf": {
+          "after": 487,
+          "before": 484,
+          "below_after": 12,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": 1.0760564474,
+          "sum_squared_error": 3.9485641471
+        },
+        "pooled": {
+          "after": 494,
+          "before": 471,
+          "below_after": 7,
+          "below_before": 20,
+          "n": 512,
+          "sum_error": 1.7053659969,
+          "sum_squared_error": 0.9250058021
+        },
+        "sscd": {
+          "after": 490,
+          "before": 487,
+          "below_after": 10,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": 2.993577489,
+          "sum_squared_error": 2.1423757737
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 19,
+          "before": 18,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 20,
+          "sum_error": 0.3622766923,
+          "sum_squared_error": 0.3883294913
+        },
+        "local_grid": {
+          "after": 19,
+          "before": 19,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 20,
+          "sum_error": 0.1586530588,
+          "sum_squared_error": 0.607015921
+        },
+        "phys_lf": {
+          "after": 18,
+          "before": 17,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 20,
+          "sum_error": 0.2140410375,
+          "sum_squared_error": 0.9864920635
+        },
+        "pooled": {
+          "after": 19,
+          "before": 18,
+          "below_after": 1,
+          "below_before": 2,
+          "n": 20,
+          "sum_error": 0.0476296605,
+          "sum_squared_error": 0.1531546013
+        },
+        "sscd": {
+          "after": 19,
+          "before": 18,
+          "below_after": 1,
+          "below_before": 2,
+          "n": 20,
+          "sum_error": -0.3356523768,
+          "sum_squared_error": 0.2359043353
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "no_sign": 492,
+        "scored": 20
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 488,
+          "before": 484,
+          "below_after": 16,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -1.8974053854,
+          "sum_squared_error": 0.8066524258
+        },
+        "local_grid": {
+          "after": 493,
+          "before": 492,
+          "below_after": 13,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": -0.8925120446,
+          "sum_squared_error": 0.9551084058
+        },
+        "phys_lf": {
+          "after": 483,
+          "before": 481,
+          "below_after": 15,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -1.0634412388,
+          "sum_squared_error": 1.0230101411
+        },
+        "pooled": {
+          "after": 488,
+          "before": 475,
+          "below_after": 13,
+          "below_before": 22,
+          "n": 512,
+          "sum_error": -0.7043818296,
+          "sum_squared_error": 0.2255875871
+        },
+        "sscd": {
+          "after": 496,
+          "before": 489,
+          "below_after": 10,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.4604576384,
+          "sum_squared_error": 0.5857447537
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 485,
+          "before": 482,
+          "below_after": 17,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -3.572982296,
+          "sum_squared_error": 2.9382800246
+        },
+        "local_grid": {
+          "after": 493,
+          "before": 491,
+          "below_after": 11,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -1.9311596933,
+          "sum_squared_error": 3.4934500014
+        },
+        "phys_lf": {
+          "after": 487,
+          "before": 487,
+          "below_after": 13,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -2.2360116946,
+          "sum_squared_error": 3.5856203548
+        },
+        "pooled": {
+          "after": 482,
+          "before": 476,
+          "below_after": 16,
+          "below_before": 22,
+          "n": 512,
+          "sum_error": -1.3870839199,
+          "sum_squared_error": 0.8026991811
+        },
+        "sscd": {
+          "after": 492,
+          "before": 489,
+          "below_after": 12,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.9702740905,
+          "sum_squared_error": 2.1300342743
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 20,
+          "before": 19,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 20,
+          "sum_error": 0.7883854953,
+          "sum_squared_error": 0.3830886355
+        },
+        "local_grid": {
+          "after": 20,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 20,
+          "sum_error": 0.3668304974,
+          "sum_squared_error": 0.4129285134
+        },
+        "phys_lf": {
+          "after": 18,
+          "before": 18,
+          "below_after": 2,
+          "below_before": 2,
+          "n": 20,
+          "sum_error": -0.3394600179,
+          "sum_squared_error": 0.6214729535
+        },
+        "pooled": {
+          "after": 18,
+          "before": 18,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 20,
+          "sum_error": 0.510851054,
+          "sum_squared_error": 0.1616762037
+        },
+        "sscd": {
+          "after": 19,
+          "before": 19,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 20,
+          "sum_error": 0.8808016694,
+          "sum_squared_error": 0.3074423239
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "no_sign": 492,
+        "scored": 20
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 3,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 484,
+          "before": 480,
+          "below_after": 12,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": 1.2747580527,
+          "sum_squared_error": 0.8399848488
+        },
+        "local_grid": {
+          "after": 491,
+          "before": 487,
+          "below_after": 12,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -1.8247438239,
+          "sum_squared_error": 1.0890700905
+        },
+        "phys_lf": {
+          "after": 487,
+          "before": 477,
+          "below_after": 11,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.9604153784,
+          "sum_squared_error": 1.1129839408
+        },
+        "pooled": {
+          "after": 497,
+          "before": 475,
+          "below_after": 7,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": 0.1012481698,
+          "sum_squared_error": 0.2443401457
+        },
+        "sscd": {
+          "after": 489,
+          "before": 474,
+          "below_after": 12,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -0.1273590123,
+          "sum_squared_error": 0.6545878013
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 488,
+          "before": 486,
+          "below_after": 10,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": 2.8170465893,
+          "sum_squared_error": 2.9059274469
+        },
+        "local_grid": {
+          "after": 491,
+          "before": 487,
+          "below_after": 16,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -3.7030625833,
+          "sum_squared_error": 3.9281819776
+        },
+        "phys_lf": {
+          "after": 486,
+          "before": 484,
+          "below_after": 10,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 1.3767803533,
+          "sum_squared_error": 4.0747215664
+        },
+        "pooled": {
+          "after": 496,
+          "before": 481,
+          "below_after": 6,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": 0.1868550067,
+          "sum_squared_error": 0.822416313
+        },
+        "sscd": {
+          "after": 491,
+          "before": 485,
+          "below_after": 10,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -0.149000556,
+          "sum_squared_error": 2.2511892443
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 21,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": 0.1705493535,
+          "sum_squared_error": 0.4686852573
+        },
+        "local_grid": {
+          "after": 21,
+          "before": 20,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 21,
+          "sum_error": -0.3230148762,
+          "sum_squared_error": 0.4312975694
+        },
+        "phys_lf": {
+          "after": 20,
+          "before": 20,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": -0.0941938873,
+          "sum_squared_error": 0.7431171187
+        },
+        "pooled": {
+          "after": 20,
+          "before": 19,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 21,
+          "sum_error": -0.0746929135,
+          "sum_squared_error": 0.1928201661
+        },
+        "sscd": {
+          "after": 21,
+          "before": 21,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 21,
+          "sum_error": -0.0968242832,
+          "sum_squared_error": 0.253940782
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "no_sign": 491,
+        "scored": 21
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 485,
+          "before": 480,
+          "below_after": 15,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": 0.8487690353,
+          "sum_squared_error": 0.8494324733
+        },
+        "local_grid": {
+          "after": 493,
+          "before": 491,
+          "below_after": 6,
+          "below_before": 7,
+          "n": 512,
+          "sum_error": -0.1553576492,
+          "sum_squared_error": 0.9285652934
+        },
+        "phys_lf": {
+          "after": 483,
+          "before": 480,
+          "below_after": 16,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -0.0203381175,
+          "sum_squared_error": 1.1271032045
+        },
+        "pooled": {
+          "after": 491,
+          "before": 478,
+          "below_after": 9,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -0.0523684428,
+          "sum_squared_error": 0.2300752171
+        },
+        "sscd": {
+          "after": 488,
+          "before": 484,
+          "below_after": 13,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.655490138,
+          "sum_squared_error": 0.6257054719
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 485,
+          "before": 483,
+          "below_after": 16,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": 1.936349555,
+          "sum_squared_error": 3.0806648294
+        },
+        "local_grid": {
+          "after": 490,
+          "before": 490,
+          "below_after": 9,
+          "below_before": 9,
+          "n": 512,
+          "sum_error": -0.1315299959,
+          "sum_squared_error": 3.3583427197
+        },
+        "phys_lf": {
+          "after": 488,
+          "before": 486,
+          "below_after": 12,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": 0.0231739524,
+          "sum_squared_error": 4.1091512649
+        },
+        "pooled": {
+          "after": 492,
+          "before": 478,
+          "below_after": 12,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": 0.3301125389,
+          "sum_squared_error": 0.7979875756
+        },
+        "sscd": {
+          "after": 488,
+          "before": 484,
+          "below_after": 12,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": -0.3780104031,
+          "sum_squared_error": 2.3067450991
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 21,
+          "before": 21,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 22,
+          "sum_error": -0.184458453,
+          "sum_squared_error": 0.3348868634
+        },
+        "local_grid": {
+          "after": 22,
+          "before": 22,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": 0.5446646213,
+          "sum_squared_error": 0.3680848364
+        },
+        "phys_lf": {
+          "after": 21,
+          "before": 21,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": -0.6426383857,
+          "sum_squared_error": 0.6254772358
+        },
+        "pooled": {
+          "after": 22,
+          "before": 22,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": -0.2385616232,
+          "sum_squared_error": 0.0932399119
+        },
+        "sscd": {
+          "after": 21,
+          "before": 21,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": -0.4938635916,
+          "sum_squared_error": 0.3854380619
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "no_sign": 490,
+        "scored": 22
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 4,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 492,
+          "before": 484,
+          "below_after": 11,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.3784688757,
+          "sum_squared_error": 0.8792250633
+        },
+        "local_grid": {
+          "after": 484,
+          "before": 478,
+          "below_after": 11,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.4895523668,
+          "sum_squared_error": 1.1174356772
+        },
+        "phys_lf": {
+          "after": 484,
+          "before": 477,
+          "below_after": 19,
+          "below_before": 23,
+          "n": 512,
+          "sum_error": -0.5489131689,
+          "sum_squared_error": 1.0767192419
+        },
+        "pooled": {
+          "after": 488,
+          "before": 458,
+          "below_after": 15,
+          "below_before": 30,
+          "n": 512,
+          "sum_error": -0.1095478831,
+          "sum_squared_error": 0.296045625
+        },
+        "sscd": {
+          "after": 482,
+          "before": 475,
+          "below_after": 16,
+          "below_before": 21,
+          "n": 512,
+          "sum_error": -0.5494084045,
+          "sum_squared_error": 0.6627517774
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 485,
+          "before": 480,
+          "below_after": 17,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": 0.5057366229,
+          "sum_squared_error": 3.1947209815
+        },
+        "local_grid": {
+          "after": 487,
+          "before": 487,
+          "below_after": 12,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": 1.3938134439,
+          "sum_squared_error": 3.9177657729
+        },
+        "phys_lf": {
+          "after": 482,
+          "before": 477,
+          "below_after": 19,
+          "below_before": 22,
+          "n": 512,
+          "sum_error": -1.1778945236,
+          "sum_squared_error": 3.7764103352
+        },
+        "pooled": {
+          "after": 485,
+          "before": 469,
+          "below_after": 17,
+          "below_before": 25,
+          "n": 512,
+          "sum_error": -0.1294850325,
+          "sum_squared_error": 0.9848111432
+        },
+        "sscd": {
+          "after": 479,
+          "before": 476,
+          "below_after": 18,
+          "below_before": 21,
+          "n": 512,
+          "sum_error": -0.8545799208,
+          "sum_squared_error": 2.3523723018
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 22,
+          "before": 22,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": 0.0385429881,
+          "sum_squared_error": 0.5914100286
+        },
+        "local_grid": {
+          "after": 21,
+          "before": 21,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": 0.5307817396,
+          "sum_squared_error": 0.8688305577
+        },
+        "phys_lf": {
+          "after": 21,
+          "before": 20,
+          "below_after": 1,
+          "below_before": 2,
+          "n": 22,
+          "sum_error": -1.2243312029,
+          "sum_squared_error": 0.7246215494
+        },
+        "pooled": {
+          "after": 21,
+          "before": 19,
+          "below_after": 1,
+          "below_before": 3,
+          "n": 22,
+          "sum_error": -0.417847904,
+          "sum_squared_error": 0.1950238098
+        },
+        "sscd": {
+          "after": 20,
+          "before": 20,
+          "below_after": 2,
+          "below_before": 2,
+          "n": 22,
+          "sum_error": -0.8250678809,
+          "sum_squared_error": 0.3299589345
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "no_sign": 490,
+        "scored": 22
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 486,
+          "before": 484,
+          "below_after": 17,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -1.2686521076,
+          "sum_squared_error": 0.9381491646
+        },
+        "local_grid": {
+          "after": 482,
+          "before": 479,
+          "below_after": 17,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -0.5622824989,
+          "sum_squared_error": 1.091769817
+        },
+        "phys_lf": {
+          "after": 483,
+          "before": 481,
+          "below_after": 14,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.4332434465,
+          "sum_squared_error": 1.0813727091
+        },
+        "pooled": {
+          "after": 488,
+          "before": 471,
+          "below_after": 18,
+          "below_before": 27,
+          "n": 512,
+          "sum_error": -0.525493865,
+          "sum_squared_error": 0.2520309389
+        },
+        "sscd": {
+          "after": 483,
+          "before": 481,
+          "below_after": 15,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -0.0263589971,
+          "sum_squared_error": 0.6183222242
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 486,
+          "before": 485,
+          "below_after": 17,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -1.9119076456,
+          "sum_squared_error": 3.2961302971
+        },
+        "local_grid": {
+          "after": 482,
+          "before": 481,
+          "below_after": 18,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -1.9472454173,
+          "sum_squared_error": 3.8166738823
+        },
+        "phys_lf": {
+          "after": 480,
+          "before": 477,
+          "below_after": 16,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": -1.5492019123,
+          "sum_squared_error": 3.8266681707
+        },
+        "pooled": {
+          "after": 485,
+          "before": 472,
+          "below_after": 19,
+          "below_before": 28,
+          "n": 512,
+          "sum_error": -1.1778244441,
+          "sum_squared_error": 0.8746702051
+        },
+        "sscd": {
+          "after": 488,
+          "before": 481,
+          "below_after": 13,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": -0.0015944766,
+          "sum_squared_error": 2.1622611231
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 22,
+          "before": 22,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": 0.0269779424,
+          "sum_squared_error": 0.3759867853
+        },
+        "local_grid": {
+          "after": 21,
+          "before": 21,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 22,
+          "sum_error": -1.3588799817,
+          "sum_squared_error": 0.6004412069
+        },
+        "phys_lf": {
+          "after": 22,
+          "before": 22,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 22,
+          "sum_error": -0.1563244428,
+          "sum_squared_error": 0.4496101023
+        },
+        "pooled": {
+          "after": 21,
+          "before": 21,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 22,
+          "sum_error": -0.2214750372,
+          "sum_squared_error": 0.096768562
+        },
+        "sscd": {
+          "after": 20,
+          "before": 20,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 22,
+          "sum_error": 0.2137753204,
+          "sum_squared_error": 0.3807049966
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "no_sign": 490,
+        "scored": 22
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 5,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 484,
+          "before": 479,
+          "below_after": 13,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.2231149272,
+          "sum_squared_error": 0.9062936668
+        },
+        "local_grid": {
+          "after": 481,
+          "before": 473,
+          "below_after": 19,
+          "below_before": 21,
+          "n": 512,
+          "sum_error": 0.2412785055,
+          "sum_squared_error": 1.2717429116
+        },
+        "phys_lf": {
+          "after": 487,
+          "before": 475,
+          "below_after": 13,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -0.0142495407,
+          "sum_squared_error": 1.1029394993
+        },
+        "pooled": {
+          "after": 488,
+          "before": 464,
+          "below_after": 9,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": 0.2389237424,
+          "sum_squared_error": 0.2985209553
+        },
+        "sscd": {
+          "after": 490,
+          "before": 483,
+          "below_after": 7,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 0.7122762322,
+          "sum_squared_error": 0.6274828195
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 489,
+          "before": 486,
+          "below_after": 10,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": -0.3884492418,
+          "sum_squared_error": 3.1254221746
+        },
+        "local_grid": {
+          "after": 478,
+          "before": 474,
+          "below_after": 19,
+          "below_before": 22,
+          "n": 512,
+          "sum_error": -0.132023847,
+          "sum_squared_error": 4.5094113187
+        },
+        "phys_lf": {
+          "after": 486,
+          "before": 484,
+          "below_after": 14,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 0.0439689076,
+          "sum_squared_error": 3.9799569583
+        },
+        "pooled": {
+          "after": 484,
+          "before": 471,
+          "below_after": 10,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": 0.4283739016,
+          "sum_squared_error": 1.0023503239
+        },
+        "sscd": {
+          "after": 491,
+          "before": 483,
+          "below_after": 8,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": 1.5517062853,
+          "sum_squared_error": 2.1920553952
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 23,
+          "before": 23,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 23,
+          "sum_error": -0.8535869265,
+          "sum_squared_error": 0.3705996057
+        },
+        "local_grid": {
+          "after": 22,
+          "before": 21,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 23,
+          "sum_error": 0.2012515056,
+          "sum_squared_error": 0.6316095314
+        },
+        "phys_lf": {
+          "after": 22,
+          "before": 22,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 23,
+          "sum_error": -0.2444204486,
+          "sum_squared_error": 0.4873080956
+        },
+        "pooled": {
+          "after": 23,
+          "before": 22,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 23,
+          "sum_error": -0.1167291518,
+          "sum_squared_error": 0.135593322
+        },
+        "sscd": {
+          "after": 22,
+          "before": 21,
+          "below_after": 0,
+          "below_before": 1,
+          "n": 23,
+          "sum_error": 0.3008610528,
+          "sum_squared_error": 0.4165232723
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "no_sign": 489,
+        "scored": 23
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 497,
+          "before": 490,
+          "below_after": 6,
+          "below_before": 8,
+          "n": 512,
+          "sum_error": 0.4977837408,
+          "sum_squared_error": 0.7983410135
+        },
+        "local_grid": {
+          "after": 484,
+          "before": 481,
+          "below_after": 11,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": -0.2308780017,
+          "sum_squared_error": 1.1205764724
+        },
+        "phys_lf": {
+          "after": 495,
+          "before": 493,
+          "below_after": 8,
+          "below_before": 9,
+          "n": 512,
+          "sum_error": 0.1573370506,
+          "sum_squared_error": 0.9667052964
+        },
+        "pooled": {
+          "after": 487,
+          "before": 471,
+          "below_after": 9,
+          "below_before": 19,
+          "n": 512,
+          "sum_error": 0.06592002,
+          "sum_squared_error": 0.2491869787
+        },
+        "sscd": {
+          "after": 479,
+          "before": 472,
+          "below_after": 13,
+          "below_before": 14,
+          "n": 512,
+          "sum_error": -0.1251934998,
+          "sum_squared_error": 0.7109343529
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 496,
+          "before": 493,
+          "below_after": 6,
+          "below_before": 8,
+          "n": 512,
+          "sum_error": 0.8253441531,
+          "sum_squared_error": 2.7695654822
+        },
+        "local_grid": {
+          "after": 486,
+          "before": 486,
+          "below_after": 12,
+          "below_before": 12,
+          "n": 512,
+          "sum_error": -0.4516656568,
+          "sum_squared_error": 3.9239973856
+        },
+        "phys_lf": {
+          "after": 496,
+          "before": 493,
+          "below_after": 7,
+          "below_before": 8,
+          "n": 512,
+          "sum_error": 0.4125041807,
+          "sum_squared_error": 3.3893876681
+        },
+        "pooled": {
+          "after": 485,
+          "before": 477,
+          "below_after": 11,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.0422208705,
+          "sum_squared_error": 0.8518285263
+        },
+        "sscd": {
+          "after": 480,
+          "before": 476,
+          "below_after": 15,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.6877846101,
+          "sum_squared_error": 2.52610461
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 28,
+          "before": 26,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 28,
+          "sum_error": 1.6386103502,
+          "sum_squared_error": 0.596286507
+        },
+        "local_grid": {
+          "after": 26,
+          "before": 26,
+          "below_after": 2,
+          "below_before": 2,
+          "n": 28,
+          "sum_error": -2.0557846659,
+          "sum_squared_error": 0.9191241661
+        },
+        "phys_lf": {
+          "after": 28,
+          "before": 28,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 28,
+          "sum_error": -0.0098007834,
+          "sum_squared_error": 0.5931770606
+        },
+        "pooled": {
+          "after": 28,
+          "before": 28,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 28,
+          "sum_error": -0.3811372609,
+          "sum_squared_error": 0.1082824144
+        },
+        "sscd": {
+          "after": 25,
+          "before": 25,
+          "below_after": 3,
+          "below_before": 3,
+          "n": 28,
+          "sum_error": -1.0790650246,
+          "sum_squared_error": 0.5283047121
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "no_sign": 484,
+        "scored": 28
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 6,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 482,
+          "before": 475,
+          "below_after": 15,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": 0.1836634515,
+          "sum_squared_error": 1.0170668768
+        },
+        "local_grid": {
+          "after": 484,
+          "before": 480,
+          "below_after": 14,
+          "below_before": 16,
+          "n": 512,
+          "sum_error": -0.5682170954,
+          "sum_squared_error": 1.0971870868
+        },
+        "phys_lf": {
+          "after": 483,
+          "before": 474,
+          "below_after": 14,
+          "below_before": 21,
+          "n": 512,
+          "sum_error": -1.3641215522,
+          "sum_squared_error": 1.170086232
+        },
+        "pooled": {
+          "after": 477,
+          "before": 460,
+          "below_after": 18,
+          "below_before": 32,
+          "n": 512,
+          "sum_error": -0.5542749704,
+          "sum_squared_error": 0.283261755
+        },
+        "sscd": {
+          "after": 490,
+          "before": 481,
+          "below_after": 9,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -0.6106374393,
+          "sum_squared_error": 0.6270186906
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 481,
+          "before": 474,
+          "below_after": 13,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": 0.3969508705,
+          "sum_squared_error": 3.5886931595
+        },
+        "local_grid": {
+          "after": 486,
+          "before": 480,
+          "below_after": 13,
+          "below_before": 15,
+          "n": 512,
+          "sum_error": -0.2845434989,
+          "sum_squared_error": 3.8411848886
+        },
+        "phys_lf": {
+          "after": 484,
+          "before": 477,
+          "below_after": 15,
+          "below_before": 18,
+          "n": 512,
+          "sum_error": -2.940820813,
+          "sum_squared_error": 4.0636852877
+        },
+        "pooled": {
+          "after": 479,
+          "before": 460,
+          "below_after": 18,
+          "below_before": 28,
+          "n": 512,
+          "sum_error": -0.9981679571,
+          "sum_squared_error": 0.9694917158
+        },
+        "sscd": {
+          "after": 494,
+          "before": 484,
+          "below_after": 9,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": -1.2923794637,
+          "sum_squared_error": 2.1513063009
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 14,
+          "before": 14,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 15,
+          "sum_error": 0.0630040229,
+          "sum_squared_error": 0.4470254121
+        },
+        "local_grid": {
+          "after": 13,
+          "before": 13,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 15,
+          "sum_error": -0.6428573733,
+          "sum_squared_error": 0.7365464303
+        },
+        "phys_lf": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 15,
+          "sum_error": -0.7189403482,
+          "sum_squared_error": 0.3217421193
+        },
+        "pooled": {
+          "after": 11,
+          "before": 11,
+          "below_after": 2,
+          "below_before": 2,
+          "n": 15,
+          "sum_error": -0.2935976359,
+          "sum_squared_error": 0.1764105422
+        },
+        "sscd": {
+          "after": 14,
+          "before": 14,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 15,
+          "sum_error": -0.1056831353,
+          "sum_squared_error": 0.2756924197
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "no_sign": 497,
+        "scored": 15
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "similar",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.9,
+        "local_grid": 0.8,
+        "phys_lf": 0.95,
+        "pooled": 0.8725,
+        "sscd": 0.85
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 490,
+          "before": 488,
+          "below_after": 10,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": -0.9087159833,
+          "sum_squared_error": 0.8360421301
+        },
+        "local_grid": {
+          "after": 493,
+          "before": 492,
+          "below_after": 9,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 1.2893420704,
+          "sum_squared_error": 1.0161833712
+        },
+        "phys_lf": {
+          "after": 493,
+          "before": 490,
+          "below_after": 10,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 1.4007757207,
+          "sum_squared_error": 0.9872234229
+        },
+        "pooled": {
+          "after": 487,
+          "before": 472,
+          "below_after": 11,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": 0.1375345615,
+          "sum_squared_error": 0.2450544367
+        },
+        "sscd": {
+          "after": 478,
+          "before": 471,
+          "below_after": 22,
+          "below_before": 26,
+          "n": 512,
+          "sum_error": -0.495171431,
+          "sum_squared_error": 0.6811478962
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.85,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 484,
+          "before": 484,
+          "below_after": 11,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": -1.4473956831,
+          "sum_squared_error": 2.9659348433
+        },
+        "local_grid": {
+          "after": 494,
+          "before": 492,
+          "below_after": 8,
+          "below_before": 10,
+          "n": 512,
+          "sum_error": 2.40706574,
+          "sum_squared_error": 3.5968258024
+        },
+        "phys_lf": {
+          "after": 495,
+          "before": 492,
+          "below_after": 9,
+          "below_before": 11,
+          "n": 512,
+          "sum_error": 2.6756944298,
+          "sum_squared_error": 3.3976159113
+        },
+        "pooled": {
+          "after": 488,
+          "before": 479,
+          "below_after": 9,
+          "below_before": 13,
+          "n": 512,
+          "sum_error": 0.5507366943,
+          "sum_squared_error": 0.854911823
+        },
+        "sscd": {
+          "after": 485,
+          "before": 481,
+          "below_after": 15,
+          "below_before": 17,
+          "n": 512,
+          "sum_error": -0.2970469111,
+          "sum_squared_error": 2.3925783338
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "scored": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.6,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 16,
+          "before": 16,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": -0.4770939184,
+          "sum_squared_error": 0.3287325394
+        },
+        "local_grid": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": 0.4103140516,
+          "sum_squared_error": 0.3905761211
+        },
+        "phys_lf": {
+          "after": 15,
+          "before": 15,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": 0.0889682127,
+          "sum_squared_error": 0.4319879782
+        },
+        "pooled": {
+          "after": 16,
+          "before": 16,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 16,
+          "sum_error": -0.2799316175,
+          "sum_squared_error": 0.0445433365
+        },
+        "sscd": {
+          "after": 15,
+          "before": 15,
+          "below_after": 1,
+          "below_before": 1,
+          "n": 16,
+          "sum_error": -0.7443274022,
+          "sum_squared_error": 0.1369907434
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "no_sign": 496,
+        "scored": 16
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.35,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    },
+    {
+      "case": "boundary",
+      "coverage": {
+        "dinov2": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "local_grid": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "phys_lf": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "pooled": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        },
+        "sscd": {
+          "after": 0,
+          "before": 0,
+          "below_after": 0,
+          "below_before": 0,
+          "n": 0,
+          "sum_error": 0.0,
+          "sum_squared_error": 0.0
+        }
+      },
+      "key": 7,
+      "outcomes": {
+        "no_sign": 512
+      },
+      "pilot_vetoes": 0,
+      "signal": 0.25,
+      "trials": 512,
+      "truth": {
+        "dinov2": 0.6174296864132282,
+        "local_grid": 0.6174296864132282,
+        "phys_lf": 0.6174296864132282,
+        "pooled": 0.6174296864132282,
+        "sscd": 0.6174296864132282
+      }
+    }
+  ],
+  "seed": 2026121615,
+  "versions": {
+    "ldpc": "2.4.1",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3"
+  }
+}

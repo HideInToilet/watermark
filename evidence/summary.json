@@ -1,0 +1,5494 @@
+{
+  "acquisition": "b6209275f93acc2ec89cfac41080d62bf596177f",
+  "arms": {
+    "instance": {
+      "calibration": {
+        "all": {
+          "correct_index": 87,
+          "coverage": {
+            "pooled": {
+              "after": 79,
+              "before": 78,
+              "below_after": 6,
+              "below_before": 6,
+              "n": 87,
+              "sum_error": 0.200174524,
+              "sum_squared_error": 0.1481122408
+            },
+            "sscd": {
+              "after": 79,
+              "before": 78,
+              "below_after": 6,
+              "below_before": 6,
+              "n": 87,
+              "sum_error": 0.200174524,
+              "sum_squared_error": 0.1481122408
+            }
+          },
+          "eligible_scores": 87,
+          "pilot_pass": 87,
+          "reasons": {
+            "no_sign": 9,
+            "uncertain_pooled": 7,
+            "verified": 80
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 9,
+              "U": 7,
+              "W": 80,
+              "n": 96
+            },
+            "content_path": {
+              "F": 0,
+              "N": 9,
+              "U": 7,
+              "W": 80,
+              "n": 96
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 9,
+              "U": 7,
+              "W": 80,
+              "n": 96
+            },
+            "integrated": {
+              "F": 0,
+              "N": 9,
+              "U": 7,
+              "W": 80,
+              "n": 96
+            },
+            "nominal": {
+              "F": 0,
+              "N": 9,
+              "U": 7,
+              "W": 80,
+              "n": 96
+            }
+          },
+          "status": {
+            "decoded": 87,
+            "no_sign": 9
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 24
+          }
+        },
+        "blur3": {
+          "correct_index": 22,
+          "eligible_scores": 22,
+          "pilot_pass": 22,
+          "reasons": {
+            "no_sign": 2,
+            "uncertain_pooled": 1,
+            "verified": 21
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 21,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 21,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 21,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 21,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 21,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 22,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "clean": {
+          "correct_index": 24,
+          "coverage": {
+            "pooled": {
+              "after": 21,
+              "before": 20,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 24,
+              "sum_error": 0.0616432677,
+              "sum_squared_error": 0.022526049
+            },
+            "sscd": {
+              "after": 21,
+              "before": 20,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 24,
+              "sum_error": 0.0616432677,
+              "sum_squared_error": 0.022526049
+            }
+          },
+          "eligible_scores": 24,
+          "pilot_pass": 24,
+          "reasons": {
+            "uncertain_pooled": 1,
+            "verified": 23
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 23,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 23,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 23,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 23,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 23,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 24
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 24
+          }
+        },
+        "edits": {
+          "correct_index": 63,
+          "coverage": {
+            "pooled": {
+              "after": 58,
+              "before": 58,
+              "below_after": 4,
+              "below_before": 4,
+              "n": 63,
+              "sum_error": 0.1385312563,
+              "sum_squared_error": 0.1255861918
+            },
+            "sscd": {
+              "after": 58,
+              "before": 58,
+              "below_after": 4,
+              "below_before": 4,
+              "n": 63,
+              "sum_error": 0.1385312563,
+              "sum_squared_error": 0.1255861918
+            }
+          },
+          "eligible_scores": 63,
+          "pilot_pass": 63,
+          "reasons": {
+            "no_sign": 9,
+            "uncertain_pooled": 6,
+            "verified": 57
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 9,
+              "U": 6,
+              "W": 57,
+              "n": 72
+            },
+            "content_path": {
+              "F": 0,
+              "N": 9,
+              "U": 6,
+              "W": 57,
+              "n": 72
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 9,
+              "U": 6,
+              "W": 57,
+              "n": 72
+            },
+            "integrated": {
+              "F": 0,
+              "N": 9,
+              "U": 6,
+              "W": 57,
+              "n": 72
+            },
+            "nominal": {
+              "F": 0,
+              "N": 9,
+              "U": 6,
+              "W": 57,
+              "n": 72
+            }
+          },
+          "status": {
+            "decoded": 63,
+            "no_sign": 9
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "erasing25": {
+          "correct_index": 24,
+          "eligible_scores": 24,
+          "pilot_pass": 24,
+          "reasons": {
+            "uncertain_pooled": 4,
+            "verified": 20
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 4,
+              "W": 20,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 4,
+              "W": 20,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 4,
+              "W": 20,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 4,
+              "W": 20,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 4,
+              "W": 20,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 24
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "geometry_mean": {
+          "energy": 1756.9441929666275,
+          "global_cos": 0.9464742351832549,
+          "low_cos": 0.9866742631649176
+        },
+        "jpeg25": {
+          "correct_index": 17,
+          "eligible_scores": 17,
+          "pilot_pass": 17,
+          "reasons": {
+            "no_sign": 7,
+            "uncertain_pooled": 1,
+            "verified": 16
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 7,
+              "U": 1,
+              "W": 16,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 7,
+              "U": 1,
+              "W": 16,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 7,
+              "U": 1,
+              "W": 16,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 7,
+              "U": 1,
+              "W": 16,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 7,
+              "U": 1,
+              "W": 16,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 17,
+            "no_sign": 7
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        }
+      },
+      "calibration_digest": "f3845dc7c9d97436c0896ecae3fb4e79009cf0c85e33c52311a542a9150fa6b0",
+      "diagnostic": {
+        "all": {
+          "correct_index": 76,
+          "coverage": {
+            "pooled": {
+              "after": 71,
+              "before": 68,
+              "below_after": 3,
+              "below_before": 3,
+              "n": 76,
+              "sum_error": -0.4118715896,
+              "sum_squared_error": 0.1549394132
+            },
+            "sscd": {
+              "after": 71,
+              "before": 68,
+              "below_after": 3,
+              "below_before": 3,
+              "n": 76,
+              "sum_error": -0.4118715896,
+              "sum_squared_error": 0.1549394132
+            }
+          },
+          "eligible_scores": 76,
+          "pilot_pass": 76,
+          "reasons": {
+            "content_pooled": 13,
+            "no_sign": 2,
+            "uncertain_pooled": 2,
+            "verified": 61
+          },
+          "states": {
+            "content": {
+              "F": 13,
+              "N": 2,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "content_path": {
+              "F": 13,
+              "N": 2,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "content_pc": {
+              "F": 13,
+              "N": 2,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "integrated": {
+              "F": 13,
+              "N": 2,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "nominal": {
+              "F": 13,
+              "N": 2,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            }
+          },
+          "status": {
+            "decoded": 76,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 6
+          }
+        },
+        "blur3": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "uncertain_pooled": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "bright2": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "uncertain_pooled": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 1,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "clean": {
+          "correct_index": 6,
+          "coverage": {
+            "pooled": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0493115736,
+              "sum_squared_error": 0.0032841323
+            },
+            "sscd": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0493115736,
+              "sum_squared_error": 0.0032841323
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 6
+          }
+        },
+        "edits": {
+          "correct_index": 52,
+          "coverage": {
+            "pooled": {
+              "after": 48,
+              "before": 45,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 52,
+              "sum_error": 0.0552953638,
+              "sum_squared_error": 0.1147641157
+            },
+            "sscd": {
+              "after": 48,
+              "before": 45,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 52,
+              "sum_error": 0.0552953638,
+              "sum_squared_error": 0.1147641157
+            }
+          },
+          "eligible_scores": 52,
+          "pilot_pass": 52,
+          "reasons": {
+            "content_pooled": 1,
+            "no_sign": 2,
+            "uncertain_pooled": 2,
+            "verified": 49
+          },
+          "states": {
+            "content": {
+              "F": 1,
+              "N": 2,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "content_path": {
+              "F": 1,
+              "N": 2,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "content_pc": {
+              "F": 1,
+              "N": 2,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "integrated": {
+              "F": 1,
+              "N": 2,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "nominal": {
+              "F": 1,
+              "N": 2,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            }
+          },
+          "status": {
+            "decoded": 52,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "erasing25": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "content_pooled": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 1,
+              "N": 0,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 1,
+              "N": 0,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 1,
+              "N": 0,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 1,
+              "N": 0,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 1,
+              "N": 0,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "geometry_mean": {
+          "energy": 1765.1714087314642,
+          "global_cos": 0.9459707236543154,
+          "low_cos": 0.986420549561997
+        },
+        "jpeg25": {
+          "correct_index": 5,
+          "eligible_scores": 5,
+          "pilot_pass": 5,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 5,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "jpeg70": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "median7": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise001": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise005": {
+          "correct_index": 5,
+          "eligible_scores": 5,
+          "pilot_pass": 5,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 5,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "regen06": {
+          "correct_index": 6,
+          "coverage": {
+            "pooled": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0928226658,
+              "sum_squared_error": 0.0081116952
+            },
+            "sscd": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0928226658,
+              "sum_squared_error": 0.0081116952
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd15": {
+          "correct_index": 6,
+          "coverage": {
+            "pooled": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.1337771596,
+              "sum_squared_error": 0.010194152
+            },
+            "sscd": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.1337771596,
+              "sum_squared_error": 0.010194152
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "content_pooled": 6
+          },
+          "states": {
+            "content": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_path": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "integrated": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "nominal": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd21": {
+          "correct_index": 6,
+          "coverage": {
+            "pooled": {
+              "after": 5,
+              "before": 5,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.1912555545,
+              "sum_squared_error": 0.018585318
+            },
+            "sscd": {
+              "after": 5,
+              "before": 5,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.1912555545,
+              "sum_squared_error": 0.018585318
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "content_pooled": 6
+          },
+          "states": {
+            "content": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_path": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "integrated": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "nominal": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "resize05": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "correct_index": 185,
+          "coverage": {
+            "pooled": {
+              "after": 174,
+              "before": 171,
+              "below_after": 6,
+              "below_before": 7,
+              "n": 185,
+              "sum_error": 0.4642424999,
+              "sum_squared_error": 0.4161197948
+            },
+            "sscd": {
+              "after": 174,
+              "before": 171,
+              "below_after": 6,
+              "below_before": 7,
+              "n": 185,
+              "sum_error": 0.4642424999,
+              "sum_squared_error": 0.4161197948
+            }
+          },
+          "eligible_scores": 185,
+          "pilot_pass": 185,
+          "reasons": {
+            "content_pooled": 25,
+            "no_sign": 23,
+            "uncertain_pooled": 6,
+            "verified": 154
+          },
+          "states": {
+            "content": {
+              "F": 25,
+              "N": 23,
+              "U": 6,
+              "W": 154,
+              "n": 208
+            },
+            "content_path": {
+              "F": 25,
+              "N": 23,
+              "U": 6,
+              "W": 154,
+              "n": 208
+            },
+            "content_pc": {
+              "F": 25,
+              "N": 23,
+              "U": 6,
+              "W": 154,
+              "n": 208
+            },
+            "integrated": {
+              "F": 25,
+              "N": 23,
+              "U": 6,
+              "W": 154,
+              "n": 208
+            },
+            "nominal": {
+              "F": 25,
+              "N": 23,
+              "U": 6,
+              "W": 154,
+              "n": 208
+            }
+          },
+          "status": {
+            "decoded": 185,
+            "no_sign": 23
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 16
+          }
+        },
+        "blur3": {
+          "correct_index": 13,
+          "eligible_scores": 13,
+          "pilot_pass": 13,
+          "reasons": {
+            "no_sign": 3,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 13,
+            "no_sign": 3
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "bright2": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "uncertain_pooled": 1,
+            "verified": 14
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "clean": {
+          "correct_index": 16,
+          "coverage": {
+            "pooled": {
+              "after": 16,
+              "before": 16,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 16,
+              "sum_error": -0.1409011205,
+              "sum_squared_error": 0.0082066295
+            },
+            "sscd": {
+              "after": 16,
+              "before": 16,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 16,
+              "sum_error": -0.1409011205,
+              "sum_squared_error": 0.0082066295
+            }
+          },
+          "eligible_scores": 16,
+          "pilot_pass": 16,
+          "reasons": {
+            "verified": 16
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 16,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 16,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 16,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 16,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 16,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 16
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 16
+          }
+        },
+        "edits": {
+          "correct_index": 127,
+          "coverage": {
+            "pooled": {
+              "after": 122,
+              "before": 120,
+              "below_after": 4,
+              "below_before": 5,
+              "n": 127,
+              "sum_error": 0.1439845083,
+              "sum_squared_error": 0.2561460004
+            },
+            "sscd": {
+              "after": 122,
+              "before": 120,
+              "below_after": 4,
+              "below_before": 5,
+              "n": 127,
+              "sum_error": 0.1439845083,
+              "sum_squared_error": 0.2561460004
+            }
+          },
+          "eligible_scores": 127,
+          "pilot_pass": 127,
+          "reasons": {
+            "no_sign": 17,
+            "uncertain_pooled": 4,
+            "verified": 123
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 17,
+              "U": 4,
+              "W": 123,
+              "n": 144
+            },
+            "content_path": {
+              "F": 0,
+              "N": 17,
+              "U": 4,
+              "W": 123,
+              "n": 144
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 17,
+              "U": 4,
+              "W": 123,
+              "n": 144
+            },
+            "integrated": {
+              "F": 0,
+              "N": 17,
+              "U": 4,
+              "W": 123,
+              "n": 144
+            },
+            "nominal": {
+              "F": 0,
+              "N": 17,
+              "U": 4,
+              "W": 123,
+              "n": 144
+            }
+          },
+          "status": {
+            "decoded": 127,
+            "no_sign": 17
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "erasing25": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "uncertain_pooled": 3,
+            "verified": 12
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 3,
+              "W": 12,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 3,
+              "W": 12,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 3,
+              "W": 12,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 3,
+              "W": 12,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 3,
+              "W": 12,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "geometry_mean": {
+          "energy": 1751.401643147984,
+          "global_cos": 0.9467045284713989,
+          "low_cos": 0.9867189493937724
+        },
+        "jpeg25": {
+          "correct_index": 12,
+          "eligible_scores": 12,
+          "pilot_pass": 12,
+          "reasons": {
+            "no_sign": 4,
+            "verified": 12
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 4,
+              "U": 0,
+              "W": 12,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 4,
+              "U": 0,
+              "W": 12,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 4,
+              "U": 0,
+              "W": 12,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 4,
+              "U": 0,
+              "W": 12,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 4,
+              "U": 0,
+              "W": 12,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 12,
+            "no_sign": 4
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "jpeg70": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 15
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "median7": {
+          "correct_index": 14,
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "no_sign": 2,
+            "verified": 14
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 14,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 14,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 14,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 14,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 14,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise001": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 15
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise005": {
+          "correct_index": 13,
+          "eligible_scores": 13,
+          "pilot_pass": 13,
+          "reasons": {
+            "no_sign": 3,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 3,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 13,
+            "no_sign": 3
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "regen06": {
+          "correct_index": 15,
+          "coverage": {
+            "pooled": {
+              "after": 13,
+              "before": 12,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 15,
+              "sum_error": 0.0868509991,
+              "sum_squared_error": 0.0585162403
+            },
+            "sscd": {
+              "after": 13,
+              "before": 12,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 15,
+              "sum_error": 0.0868509991,
+              "sum_squared_error": 0.0585162403
+            }
+          },
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 15
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd15": {
+          "correct_index": 14,
+          "coverage": {
+            "pooled": {
+              "after": 12,
+              "before": 12,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": 0.0954728548,
+              "sum_squared_error": 0.0627971902
+            },
+            "sscd": {
+              "after": 12,
+              "before": 12,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": 0.0954728548,
+              "sum_squared_error": 0.0627971902
+            }
+          },
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "content_pooled": 13,
+            "no_sign": 2,
+            "uncertain_pooled": 1
+          },
+          "states": {
+            "content": {
+              "F": 13,
+              "N": 2,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "content_path": {
+              "F": 13,
+              "N": 2,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 13,
+              "N": 2,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "integrated": {
+              "F": 13,
+              "N": 2,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "nominal": {
+              "F": 13,
+              "N": 2,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd21": {
+          "correct_index": 13,
+          "coverage": {
+            "pooled": {
+              "after": 11,
+              "before": 11,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 13,
+              "sum_error": 0.2788352582,
+              "sum_squared_error": 0.0304537344
+            },
+            "sscd": {
+              "after": 11,
+              "before": 11,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 13,
+              "sum_error": 0.2788352582,
+              "sum_squared_error": 0.0304537344
+            }
+          },
+          "eligible_scores": 13,
+          "pilot_pass": 13,
+          "reasons": {
+            "content_pooled": 12,
+            "no_sign": 3,
+            "uncertain_pooled": 1
+          },
+          "states": {
+            "content": {
+              "F": 12,
+              "N": 3,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "content_path": {
+              "F": 12,
+              "N": 3,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 12,
+              "N": 3,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "integrated": {
+              "F": 12,
+              "N": 3,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            },
+            "nominal": {
+              "F": 12,
+              "N": 3,
+              "U": 1,
+              "W": 0,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 13,
+            "no_sign": 3
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "resize05": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 15
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 15,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        }
+      },
+      "thresholds": {
+        "bit_max": 26,
+        "content_z": 1.959963984540054,
+        "cosine_max": 0.11566690264751822,
+        "distance_max": 0.9141539585947915,
+        "phys_min": -1.0,
+        "pooled_min": 0.40554576863373004,
+        "sscd_min": 0.40554576863373004
+      }
+    },
+    "main": {
+      "calibration": {
+        "all": {
+          "correct_index": 88,
+          "coverage": {
+            "dinov2": {
+              "after": 87,
+              "before": 86,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 88,
+              "sum_error": 0.7693236726,
+              "sum_squared_error": 0.4410758394
+            },
+            "local_grid": {
+              "after": 87,
+              "before": 85,
+              "below_after": 1,
+              "below_before": 2,
+              "n": 88,
+              "sum_error": -0.7037750542,
+              "sum_squared_error": 0.514942358
+            },
+            "phys_lf": {
+              "after": 83,
+              "before": 83,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 88,
+              "sum_error": -1.0140293967,
+              "sum_squared_error": 0.7867892445
+            },
+            "pooled": {
+              "after": 87,
+              "before": 85,
+              "below_after": 1,
+              "below_before": 3,
+              "n": 88,
+              "sum_error": -0.1502927834,
+              "sum_squared_error": 0.1242211461
+            },
+            "sscd": {
+              "after": 85,
+              "before": 85,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 88,
+              "sum_error": 0.0026776818,
+              "sum_squared_error": 0.3239615571
+            }
+          },
+          "eligible_scores": 88,
+          "pilot_pass": 88,
+          "reasons": {
+            "no_sign": 8,
+            "uncertain_phys_lf": 1,
+            "uncertain_pooled": 5,
+            "uncertain_pooled_phys_lf": 5,
+            "verified": 77
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 77,
+              "n": 96
+            },
+            "content_path": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 77,
+              "n": 96
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 77,
+              "n": 96
+            },
+            "integrated": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 77,
+              "n": 96
+            },
+            "nominal": {
+              "F": 5,
+              "N": 8,
+              "U": 6,
+              "W": 77,
+              "n": 96
+            }
+          },
+          "status": {
+            "decoded": 88,
+            "no_sign": 8
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 24
+          }
+        },
+        "blur3": {
+          "correct_index": 22,
+          "eligible_scores": 22,
+          "pilot_pass": 22,
+          "reasons": {
+            "no_sign": 2,
+            "verified": 22
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 22,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 22,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 22,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 22,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 2,
+              "U": 0,
+              "W": 22,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 22,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "clean": {
+          "correct_index": 24,
+          "coverage": {
+            "dinov2": {
+              "after": 24,
+              "before": 23,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 24,
+              "sum_error": 0.1414561321,
+              "sum_squared_error": 0.0377530878
+            },
+            "local_grid": {
+              "after": 23,
+              "before": 23,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 24,
+              "sum_error": -0.1064184544,
+              "sum_squared_error": 0.0456232987
+            },
+            "phys_lf": {
+              "after": 23,
+              "before": 23,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 24,
+              "sum_error": -0.2225178011,
+              "sum_squared_error": 0.0555975873
+            },
+            "pooled": {
+              "after": 24,
+              "before": 24,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 24,
+              "sum_error": -0.022933966,
+              "sum_squared_error": 0.0072884231
+            },
+            "sscd": {
+              "after": 24,
+              "before": 24,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 24,
+              "sum_error": 0.0213978632,
+              "sum_squared_error": 0.017954855
+            }
+          },
+          "eligible_scores": 24,
+          "pilot_pass": 24,
+          "reasons": {
+            "verified": 24
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 24,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 24,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 24,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 24,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 24,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 24
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 24
+          }
+        },
+        "edits": {
+          "correct_index": 64,
+          "coverage": {
+            "dinov2": {
+              "after": 63,
+              "before": 63,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 64,
+              "sum_error": 0.6278675405,
+              "sum_squared_error": 0.4033227516
+            },
+            "local_grid": {
+              "after": 64,
+              "before": 62,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 64,
+              "sum_error": -0.5973565998,
+              "sum_squared_error": 0.4693190593
+            },
+            "phys_lf": {
+              "after": 60,
+              "before": 60,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 64,
+              "sum_error": -0.7915115956,
+              "sum_squared_error": 0.7311916572
+            },
+            "pooled": {
+              "after": 63,
+              "before": 61,
+              "below_after": 1,
+              "below_before": 3,
+              "n": 64,
+              "sum_error": -0.1273588174,
+              "sum_squared_error": 0.116932723
+            },
+            "sscd": {
+              "after": 61,
+              "before": 61,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 64,
+              "sum_error": -0.0187201813,
+              "sum_squared_error": 0.306006702
+            }
+          },
+          "eligible_scores": 64,
+          "pilot_pass": 64,
+          "reasons": {
+            "no_sign": 8,
+            "uncertain_phys_lf": 1,
+            "uncertain_pooled": 5,
+            "uncertain_pooled_phys_lf": 5,
+            "verified": 53
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 53,
+              "n": 72
+            },
+            "content_path": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 53,
+              "n": 72
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 53,
+              "n": 72
+            },
+            "integrated": {
+              "F": 0,
+              "N": 8,
+              "U": 11,
+              "W": 53,
+              "n": 72
+            },
+            "nominal": {
+              "F": 5,
+              "N": 8,
+              "U": 6,
+              "W": 53,
+              "n": 72
+            }
+          },
+          "status": {
+            "decoded": 64,
+            "no_sign": 8
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "erasing25": {
+          "correct_index": 24,
+          "eligible_scores": 24,
+          "pilot_pass": 24,
+          "reasons": {
+            "uncertain_phys_lf": 1,
+            "uncertain_pooled": 5,
+            "uncertain_pooled_phys_lf": 5,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 11,
+              "W": 13,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 11,
+              "W": 13,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 11,
+              "W": 13,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 11,
+              "W": 13,
+              "n": 24
+            },
+            "nominal": {
+              "F": 5,
+              "N": 0,
+              "U": 6,
+              "W": 13,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 24
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "geometry_mean": {
+          "energy": 1757.4084807146976,
+          "global_cos": 0.94649417903187,
+          "low_cos": 0.9865884454532937
+        },
+        "jpeg25": {
+          "correct_index": 18,
+          "eligible_scores": 18,
+          "pilot_pass": 18,
+          "reasons": {
+            "no_sign": 6,
+            "verified": 18
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 6,
+              "U": 0,
+              "W": 18,
+              "n": 24
+            },
+            "content_path": {
+              "F": 0,
+              "N": 6,
+              "U": 0,
+              "W": 18,
+              "n": 24
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 6,
+              "U": 0,
+              "W": 18,
+              "n": 24
+            },
+            "integrated": {
+              "F": 0,
+              "N": 6,
+              "U": 0,
+              "W": 18,
+              "n": 24
+            },
+            "nominal": {
+              "F": 0,
+              "N": 6,
+              "U": 0,
+              "W": 18,
+              "n": 24
+            }
+          },
+          "status": {
+            "decoded": 18,
+            "no_sign": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        }
+      },
+      "calibration_digest": "55361ba29f4ce7a73c9df288125be7f5d0dc9a6a95ac7ee1630add1cbed80516",
+      "diagnostic": {
+        "all": {
+          "correct_index": 75,
+          "coverage": {
+            "dinov2": {
+              "after": 74,
+              "before": 74,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 75,
+              "sum_error": -1.0575242486,
+              "sum_squared_error": 0.3515928174
+            },
+            "local_grid": {
+              "after": 65,
+              "before": 65,
+              "below_after": 5,
+              "below_before": 5,
+              "n": 75,
+              "sum_error": -0.7628656774,
+              "sum_squared_error": 0.5015928128
+            },
+            "phys_lf": {
+              "after": 69,
+              "before": 68,
+              "below_after": 1,
+              "below_before": 2,
+              "n": 75,
+              "sum_error": 1.2030832051,
+              "sum_squared_error": 0.7268445739
+            },
+            "pooled": {
+              "after": 73,
+              "before": 72,
+              "below_after": 1,
+              "below_before": 2,
+              "n": 75,
+              "sum_error": -0.2325217658,
+              "sum_squared_error": 0.1362264022
+            },
+            "sscd": {
+              "after": 70,
+              "before": 67,
+              "below_after": 2,
+              "below_before": 3,
+              "n": 75,
+              "sum_error": -0.160526312,
+              "sum_squared_error": 0.5491736346
+            }
+          },
+          "eligible_scores": 75,
+          "pilot_pass": 75,
+          "reasons": {
+            "content_pooled": 12,
+            "no_sign": 3,
+            "uncertain_phys_lf": 1,
+            "uncertain_pooled": 1,
+            "verified": 61
+          },
+          "states": {
+            "content": {
+              "F": 12,
+              "N": 3,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "content_path": {
+              "F": 12,
+              "N": 3,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "content_pc": {
+              "F": 12,
+              "N": 3,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "integrated": {
+              "F": 12,
+              "N": 3,
+              "U": 2,
+              "W": 61,
+              "n": 78
+            },
+            "nominal": {
+              "F": 13,
+              "N": 3,
+              "U": 1,
+              "W": 61,
+              "n": 78
+            }
+          },
+          "status": {
+            "decoded": 75,
+            "no_sign": 3
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 6
+          }
+        },
+        "blur3": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "bright2": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "clean": {
+          "correct_index": 6,
+          "coverage": {
+            "dinov2": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0335500409,
+              "sum_squared_error": 0.0038154563
+            },
+            "local_grid": {
+              "after": 5,
+              "before": 5,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.1839999687,
+              "sum_squared_error": 0.0175758408
+            },
+            "phys_lf": {
+              "after": 5,
+              "before": 5,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": 0.1004933607,
+              "sum_squared_error": 0.0169186102
+            },
+            "pooled": {
+              "after": 5,
+              "before": 5,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.0566443503,
+              "sum_squared_error": 0.0047772301
+            },
+            "sscd": {
+              "after": 6,
+              "before": 4,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.0901586243,
+              "sum_squared_error": 0.0197666955
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 6
+          }
+        },
+        "edits": {
+          "correct_index": 51,
+          "coverage": {
+            "dinov2": {
+              "after": 50,
+              "before": 50,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 51,
+              "sum_error": -0.5517697987,
+              "sum_squared_error": 0.2585393163
+            },
+            "local_grid": {
+              "after": 43,
+              "before": 43,
+              "below_after": 3,
+              "below_before": 3,
+              "n": 51,
+              "sum_error": -0.4181884408,
+              "sum_squared_error": 0.3468924485
+            },
+            "phys_lf": {
+              "after": 48,
+              "before": 47,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 51,
+              "sum_error": 0.7773521094,
+              "sum_squared_error": 0.4186829663
+            },
+            "pooled": {
+              "after": 50,
+              "before": 49,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 51,
+              "sum_error": 0.0516822334,
+              "sum_squared_error": 0.1054138772
+            },
+            "sscd": {
+              "after": 47,
+              "before": 46,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 51,
+              "sum_error": 0.3365484269,
+              "sum_squared_error": 0.38347663
+            }
+          },
+          "eligible_scores": 51,
+          "pilot_pass": 51,
+          "reasons": {
+            "no_sign": 3,
+            "uncertain_phys_lf": 1,
+            "uncertain_pooled": 1,
+            "verified": 49
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 3,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "content_path": {
+              "F": 0,
+              "N": 3,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 3,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "integrated": {
+              "F": 0,
+              "N": 3,
+              "U": 2,
+              "W": 49,
+              "n": 54
+            },
+            "nominal": {
+              "F": 1,
+              "N": 3,
+              "U": 1,
+              "W": 49,
+              "n": 54
+            }
+          },
+          "status": {
+            "decoded": 51,
+            "no_sign": 3
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "erasing25": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "uncertain_phys_lf": 1,
+            "uncertain_pooled": 1,
+            "verified": 4
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 4,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 4,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 4,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 4,
+              "n": 6
+            },
+            "nominal": {
+              "F": 1,
+              "N": 0,
+              "U": 1,
+              "W": 4,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "geometry_mean": {
+          "energy": 1752.071243319606,
+          "global_cos": 0.9463195562615733,
+          "low_cos": 0.9865622375171571
+        },
+        "jpeg25": {
+          "correct_index": 5,
+          "eligible_scores": 5,
+          "pilot_pass": 5,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 5,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "jpeg70": {
+          "correct_index": 5,
+          "eligible_scores": 5,
+          "pilot_pass": 5,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 5,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "median7": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise001": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise005": {
+          "correct_index": 5,
+          "eligible_scores": 5,
+          "pilot_pass": 5,
+          "reasons": {
+            "no_sign": 1,
+            "verified": 5
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 0,
+              "W": 5,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 5,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "regen06": {
+          "correct_index": 6,
+          "coverage": {
+            "dinov2": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.1117290792,
+              "sum_squared_error": 0.0246158298
+            },
+            "local_grid": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": 0.1145550467,
+              "sum_squared_error": 0.0159024796
+            },
+            "phys_lf": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0720070212,
+              "sum_squared_error": 0.0358809995
+            },
+            "pooled": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": 0.0215524367,
+              "sum_squared_error": 0.0029160851
+            },
+            "sscd": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": 0.1170717182,
+              "sum_squared_error": 0.0217428292
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd15": {
+          "correct_index": 6,
+          "coverage": {
+            "dinov2": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.2232434012,
+              "sum_squared_error": 0.0447574643
+            },
+            "local_grid": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0109896845,
+              "sum_squared_error": 0.008734095
+            },
+            "phys_lf": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": 0.1132999166,
+              "sum_squared_error": 0.0391386419
+            },
+            "pooled": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.0968657823,
+              "sum_squared_error": 0.0147680242
+            },
+            "sscd": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.1757627954,
+              "sum_squared_error": 0.02363222
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "content_pooled": 6
+          },
+          "states": {
+            "content": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_path": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "integrated": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "nominal": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd21": {
+          "correct_index": 6,
+          "coverage": {
+            "dinov2": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.1372319286,
+              "sum_squared_error": 0.0198647508
+            },
+            "local_grid": {
+              "after": 5,
+              "before": 5,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.26424263,
+              "sum_squared_error": 0.1124879489
+            },
+            "phys_lf": {
+              "after": 4,
+              "before": 4,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": 0.2839448396,
+              "sum_squared_error": 0.216223356
+            },
+            "pooled": {
+              "after": 6,
+              "before": 6,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 6,
+              "sum_error": -0.1522463033,
+              "sum_squared_error": 0.0083511856
+            },
+            "sscd": {
+              "after": 5,
+              "before": 5,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 6,
+              "sum_error": -0.3482250374,
+              "sum_squared_error": 0.1005552599
+            }
+          },
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "content_pooled": 6
+          },
+          "states": {
+            "content": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_path": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "integrated": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            },
+            "nominal": {
+              "F": 6,
+              "N": 0,
+              "U": 0,
+              "W": 0,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "resize05": {
+          "correct_index": 6,
+          "eligible_scores": 6,
+          "pilot_pass": 6,
+          "reasons": {
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            },
+            "nominal": {
+              "F": 0,
+              "N": 0,
+              "U": 0,
+              "W": 6,
+              "n": 6
+            }
+          },
+          "status": {
+            "decoded": 6
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "correct_index": 185,
+          "coverage": {
+            "dinov2": {
+              "after": 176,
+              "before": 175,
+              "below_after": 7,
+              "below_before": 7,
+              "n": 185,
+              "sum_error": -1.7720166968,
+              "sum_squared_error": 1.2555332166
+            },
+            "local_grid": {
+              "after": 176,
+              "before": 175,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 185,
+              "sum_error": 3.1102134024,
+              "sum_squared_error": 1.6502684864
+            },
+            "phys_lf": {
+              "after": 173,
+              "before": 172,
+              "below_after": 6,
+              "below_before": 7,
+              "n": 185,
+              "sum_error": -0.4506147762,
+              "sum_squared_error": 1.8828903917
+            },
+            "pooled": {
+              "after": 170,
+              "before": 164,
+              "below_after": 11,
+              "below_before": 15,
+              "n": 185,
+              "sum_error": -0.9004699033,
+              "sum_squared_error": 0.4344999669
+            },
+            "sscd": {
+              "after": 175,
+              "before": 173,
+              "below_after": 9,
+              "below_before": 11,
+              "n": 185,
+              "sum_error": -2.8268155838,
+              "sum_squared_error": 0.7855526267
+            }
+          },
+          "eligible_scores": 185,
+          "pilot_pass": 185,
+          "reasons": {
+            "content_pooled": 25,
+            "no_sign": 23,
+            "purification_drift": 2,
+            "uncertain_pooled": 29,
+            "uncertain_pooled_sscd": 2,
+            "verified": 127
+          },
+          "states": {
+            "content": {
+              "F": 25,
+              "N": 23,
+              "U": 31,
+              "W": 129,
+              "n": 208
+            },
+            "content_path": {
+              "F": 25,
+              "N": 23,
+              "U": 31,
+              "W": 129,
+              "n": 208
+            },
+            "content_pc": {
+              "F": 25,
+              "N": 23,
+              "U": 33,
+              "W": 127,
+              "n": 208
+            },
+            "integrated": {
+              "F": 25,
+              "N": 23,
+              "U": 33,
+              "W": 127,
+              "n": 208
+            },
+            "nominal": {
+              "F": 36,
+              "N": 23,
+              "U": 22,
+              "W": 127,
+              "n": 208
+            }
+          },
+          "status": {
+            "decoded": 185,
+            "no_sign": 23
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 16
+          }
+        },
+        "blur3": {
+          "correct_index": 14,
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "no_sign": 2,
+            "uncertain_pooled": 1,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "nominal": {
+              "F": 1,
+              "N": 2,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "bright2": {
+          "correct_index": 14,
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "no_sign": 2,
+            "uncertain_pooled": 3,
+            "verified": 11
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "nominal": {
+              "F": 1,
+              "N": 2,
+              "U": 2,
+              "W": 11,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "clean": {
+          "correct_index": 16,
+          "coverage": {
+            "dinov2": {
+              "after": 14,
+              "before": 14,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 16,
+              "sum_error": -0.1832261229,
+              "sum_squared_error": 0.0396745561
+            },
+            "local_grid": {
+              "after": 16,
+              "before": 16,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 16,
+              "sum_error": -0.1047132757,
+              "sum_squared_error": 0.0445222669
+            },
+            "phys_lf": {
+              "after": 15,
+              "before": 15,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 16,
+              "sum_error": -0.0031036899,
+              "sum_squared_error": 0.0457630175
+            },
+            "pooled": {
+              "after": 14,
+              "before": 14,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 16,
+              "sum_error": -0.1867988846,
+              "sum_squared_error": 0.0125169703
+            },
+            "sscd": {
+              "after": 14,
+              "before": 14,
+              "below_after": 2,
+              "below_before": 2,
+              "n": 16,
+              "sum_error": -0.3412256021,
+              "sum_squared_error": 0.0296725456
+            }
+          },
+          "eligible_scores": 16,
+          "pilot_pass": 16,
+          "reasons": {
+            "uncertain_pooled": 2,
+            "verified": 14
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 14,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 14,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 14,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 0,
+              "U": 2,
+              "W": 14,
+              "n": 16
+            },
+            "nominal": {
+              "F": 1,
+              "N": 0,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 16
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 16
+          }
+        },
+        "edits": {
+          "correct_index": 126,
+          "coverage": {
+            "dinov2": {
+              "after": 121,
+              "before": 121,
+              "below_after": 3,
+              "below_before": 3,
+              "n": 126,
+              "sum_error": -1.0282124747,
+              "sum_squared_error": 0.818177155
+            },
+            "local_grid": {
+              "after": 120,
+              "before": 119,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 126,
+              "sum_error": 2.165634522,
+              "sum_squared_error": 0.9682868159
+            },
+            "phys_lf": {
+              "after": 115,
+              "before": 114,
+              "below_after": 6,
+              "below_before": 7,
+              "n": 126,
+              "sum_error": -0.7502081836,
+              "sum_squared_error": 1.4795984086
+            },
+            "pooled": {
+              "after": 117,
+              "before": 111,
+              "below_after": 6,
+              "below_before": 10,
+              "n": 126,
+              "sum_error": -0.6998669956,
+              "sum_squared_error": 0.3259075768
+            },
+            "sscd": {
+              "after": 118,
+              "before": 117,
+              "below_after": 7,
+              "below_before": 8,
+              "n": 126,
+              "sum_error": -2.0739975561,
+              "sum_squared_error": 0.5596512137
+            }
+          },
+          "eligible_scores": 126,
+          "pilot_pass": 126,
+          "reasons": {
+            "content_pooled": 1,
+            "no_sign": 18,
+            "purification_drift": 2,
+            "uncertain_pooled": 21,
+            "verified": 102
+          },
+          "states": {
+            "content": {
+              "F": 1,
+              "N": 18,
+              "U": 21,
+              "W": 104,
+              "n": 144
+            },
+            "content_path": {
+              "F": 1,
+              "N": 18,
+              "U": 21,
+              "W": 104,
+              "n": 144
+            },
+            "content_pc": {
+              "F": 1,
+              "N": 18,
+              "U": 23,
+              "W": 102,
+              "n": 144
+            },
+            "integrated": {
+              "F": 1,
+              "N": 18,
+              "U": 23,
+              "W": 102,
+              "n": 144
+            },
+            "nominal": {
+              "F": 6,
+              "N": 18,
+              "U": 18,
+              "W": 102,
+              "n": 144
+            }
+          },
+          "status": {
+            "decoded": 126,
+            "no_sign": 18
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "erasing25": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "content_pooled": 1,
+            "no_sign": 1,
+            "purification_drift": 2,
+            "uncertain_pooled": 6,
+            "verified": 6
+          },
+          "states": {
+            "content": {
+              "F": 1,
+              "N": 1,
+              "U": 6,
+              "W": 8,
+              "n": 16
+            },
+            "content_path": {
+              "F": 1,
+              "N": 1,
+              "U": 6,
+              "W": 8,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 1,
+              "N": 1,
+              "U": 8,
+              "W": 6,
+              "n": 16
+            },
+            "integrated": {
+              "F": 1,
+              "N": 1,
+              "U": 8,
+              "W": 6,
+              "n": 16
+            },
+            "nominal": {
+              "F": 3,
+              "N": 1,
+              "U": 6,
+              "W": 6,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "geometry_mean": {
+          "energy": 1745.9074947727322,
+          "global_cos": 0.9468601938526438,
+          "low_cos": 0.9867607605866904
+        },
+        "jpeg25": {
+          "correct_index": 12,
+          "eligible_scores": 12,
+          "pilot_pass": 12,
+          "reasons": {
+            "no_sign": 4,
+            "uncertain_pooled": 2,
+            "verified": 10
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 4,
+              "U": 2,
+              "W": 10,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 4,
+              "U": 2,
+              "W": 10,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 4,
+              "U": 2,
+              "W": 10,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 4,
+              "U": 2,
+              "W": 10,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 4,
+              "U": 2,
+              "W": 10,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 12,
+            "no_sign": 4
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "jpeg70": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "uncertain_pooled": 1,
+            "verified": 14
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 1,
+              "W": 14,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "median7": {
+          "correct_index": 14,
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "no_sign": 2,
+            "uncertain_pooled": 1,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 1,
+              "W": 13,
+              "n": 16
+            },
+            "nominal": {
+              "F": 1,
+              "N": 2,
+              "U": 0,
+              "W": 13,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise001": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "uncertain_pooled": 2,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "noise005": {
+          "correct_index": 12,
+          "eligible_scores": 12,
+          "pilot_pass": 12,
+          "reasons": {
+            "no_sign": 4,
+            "uncertain_pooled": 3,
+            "verified": 9
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 4,
+              "U": 3,
+              "W": 9,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 4,
+              "U": 3,
+              "W": 9,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 4,
+              "U": 3,
+              "W": 9,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 4,
+              "U": 3,
+              "W": 9,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 4,
+              "U": 3,
+              "W": 9,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 12,
+            "no_sign": 4
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "regen06": {
+          "correct_index": 14,
+          "coverage": {
+            "dinov2": {
+              "after": 13,
+              "before": 12,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": 0.0384788561,
+              "sum_squared_error": 0.2310163118
+            },
+            "local_grid": {
+              "after": 14,
+              "before": 14,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 14,
+              "sum_error": -0.3697701565,
+              "sum_squared_error": 0.1343671242
+            },
+            "phys_lf": {
+              "after": 14,
+              "before": 14,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 14,
+              "sum_error": -0.063864341,
+              "sum_squared_error": 0.1528205803
+            },
+            "pooled": {
+              "after": 12,
+              "before": 12,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": -0.0973540231,
+              "sum_squared_error": 0.0545664371
+            },
+            "sscd": {
+              "after": 14,
+              "before": 13,
+              "below_after": 0,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": -0.0578481074,
+              "sum_squared_error": 0.0496977235
+            }
+          },
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "no_sign": 2,
+            "uncertain_pooled": 3,
+            "verified": 11
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 2,
+              "U": 3,
+              "W": 11,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd15": {
+          "correct_index": 15,
+          "coverage": {
+            "dinov2": {
+              "after": 15,
+              "before": 15,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 15,
+              "sum_error": -0.5090872336,
+              "sum_squared_error": 0.1050247764
+            },
+            "local_grid": {
+              "after": 13,
+              "before": 13,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 15,
+              "sum_error": 1.0930160858,
+              "sum_squared_error": 0.3381885314
+            },
+            "phys_lf": {
+              "after": 15,
+              "before": 15,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 15,
+              "sum_error": -0.0465556755,
+              "sum_squared_error": 0.0796182154
+            },
+            "pooled": {
+              "after": 14,
+              "before": 14,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 15,
+              "sum_error": 0.0583546349,
+              "sum_squared_error": 0.0195428062
+            },
+            "sscd": {
+              "after": 15,
+              "before": 15,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 15,
+              "sum_error": -0.0676161107,
+              "sum_squared_error": 0.0572229798
+            }
+          },
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "content_pooled": 12,
+            "no_sign": 1,
+            "uncertain_pooled": 2,
+            "uncertain_pooled_sscd": 1
+          },
+          "states": {
+            "content": {
+              "F": 12,
+              "N": 1,
+              "U": 3,
+              "W": 0,
+              "n": 16
+            },
+            "content_path": {
+              "F": 12,
+              "N": 1,
+              "U": 3,
+              "W": 0,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 12,
+              "N": 1,
+              "U": 3,
+              "W": 0,
+              "n": 16
+            },
+            "integrated": {
+              "F": 12,
+              "N": 1,
+              "U": 3,
+              "W": 0,
+              "n": 16
+            },
+            "nominal": {
+              "F": 15,
+              "N": 1,
+              "U": 0,
+              "W": 0,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "reprompt_sd21": {
+          "correct_index": 14,
+          "coverage": {
+            "dinov2": {
+              "after": 13,
+              "before": 13,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": -0.0899697216,
+              "sum_squared_error": 0.0616404174
+            },
+            "local_grid": {
+              "after": 13,
+              "before": 13,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 14,
+              "sum_error": 0.3260462267,
+              "sum_squared_error": 0.1649037481
+            },
+            "phys_lf": {
+              "after": 14,
+              "before": 14,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 14,
+              "sum_error": 0.4131171138,
+              "sum_squared_error": 0.1250901699
+            },
+            "pooled": {
+              "after": 13,
+              "before": 13,
+              "below_after": 1,
+              "below_before": 1,
+              "n": 14,
+              "sum_error": 0.025195365,
+              "sum_squared_error": 0.0219661764
+            },
+            "sscd": {
+              "after": 14,
+              "before": 14,
+              "below_after": 0,
+              "below_before": 0,
+              "n": 14,
+              "sum_error": -0.2861282076,
+              "sum_squared_error": 0.0893081641
+            }
+          },
+          "eligible_scores": 14,
+          "pilot_pass": 14,
+          "reasons": {
+            "content_pooled": 12,
+            "no_sign": 2,
+            "uncertain_pooled": 1,
+            "uncertain_pooled_sscd": 1
+          },
+          "states": {
+            "content": {
+              "F": 12,
+              "N": 2,
+              "U": 2,
+              "W": 0,
+              "n": 16
+            },
+            "content_path": {
+              "F": 12,
+              "N": 2,
+              "U": 2,
+              "W": 0,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 12,
+              "N": 2,
+              "U": 2,
+              "W": 0,
+              "n": 16
+            },
+            "integrated": {
+              "F": 12,
+              "N": 2,
+              "U": 2,
+              "W": 0,
+              "n": 16
+            },
+            "nominal": {
+              "F": 14,
+              "N": 2,
+              "U": 0,
+              "W": 0,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 14,
+            "no_sign": 2
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        },
+        "resize05": {
+          "correct_index": 15,
+          "eligible_scores": 15,
+          "pilot_pass": 15,
+          "reasons": {
+            "no_sign": 1,
+            "uncertain_pooled": 2,
+            "verified": 13
+          },
+          "states": {
+            "content": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "content_path": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "content_pc": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "integrated": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            },
+            "nominal": {
+              "F": 0,
+              "N": 1,
+              "U": 2,
+              "W": 13,
+              "n": 16
+            }
+          },
+          "status": {
+            "decoded": 15,
+            "no_sign": 1
+          },
+          "wrong_index": 0,
+          "wrong_key_sign": {
+            "detected": 0,
+            "n": 0
+          }
+        }
+      },
+      "thresholds": {
+        "bit_max": 26,
+        "content_z": 4.901729872693855,
+        "cosine_max": 0.11628244751237715,
+        "distance_max": 0.9500743628193071,
+        "phys_min": 0.3159766002348402,
+        "pooled_min": 0.6174296864132282,
+        "sscd_min": 0.21523417890841479
+      }
+    }
+  },
+  "code_sha256": "92b5ad9b21e9d83fd9d0d79a00c21fcc79e0fcc204574b101ff91215e9844d11",
+  "manifest": "20b06538b6f77ac9a0c40ead7ce7447d8c41dad2e4a4251cce485c40f3f31407",
+  "natural": {
+    "F": 0,
+    "N": 100,
+    "U": 0,
+    "W": 0,
+    "n": 100
+  },
+  "natural_manifest": "676fcc56df5836e9e70720a5d10b3312204cf7bc184be4c547e3dc7687d4e448",
+  "paired": {
+    "clean": {
+      "F": {
+        "difference": 0.0,
+        "key_differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": 0,
+        "per_source": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          0.0,
+          0.0
+        ],
+        "source_negative": 0,
+        "source_positive": 0,
+        "source_tied": 16
+      },
+      "W": {
+        "difference": -0.125,
+        "key_differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": -2,
+        "per_source": [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          -0.25,
+          0.0
+        ],
+        "source_negative": 2,
+        "source_positive": 0,
+        "source_tied": 14
+      }
+    },
+    "edits": {
+      "F": {
+        "difference": 0.006944444444444444,
+        "key_differences": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "key_sizes": [
+          36,
+          36,
+          36,
+          36
+        ],
+        "n": 144,
+        "numerator": 1,
+        "per_source": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          0.0,
+          0.020833333333333332
+        ],
+        "source_negative": 0,
+        "source_positive": 1,
+        "source_tied": 15
+      },
+      "W": {
+        "difference": -0.14583333333333334,
+        "key_differences": [
+          -6,
+          1,
+          -11,
+          -5
+        ],
+        "key_sizes": [
+          36,
+          36,
+          36,
+          36
+        ],
+        "n": 144,
+        "numerator": -21,
+        "per_source": [
+          0,
+          -1,
+          -5,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          -9,
+          -2,
+          0,
+          -2,
+          -1
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          -0.2638888888888889,
+          -0.020833333333333332
+        ],
+        "source_negative": 8,
+        "source_positive": 1,
+        "source_tied": 7
+      }
+    },
+    "regen06": {
+      "F": {
+        "difference": 0.0,
+        "key_differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": 0,
+        "per_source": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          0.0,
+          0.0
+        ],
+        "source_negative": 0,
+        "source_positive": 0,
+        "source_tied": 16
+      },
+      "W": {
+        "difference": -0.25,
+        "key_differences": [
+          -1,
+          0,
+          -2,
+          -1
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": -4,
+        "per_source": [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          -0.4375,
+          -0.0625
+        ],
+        "source_negative": 4,
+        "source_positive": 0,
+        "source_tied": 12
+      }
+    },
+    "reprompt_sd15": {
+      "F": {
+        "difference": -0.0625,
+        "key_differences": [
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": -1,
+        "per_source": [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          -0.25,
+          0.125
+        ],
+        "source_negative": 2,
+        "source_positive": 1,
+        "source_tied": 13
+      },
+      "W": {
+        "difference": 0.0,
+        "key_differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": 0,
+        "per_source": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          0.0,
+          0.0
+        ],
+        "source_negative": 0,
+        "source_positive": 0,
+        "source_tied": 16
+      }
+    },
+    "reprompt_sd21": {
+      "F": {
+        "difference": 0.0,
+        "key_differences": [
+          1,
+          -1,
+          0,
+          0
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": 0,
+        "per_source": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          -0.1875,
+          0.1875
+        ],
+        "source_negative": 1,
+        "source_positive": 1,
+        "source_tied": 14
+      },
+      "W": {
+        "difference": 0.0,
+        "key_differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "key_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "n": 16,
+        "numerator": 0,
+        "per_source": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resamples": 256,
+        "sensitivity": [
+          0.0,
+          0.0
+        ],
+        "source_negative": 0,
+        "source_positive": 0,
+        "source_tied": 16
+      }
+    }
+  }
+}

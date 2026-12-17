@@ -1,0 +1,48 @@
+{
+  "code": "91ce4609ecaaff5df5f1060ba4dc3c06aa6bf8aa7b3c0ad5dcd0cf4b601e220d",
+  "cold_process_seconds": {
+    "issue": 18.806,
+    "verify": 16.335,
+    "wrong_key": 15.661
+  },
+  "index": 0,
+  "png_sha256": "4ee7286944c40c8fb79fa552cbc35fd2898e50b77f4ce0820ca97cea9931e383",
+  "prompt": "A small blue ceramic teapot on a wooden table by a sunlit window.",
+  "right_key": {
+    "index": 0,
+    "local_similarity": [
+      1.298384770269781,
+      1.10547186450101,
+      0.9412337102963259,
+      0.8877611751208364,
+      0.6313202707524531,
+      0.8686896603599705,
+      0.934737196751223,
+      0.6291553210116747,
+      0.6797301099576847,
+      0.8676216012996201,
+      0.80403553051006,
+      0.8885815299526955,
+      0.5364674320796081,
+      0.5071500852695338,
+      0.45373301966390867,
+      0.1654666073855225
+    ],
+    "reason": "verified",
+    "scores": {
+      "dinov2": 0.8057162285970889,
+      "local_grid": 0.762471242823869,
+      "phys_lf": 0.9276898138478505,
+      "pooled": 0.7377047650175843,
+      "sscd": 0.5664099900970526
+    },
+    "verdict": "Watermarked"
+  },
+  "wrong_key": {
+    "index": null,
+    "local_similarity": [],
+    "reason": "no_sign",
+    "scores": {},
+    "verdict": "Unwatermarked"
+  }
+}
