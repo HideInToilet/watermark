@@ -12,3 +12,5 @@ huggingface-hub==0.23.4
 safetensors==0.4.3
 tokenizers==0.19.1
 transformers==4.41.2
+# Optional for paired fidelity measurements only.
+lpips==0.1.4

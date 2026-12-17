@@ -178,8 +178,184 @@ def coverage_figure(doc):
     return fig
 
 
+def decisions_figure(doc):
+    """Display whole-key variation and all recorded decision states with exact counts."""
+    from .decision_tables import CONDITIONS, LABELS, STATES
+
+    fig = plt.figure(figsize=(WIDTH_MM / 25.4, 128 / 25.4), layout="constrained")
+    slots = fig.add_gridspec(3, 2, height_ratios=(1.0, 0.13, 1.48), width_ratios=(1.0, 1.0))
+    selection = doc["selection"]
+    selected = doc["profile"]
+    for col, (metric, title, n, d) in enumerate(
+        (
+            ("edits_W", "a   Benign edits accepted", 36, 576),
+            ("accepted_sources", "b   Sources with any accepted Reprompt", 4, 64),
+        )
+    ):
+        ax = fig.add_subplot(slots[0, col])
+        ax.set_title(title, loc="left")
+        for y, k in enumerate(LABELS):
+            sample = selection[k]
+            counts = np.array([v[metric] for v in sample["blocks"]])
+            avg = 100.0 * np.sum(counts) / d
+            if len(counts) != 16 or np.any((counts < 0) | (counts > n)):
+                raise ValueError("Invalid paired source data")
+            if k == selected:
+                ax.axhspan(y - 0.43, y + 0.43, color="#E8F2F8", lw=0, zorder=0)
+            for val in np.unique(counts):
+                number = np.count_nonzero(counts == val)
+                offsets = np.linspace(-0.24, 0.24, number) if number > 1 else [0.0]
+                ax.scatter(
+                    np.full(number, 100.0 * val / n),
+                    y + np.array(offsets),
+                    s=8,
+                    edgecolor="#576E7E",
+                    facecolor="white",
+                    lw=0.55,
+                    clip_on=False,
+                    zorder=2,
+                )
+            ax.scatter(
+                avg,
+                y,
+                marker="D" if k == selected else "s",
+                s=27,
+                ec=INK,
+                lw=0.45,
+                color=BLUE if k == selected else "#465E70",
+                clip_on=False,
+                zorder=3,
+            )
+            ax.text(
+                105,
+                y,
+                f"{counts.sum()}/{d}",
+                fontsize=7.2,
+                va="center",
+                fontweight="bold" if k == selected else "normal",
+            )
+        ax.set(
+            ylim=(3.54, -0.53),
+            yticks=range(4),
+            yticklabels=list(LABELS.values()) if not col else [""] * 4,
+            xlim=(-3.0, 136.0),
+            xticks=(0, 25, 50, 75, 100),
+            xticklabels=("0", "25", "50", "75", "100"),
+        )
+        ax.spines["bottom"].set_bounds(0, 100)
+        ax.grid(axis="x", color=GRID, linewidth=0.55)
+        ax.set_xlabel("Acceptance (%)" if not col else "Affected sources (%)")
+        if not col:
+            ax.get_yticklabels()[list(LABELS).index(selected)].set_weight("bold")
+    guide = fig.add_subplot(slots[1, :])
+    guide.set_axis_off()
+    keys = [
+        Line2D(
+            [],
+            [],
+            marker="o",
+            ms=3.5,
+            ls="",
+            markeredgewidth=0.6,
+            mec="#576E7E",
+            mfc="white",
+            label="Individual key",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="s",
+            ms=5,
+            ls="",
+            markeredgewidth=0.4,
+            mec=INK,
+            mfc="#465E70",
+            label="Overall",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="D",
+            ms=5,
+            ls="",
+            markeredgewidth=0.4,
+            mec=INK,
+            mfc=BLUE,
+            label="Selected operating point",
+        ),
+    ]
+    guide.legend(
+        handles=keys, loc="center", ncol=3, frameon=False, columnspacing=1.25, handletextpad=0.55
+    )
+    area = slots[2, :].subgridspec(1, 2, width_ratios=(1.14, 1.0))
+    chart = fig.add_subplot(area[0])
+    chart.set_title("c   Held-out decisions", loc="left")
+    chart.set(
+        ylim=(5.64, -1.0),
+        yticks=range(6),
+        yticklabels=list(CONDITIONS.values()),
+        xticks=(0, 25, 50, 75, 100),
+        xlim=(0, 100),
+    )
+    chart.set_xlabel("Share of queries (%)")
+    chart.grid(axis="x", linewidth=0.55, color=GRID)
+    colors = (BLUE, ORANGE, "#8965A0", "#607381")
+    hatch = ("", "////", "xxx", "...")
+    table = fig.add_subplot(area[1], sharey=chart)
+    table.set_axis_off()
+    table.set_xlim(-0.65, 4.6)
+    table.set_title("Counts", loc="left")
+    names = ("Total", "W", "F", "U", "N")
+    for j, k in enumerate(names):
+        table.text(j, -0.73, k, fontsize=7.25, weight="bold", ha="center", va="center")
+    table.axhline(-0.4, color=INK, lw=0.65)
+    for y, k in enumerate(CONDITIONS):
+        obs = doc["holdout"][k]
+        left = 0.0
+        for letter, clr, texture in zip(STATES, colors, hatch, strict=True):
+            width = 100.0 * obs[letter] / obs["n"]
+            if width:
+                chart.barh(
+                    y,
+                    width,
+                    left=left,
+                    height=0.62,
+                    color=clr,
+                    edgecolor="white",
+                    lw=0.25,
+                    hatch=texture,
+                )
+            left += width
+        if abs(left - 100.0) > 1e-8:
+            raise ValueError("Verdict counts do not sum to 100%")
+        for j, key in enumerate(("n", *STATES)):
+            table.text(j, y, str(obs[key]), fontsize=7.5, ha="center", va="center")
+        table.axhline(y + 0.5, color=GRID, lw=0.5)
+    from matplotlib.patches import Patch
+
+    labels = ("W  Accepted", "F  Strong mismatch", "U  Unverified", "N  No sign")
+    handles = [
+        Patch(facecolor=c, edgecolor="white", hatch=h, label=text)
+        for c, h, text in zip(colors, hatch, labels, strict=True)
+    ]
+    fig.legend(
+        handles=handles,
+        ncol=4,
+        frameon=False,
+        loc="outside lower center",
+        handlelength=1.9,
+        columnspacing=1.35,
+        handletextpad=0.5,
+    )
+    return fig
+
+
 def outputs():
-    return {"coverage": (coverage_figure, DATA / "synthetic.json")}
+    result = {"coverage": (coverage_figure, DATA / "synthetic.json")}
+    sheet = ROOT / "figures" / "decisions.json"
+    if sheet.is_file():
+        result["decisions"] = (decisions_figure, sheet)
+    return result
 
 
 def main():

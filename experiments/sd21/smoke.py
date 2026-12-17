@@ -11,6 +11,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from pilotbind.cli import info
 from pilotbind.decision import N, W
 
 from .idle import reserve
@@ -48,6 +49,7 @@ def main():
         wrong, t2 = invoke("verify", other, "--image", picture)
         receipt = {
             "code": code_digest(),
+            "method": info(),
             "prompt": PROMPT,
             "index": issued["index"],
             "png_sha256": hash_bytes(picture.read_bytes()),
