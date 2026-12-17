@@ -10,8 +10,8 @@ from pilotbind.lite.response import response_decision
 from . import shaping
 
 REFERENCE = Calibration(
-    fit_digest="898fec5ace222101783d9d25135f84b33c63238478a05c8a905de2cb5434d02d",
-    sha256="fdb5bf2d12bee166e1e6e4a3b43302b8caba5c151c746e8589f75e404f2b601d",
+    fit_digest="ef7d46dddffc01df8acef50d1033d7d517070ba135b87462014c3e0696c31aa5",
+    sha256="000f5c737ef86a27cd8f51a56eccc501a9590698ece3030931e0330499dbff72",
 )
 
 
