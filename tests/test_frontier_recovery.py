@@ -89,6 +89,29 @@ class TestRecovery(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cls(b"incomplete")
 
+    def test_existing_issuer_keeps_original_owner_check(self):
+        from pilotbind.carrier import latent_to_dct
+        from pilotbind.recovery.legacy import TemporalReaderKey
+
+        with tempfile.TemporaryDirectory() as d:
+            store = Path(d) / "issuer.sqlite"
+            keys.create(store)
+            key, i = keys.issuance_key(store)
+            signs, _, _ = key.encode_signs(i, np.random.default_rng(275))
+            z = dct_to_latent(signs)
+            trace = {step: z for step in STEPS}
+            reader = TemporalReaderKey(keys.verifier_key(store), trace)
+            clean = latent_to_dct(z)
+            self.assertEqual(reader.decode_blind(clean)["index_hat"], i)
+            flipped = clean.copy()
+            flipped[key.HALF :] *= -1
+            self.assertIsNone(reader.decode_blind(flipped)["index_hat"])
+            # The header ranking is independent of the owner coordinates.
+            first = reader.estimate(clean)
+            second = reader.estimate(flipped)
+            np.testing.assert_array_equal(first.payload, second.payload)
+            self.assertEqual(first.score, second.score)
+
     def test_header_recovers_on_an_earlier_state(self):
         key = SignTrellis(b"1" * 32)
         rng = np.random.default_rng(42)

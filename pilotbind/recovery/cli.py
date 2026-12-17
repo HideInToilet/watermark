@@ -10,7 +10,7 @@ from pathlib import Path
 from pilotbind.images import Assets, Backend
 from pilotbind.keys import create
 
-from .api import issue, verify
+from .api import issue, verify, verify_v1
 from .verified import CHANNELS, RATES, READ_WEIGHTS
 
 
@@ -45,7 +45,8 @@ def execute(args):
     from PIL import Image
 
     with Image.open(args.image) as query:
-        return verify(pipeline(), args.key, query)
+        reader = verify_v1 if args.command == "verify-v1" else verify
+        return reader(pipeline(), args.key, query)
 
 
 def main(argv=None):
@@ -56,13 +57,14 @@ def main(argv=None):
         ("keygen", "create a private issuer key"),
         ("issue", "generate a signed PNG"),
         ("verify", "verify one image using only a key and the fixed models"),
+        ("verify-v1", "read a v1 image with temporal header recovery and the v1 policy"),
     ):
         cmd = sub.add_parser(name, help=desc)
         cmd.add_argument("--key", required=True, type=Path, help="private .sqlite key store")
         if name == "issue":
             cmd.add_argument("--prompt", required=True)
             cmd.add_argument("--out", required=True, type=Path)
-        if name == "verify":
+        if name in ("verify", "verify-v1"):
             cmd.add_argument("--image", required=True, type=Path)
     try:
         print(json.dumps(execute(parser.parse_args(argv)), ensure_ascii=False, allow_nan=False))
