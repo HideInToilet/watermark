@@ -14,6 +14,7 @@ from experiments.sd21.protocol import digest
 
 from . import archive
 from .engine import CONDITIONS
+from .panel import public
 from .protocol import EXTERNAL, REFERENCE, lock, protocol
 
 
@@ -135,6 +136,15 @@ def apply(data, settings):
         check(m, values, a, point)
         check(m, controls, b, point)
         (t,) = point.values()
+        hit = a >= t
+        mistakes = None
+        if suite.can_identify(m):
+            issues = [r["issue"] for r in public()["test"]]
+            mistakes = sum(
+                int(hit[i, j] and values[i * len(CONDITIONS) + j]["index_hat"] != issues[i])
+                for i in range(len(issues))
+                for j in range(len(suite.BENIGN))
+            )
         output.append(
             {
                 "method": m,
@@ -142,6 +152,12 @@ def apply(data, settings):
                 "historical_success": chosen["historical_tally"]["all_safe"],
                 "calibration_pass": chosen["historical_tally"]["unmarked"],
                 **summary(a, b, t),
+                **{name: int(hit[:, j].sum()) for j, name in enumerate(suite.QUERY) if j > 0},
+                "benign_all": int(hit[:, :6].all(1).sum()),
+                "any_rewrite": int(hit[:, 6:8].any(1).sum()),
+                "unmarked_natural": int((b[:500] >= t).sum()),
+                "unmarked_generated": int((b[500:] >= t).sum()),
+                "accepted_wrong_id": mistakes,
                 "rank_bound": upper_bound(a),
                 "registration": digest(settings),
             }
