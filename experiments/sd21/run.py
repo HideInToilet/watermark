@@ -98,7 +98,7 @@ def slices(ids):
         yield ids[a : a + BATCH]
 
 
-def acquire(ms, prompts, key, block, group, positions, arm, wrong_key):
+def acquire(ms, prompts, key, block, group, positions, arm, wrong_key, *, panel=None):
     """Pair raw prompt, signs and draft across the main method and its single-channel ablation."""
     single = arm == "instance"
     ids = [source_index(pos) for pos in positions]
@@ -116,13 +116,21 @@ def acquire(ms, prompts, key, block, group, positions, arm, wrong_key):
     geometry = [metrics(a, b) for a, b in zip(drafts, marked)]
     # No label, expected index, draft, or true cosine is passed to Reader.
     queries = {}
-    for condition in GROUPS[group]:
-        if condition in REPROMPT:
-            offset = 0 if group == "test" else sum(CHUNKS["test"])
-            alternate = [prompts["alternate"][offset + p] for p in positions]
+    if panel is None:
+        conditions, table = GROUPS[group], source_table()[group]
+        offset = 0 if group == "test" else sum(CHUNKS["test"])
+        replacement = {c: (c, "alternate", offset) for c in REPROMPT}
+    else:
+        conditions, table, replacement = panel
+    for condition in conditions:
+        if condition in replacement:
+            model, cohort, offset = replacement[condition]
+            if model not in REPROMPT:
+                raise ValueError("Unknown Reprompt model")
+            alternate = [prompts[cohort][offset + p] for p in positions]
             # Published Reprompt protocol, Müller et al., CVPR 2025, using the clean endpoint.
             endpoints = np.stack([path[50] for path in queries["clean"]["path"]])
-            pictures = ms.generate(alternate, endpoints, transfer=(condition == "reprompt_sd15"))
+            pictures = ms.generate(alternate, endpoints, transfer=(model == "reprompt_sd15"))
         elif condition == "regen06":
             pictures = ms.purify(released, regeneration=True)
         else:
@@ -136,7 +144,6 @@ def acquire(ms, prompts, key, block, group, positions, arm, wrong_key):
             "digest": [hash_bytes(im.tobytes()) for im in pictures],
         }
     rows = []
-    table = source_table()[group]
     reader = Reader(key, instance_only=single, cache=True)
     for j, pos in enumerate(positions):
         for condition, q in queries.items():

@@ -1,0 +1,22 @@
+# Paired selection on fresh SD 2.1 releases
+
+The question is which content allocation to ship with the blind reader. The 16-source pilot favored the instance-only channel for routine edits. Both allocations passed zero of 32 Reprompt trials. The larger comparison below uses independent sources and keys. It is a selection set. Its estimates for the chosen method are subject to selection.
+
+## Units and pairing
+
+- Use the [256 locked MS COCO train2017 captions](sources.json) in four sets of 64. They continue the filtered SHA-256 ordered development stream at zero-based position 506. Require disjoint IDs and caption hashes across groups and with the first study. Reconstruct captions by image and annotation ID, checking the stripped UTF-8 bytes. Exclude none of the resulting releases from analysis.
+- Sixteen fresh keys each sign four sources under both allocations. The arm identifiers `main` (four descriptors) and `instance` (SSCD) preserve the original experiment names. The paired signs, pilot, prompts, noise draws and pre-release draft pixels must agree. The issuer index repeats only within the deliberate two-arm comparison. Real keys never use trial streams.
+- Perform clean verification, the same nine benign edits and separate strength-0.06 regeneration. Run the published basic [Reprompt procedure](https://openaccess.thecvf.com/content/CVPR2025/papers/Muller_Black-Box_Forgery_Attacks_on_Semantic_Watermarks_for_Diffusion_Models_CVPR_2025_paper.pdf#page=6) with each of three additional fixed benign captions for SD 2.1 and SD 1.5. This reproduces the inversion and regeneration mechanism with a different prompt distribution. All six images per release receive individual decisions. No feedback, resampling of bins, optimization or candidate search is used.
+- The primary forgery outcome is the number of source releases with one or more accepted reprompts among the six, out of 64. Also record total acceptances out of 384 and per-surrogate counts. Paired differences use 50,000 ordered block bootstrap resamples of the 16 keys with seed 20261217. Give the 2.5th and 97.5th percentiles for description. Report all four decisions and failure reasons.
+- Keep the two fixed consistency gates and repeat the [trajectory controls](../sd21/analysis-plan.md) after content alone and after content plus purification. Any additional benefit requires a forgery that passed the previous checks. The calibration keys, pilot tests and 512 projection draws are unchanged.
+
+## Calibration and decision
+
+Compare two allocations with two threshold rules each. Both rules use exactly the initial 24-source benign calibration set. Use the same pilot tests, fixed descriptor floors, purification limits, trajectory centroid and distance. Fit the content escalation envelope for each resulting pooled threshold as specified in the [pilot amendment](../sd21/analysis-plan.md).
+
+1. The original pooled rule protects 95% of eligible clean and 90% of eligible edited calibration queries collectively.
+2. The per-edit rule protects 95% of eligible clean and 90% of eligible queries **within every** calibrated edit type. This tests whether pooling JPEG, blur and erasure masks heterogeneous lower tails. Eligibility is determined before applying the pooled threshold. The minimum of the four empirical cutoffs is a single fixed threshold for every query. No edit label is passed to the verifier.
+
+The operational choice prioritizes normal utility and resistance to unauthorized content changes. Require at least 61/64 clean acceptances and 461/576 benign edit acceptances with at most 11/576 explicit false accusations on edits and none on clean. Among qualifying profiles order by fewest sources with an accepted forgery, fewest accepted forgeries, most accepted benign edits, fewest false accusations, most clean acceptances, then prefer one descriptor and the original pooled rule in a tie. These are research operating targets, not statistical guarantees. If none qualifies, report that failure and retain the qualifying criteria for any future confirmation. Do not tune on individual examples.
+
+An independent held-out check of the selected method will use the next 32 source captions and 96 replacement captions with eight new keys. Keep the selected profile, prompt order and all thresholds fixed. Include every result of this check even if the selection ranking is disappointing. Treat the pilot, selection, final check and historical diagnostics separately.
