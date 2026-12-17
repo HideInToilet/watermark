@@ -205,7 +205,7 @@ def execute(backend, work, rows, method, signature):
             record = evaluate(backend, adapter, work, batch, method, signature)
             scores = validate_record(record, method, batch, signature)
             save_once(out, record)
-        if phase == "dev" and FAMILY[method] not in ("geometry", "semantic", "eigen"):
+        if phase == "dev" and FAMILY[method] not in ("geometry", "semantic", "eigen", "law"):
             print(
                 "diagnostic",
                 method,

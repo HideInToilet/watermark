@@ -28,9 +28,15 @@ HANDLERS = {
     "geometry": ("gcos_gspp", "gcos_prc", "lspd_gspp", "lspd_prc"),
     "pgid": ("pgid_gspp", "pgid_prc", "pgid_gs"),
     "csguard": ("csguard",),
+    "hilbert": ("hilbert",),
+    "suppression": ("suppression", "suppression_sign"),
+    "law": ("law", "law_circular"),
+    "fari": ("fari_gs", "fari_tr"),
 }
 FAMILY = {m: family for family, names in HANDLERS.items() for m in names}
-DERIVED = {m: m.split("_")[-1] for m in FAMILY if FAMILY[m] in {"geometry", "pgid"}}
+DERIVED = {m: m.split("_")[-1] for m in FAMILY if FAMILY[m] in {"geometry", "pgid", "fari"}}
+DERIVED["suppression_sign"] = "suppression"
+DERIVED["law_circular"] = "law"
 SPLITS = ("dev", "cal", "null_cal", "test", "null_test")
 STUDY = "pilotbind-paired-sd21-20261217"
 LOCK = ROOT / "lock.json"
@@ -135,12 +141,18 @@ def code_files():
                 "eigen_fit",
                 "quality",
                 "inference",
+                "hilbert",
+                "suppression",
+                "orthogonal",
+                "law",
+                "fari",
             )
         ],
         ROOT / "protocol.md",
         ROOT / "design.md",
         ROOT / "environment.json",
         ROOT / "receiver.json",
+        ROOT / "orthogonal.json",
         ROOT / "exclusions.json",
     ]
     return {
