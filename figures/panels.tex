@@ -1,0 +1,48 @@
+% Include from the checkout root with \usepackage{graphicx} in the preamble.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/decisions.pdf}
+  \caption{Paired selection and independent verification on SD 2.1.
+  K1 uses SSCD alone. K4 divides its signal among SSCD, global and local DINOv2 features, and luminance.
+  Pooled and per-edit calibration each produce one fixed rule.
+  \textbf{a}, Each circle represents the 36 edited queries from one of 16 issuer keys.
+  Squares and the diamond show the mean across keys, with totals out of 576 printed alongside.
+  \textbf{b}, Each cell counts keys with zero through four affected sources.
+  An affected source has at least one accepted Reprompt among six fixed attempts.
+  The rightmost column counts affected sources out of 64.
+  \textbf{c}, All outcomes for the selected configuration on 32 fresh releases from eight new keys
+  and 900 unrelated photographs. Each release contributes one clean query, nine edits, one
+  regeneration and three Reprompts per surrogate. Rows sharing a release are dependent.}
+  \label{fig-pilotbind-decisions}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/coverage.pdf}
+  \caption{Blind readout and interval coverage under synthetic noise at the deployed calibration.
+  \textbf{a}, Fractions recovering the correct index and producing a score, over 8,192 trials
+  at each signal coefficient. The same release and noise vector are reused across coefficients.
+  \textbf{b,c}, Coverage of nominal 95\% intervals for the true pooled cosine,
+  conditional on correct index recovery and score availability. Parentheses give the scored
+  denominators. Circles denote individual keys. Squares use a standard error that treats the
+  gain as fixed, and diamonds account for estimation on the same coordinates.
+  The coefficient 0.25 yields no eligible observations. These intervals quantify score error.}
+  \label{fig-pilotbind-coverage}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/mechanism.pdf}
+  \caption{Post-decision analysis of the three accepted Reprompts in the paired selection study.
+  \textbf{a}, Each COCO source ID identifies one query.
+  Reference similarities use the draft only after blind verification.
+  \textbf{b}, A supplementary veto monotone in five trajectory distances must reject any
+  accepted benign query that exceeds or ties a rejected Reprompt on every distance.
+  The joint count is a union over the three queries. Individual counts can overlap.
+  \textbf{c,d}, Replacing the trajectory statistic after content and purification checks
+  exposes 621 benign and three Reprompt queries to each control.
+  For each loss budget, the curves show the fraction of 512 draws rejecting at least one Reprompt
+  within that budget. The original trajectory test withdrew four benign acceptances.
+  Every draw uses the same evaluation images and its own calibration-only limit.}
+  \label{fig-pilotbind-mechanism}
+\end{figure*}

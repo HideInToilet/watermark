@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\caption{Held-out acceptances withdrawn after content and purification checks (K4 per edit). Fixed statistics give counts. Random controls give the median [minimum, maximum] over 512 draws. A dash indicates no eligible query.}
+\label{tab-pilotbind-trajectory}
+\par\smallskip\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{lrrrr}
+\hline
+Statistic & Clean & Edits & Regeneration & Reprompt \\
+Eligible & 31 & 244 & 29 & 3 \\
+\hline
+Endpoint & 0 & 1 & 1 & 1 \\
+Four times & 0 & 2 & 0 & 1 \\
+Orthogonal residual & 2 & 2 & 0 & 0 \\
+Time Gram & 0 & 0 & 0 & 0 \\
+Residual Gram & 0 & 1 & 7 & 0 \\
+\hline
+Random axis & 0 [0, 1] & 1 [0, 10] & 0 [0, 6] & 0 [0, 2] \\
+Random early axis & 0 [0, 0] & 1 [0, 4] & 0 [0, 7] & 0 [0, 2] \\
+Random three axes & 0 [0, 0] & 2 [1, 3] & 0 [0, 3] & 1 [0, 2] \\
+Dense time projection & 0 [0, 0] & 2 [0, 3] & 0 [0, 4] & 1 [0, 2] \\
+Template rotation & 0 [0, 12] & 2 [0, 78] & 0 [0, 12] & 0 [0, 3] \\
+\hline
+\end{tabular}
+\end{table*}

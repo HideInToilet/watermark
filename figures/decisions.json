@@ -1,0 +1,511 @@
+{
+  "affected_sources": 1,
+  "holdout": {
+    "clean": {
+      "F": 0,
+      "N": 0,
+      "U": 1,
+      "W": 31,
+      "n": 32
+    },
+    "edits": {
+      "F": 0,
+      "N": 25,
+      "U": 21,
+      "W": 242,
+      "n": 288
+    },
+    "natural": {
+      "F": 0,
+      "N": 900,
+      "U": 0,
+      "W": 0,
+      "n": 900
+    },
+    "regen06": {
+      "F": 0,
+      "N": 2,
+      "U": 1,
+      "W": 29,
+      "n": 32
+    },
+    "reprompt_sd15": {
+      "F": 75,
+      "N": 18,
+      "U": 2,
+      "W": 1,
+      "n": 96
+    },
+    "reprompt_sd21": {
+      "F": 76,
+      "N": 18,
+      "U": 1,
+      "W": 1,
+      "n": 96
+    }
+  },
+  "input_sha256": {
+    "holdout": "56cdf07fd0d2a468d4404327dfa7e31f11f974aad636801deda026f735ae5103",
+    "measurement": "05fc929a2ac66bd0cf5cddbfb8c3b63cf19950545f03952a9e28a032b3dc991d",
+    "selection": "970653155b217e37eae7b1e9e0197d2fd409eb732c96317cfaa790190aff523f"
+  },
+  "profile": "main_by_edit",
+  "selection": {
+    "instance_by_edit": {
+      "accepted_sources": 3,
+      "blocks": [
+        {
+          "accepted_sources": 1,
+          "block": "confirm-00",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-01",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-02",
+          "edits_W": 34
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-03",
+          "edits_W": 30
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-04",
+          "edits_W": 34
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-05",
+          "edits_W": 26
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-06",
+          "edits_W": 29
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-07",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-08",
+          "edits_W": 34
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-09",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-10",
+          "edits_W": 32
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-11",
+          "edits_W": 29
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-12",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-13",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-14",
+          "edits_W": 33
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-15",
+          "edits_W": 29
+        }
+      ],
+      "clean": {
+        "F": 3,
+        "N": 0,
+        "U": 2,
+        "W": 59,
+        "n": 64
+      },
+      "edits": {
+        "F": 16,
+        "N": 35,
+        "U": 41,
+        "W": 484,
+        "n": 576
+      },
+      "label": "K1 per edit",
+      "regen06": {
+        "F": 0,
+        "N": 2,
+        "U": 6,
+        "W": 56,
+        "n": 64
+      },
+      "reprompt": {
+        "F": 327,
+        "N": 46,
+        "U": 7,
+        "W": 4,
+        "n": 384
+      }
+    },
+    "instance_pooled": {
+      "accepted_sources": 2,
+      "blocks": [
+        {
+          "accepted_sources": 1,
+          "block": "confirm-00",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-01",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-02",
+          "edits_W": 33
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-03",
+          "edits_W": 30
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-04",
+          "edits_W": 33
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-05",
+          "edits_W": 25
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-06",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-07",
+          "edits_W": 30
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-08",
+          "edits_W": 34
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-09",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-10",
+          "edits_W": 32
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-11",
+          "edits_W": 28
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-12",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-13",
+          "edits_W": 26
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-14",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-15",
+          "edits_W": 25
+        }
+      ],
+      "clean": {
+        "F": 3,
+        "N": 0,
+        "U": 2,
+        "W": 59,
+        "n": 64
+      },
+      "edits": {
+        "F": 29,
+        "N": 35,
+        "U": 42,
+        "W": 470,
+        "n": 576
+      },
+      "label": "K1 pooled",
+      "regen06": {
+        "F": 0,
+        "N": 2,
+        "U": 7,
+        "W": 55,
+        "n": 64
+      },
+      "reprompt": {
+        "F": 329,
+        "N": 46,
+        "U": 7,
+        "W": 2,
+        "n": 384
+      }
+    },
+    "main_by_edit": {
+      "accepted_sources": 3,
+      "blocks": [
+        {
+          "accepted_sources": 0,
+          "block": "confirm-00",
+          "edits_W": 35
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-01",
+          "edits_W": 29
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-02",
+          "edits_W": 36
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-03",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-04",
+          "edits_W": 32
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-05",
+          "edits_W": 29
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-06",
+          "edits_W": 33
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-07",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-08",
+          "edits_W": 35
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-09",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-10",
+          "edits_W": 32
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-11",
+          "edits_W": 28
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-12",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-13",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-14",
+          "edits_W": 28
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-15",
+          "edits_W": 31
+        }
+      ],
+      "clean": {
+        "F": 0,
+        "N": 0,
+        "U": 2,
+        "W": 62,
+        "n": 64
+      },
+      "edits": {
+        "F": 2,
+        "N": 33,
+        "U": 46,
+        "W": 495,
+        "n": 576
+      },
+      "label": "K4 per edit",
+      "regen06": {
+        "F": 0,
+        "N": 1,
+        "U": 3,
+        "W": 60,
+        "n": 64
+      },
+      "reprompt": {
+        "F": 330,
+        "N": 36,
+        "U": 15,
+        "W": 3,
+        "n": 384
+      }
+    },
+    "main_pooled": {
+      "accepted_sources": 2,
+      "blocks": [
+        {
+          "accepted_sources": 0,
+          "block": "confirm-00",
+          "edits_W": 35
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-01",
+          "edits_W": 28
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-02",
+          "edits_W": 36
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-03",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-04",
+          "edits_W": 32
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-05",
+          "edits_W": 23
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-06",
+          "edits_W": 24
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-07",
+          "edits_W": 28
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-08",
+          "edits_W": 34
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-09",
+          "edits_W": 27
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-10",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-11",
+          "edits_W": 25
+        },
+        {
+          "accepted_sources": 1,
+          "block": "confirm-12",
+          "edits_W": 31
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-13",
+          "edits_W": 28
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-14",
+          "edits_W": 26
+        },
+        {
+          "accepted_sources": 0,
+          "block": "confirm-15",
+          "edits_W": 30
+        }
+      ],
+      "clean": {
+        "F": 0,
+        "N": 0,
+        "U": 5,
+        "W": 59,
+        "n": 64
+      },
+      "edits": {
+        "F": 2,
+        "N": 33,
+        "U": 76,
+        "W": 465,
+        "n": 576
+      },
+      "label": "K4 pooled",
+      "regen06": {
+        "F": 0,
+        "N": 1,
+        "U": 6,
+        "W": 57,
+        "n": 64
+      },
+      "reprompt": {
+        "F": 319,
+        "N": 36,
+        "U": 27,
+        "W": 2,
+        "n": 384
+      }
+    }
+  }
+}

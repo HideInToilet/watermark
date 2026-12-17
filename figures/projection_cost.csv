@@ -1,0 +1,11 @@
+panel,test,draws,eligible_benign,eligible_reprompt,deployed_benign_loss,any,all,maximum,any_with_zero_loss,any_within_deployed_loss,median_loss_given_any
+selection,dense_time,512,621,3,4,135,0,1,1,13,6.0
+selection,early,512,621,3,4,106,0,1,1,13,6.0
+selection,one,512,621,3,4,111,0,1,0,10,6.0
+selection,template_rotation,512,621,3,4,40,0,2,0,1,47.5
+selection,three,512,621,3,4,83,0,1,0,10,5.0
+holdout,dense_time,512,304,3,2,374,0,2,0,213,2.0
+holdout,early,512,304,3,2,201,0,2,0,110,2.0
+holdout,one,512,304,3,2,230,0,2,0,138,2.0
+holdout,template_rotation,512,304,3,2,37,1,3,0,0,24.0
+holdout,three,512,304,3,2,438,0,2,0,321,2.0

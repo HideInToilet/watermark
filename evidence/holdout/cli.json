@@ -1,0 +1,67 @@
+{
+  "code": "2f24f69530647a442c9a6ec78b15cebdfe584a54a22bc07708e4e7ea3d00068c",
+  "cold_process_seconds": {
+    "issue": 19.105,
+    "verify": 16.46,
+    "wrong_key": 14.708
+  },
+  "index": 0,
+  "method": {
+    "calibration_digest": "55361ba29f4ce7a73c9df288125be7f5d0dc9a6a95ac7ee1630add1cbed80516",
+    "descriptor_weights": {
+      "dinov2": 0.25,
+      "local_grid": 0.2,
+      "phys_lf": 0.2,
+      "sscd": 0.35
+    },
+    "method": "PilotBind",
+    "package": "0.1.0",
+    "policy": "pilotbind-sd21-v1",
+    "policy_sha256": "c1cc687ad498fa9867e91793c28dba9ee84f988ae7b0c7578352f13337555bd4",
+    "required_assets": [
+      "PILOTBIND_SD21",
+      "PILOTBIND_SSCD",
+      "PILOTBIND_DINOV2"
+    ],
+    "resolution": 512
+  },
+  "png_sha256": "24166abbbc28d999b5b29258e0f11fffc4942d32388e4699e1ca1b719845f0df",
+  "prompt": "A small blue ceramic teapot on a wooden table by a sunlit window.",
+  "right_key": {
+    "index": 0,
+    "local_similarity": [
+      0.7473118726317032,
+      0.863589718615585,
+      0.9197406716536435,
+      0.8659315681448506,
+      1.1679325834295518,
+      0.8854368477233057,
+      0.8329512480227111,
+      0.765936014731086,
+      0.847694191580006,
+      0.5540304068703439,
+      1.0004486179357617,
+      0.7548359346352601,
+      0.8990833872993013,
+      0.581263598302483,
+      0.783046178713277,
+      0.3710176740432878
+    ],
+    "reason": "verified",
+    "scores": {
+      "dinov2": 0.8516120474480358,
+      "local_grid": 0.8025156571457597,
+      "phys_lf": 1.0715072496147653,
+      "pooled": 0.8613570825284655,
+      "sscd": 0.7818556837552901
+    },
+    "verdict": "Watermarked"
+  },
+  "wrong_key": {
+    "index": null,
+    "local_similarity": [],
+    "reason": "no_sign",
+    "scores": {},
+    "verdict": "Unwatermarked"
+  }
+}

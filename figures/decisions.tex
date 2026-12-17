@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Blind verification of SD 2.1 releases. The first panel compares fixed operating points on 64 sources. Each source contributes nine benign edits and six Reprompt queries. Affected sources have at least one accepted Reprompt. The second panel uses 32 fresh sources under eight new keys and 900 unrelated photographs. W, F, U and N denote acceptance, a strong mismatch, abstention and no watermark detection, respectively. Only W counts as a forgery acceptance.}
+\label{tab-pilotbind-decisions}
+\par\smallskip\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{lrrrrrr}
+\hline
+Selection & Clean W & Edit W & Edit F & Regen. W & Reprompt W & Affected \\
+Denominator & 64 & 576 & 576 & 64 & 384 & 64 \\
+\hline
+K1 pooled & 59 & 470 & 29 & 55 & 2 & 2 \\
+K1 per edit & 59 & 484 & 16 & 56 & 4 & 3 \\
+K4 pooled & 59 & 465 & 2 & 57 & 2 & 2 \\
+\textbf{K4 per edit} & \textbf{62} & \textbf{495} & \textbf{2} & \textbf{60} & \textbf{3} & \textbf{3} \\
+\hline
+\end{tabular}
+\par\medskip
+\begin{tabular}{lrrrrr}
+\hline
+Held-out K4 per-edit & Total & W & F & U & N \\
+\hline
+Clean & 32 & 31 & 0 & 1 & 0 \\
+Benign edits & 288 & 242 & 0 & 21 & 25 \\
+Regeneration & 32 & 29 & 0 & 1 & 2 \\
+Reprompt SD 2.1 & 96 & 1 & 76 & 1 & 18 \\
+Reprompt SD 1.5 & 96 & 1 & 75 & 2 & 18 \\
+Natural photos & 900 & 0 & 0 & 0 & 900 \\
+\hline
+\end{tabular}
+\par\smallskip\footnotesize 1 of 32 held-out sources had at least one accepted Reprompt.
+\end{table*}

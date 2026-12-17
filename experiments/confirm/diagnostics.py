@@ -72,7 +72,8 @@ def randomized(raw, labels, tokens, draws):
         yield k, np.concatenate(flags)
 
 
-def diagnostic(rows, cal, policy_map, draws=DRAWS):
+def fixed_measurements(rows, cal):
+    """Return four-band distances and their key-held-out calibration limits."""
     keys = {block: i for i, (block, _) in enumerate(blocks("calibration"))}
     entries = []
     for r in [*cal, *rows]:
@@ -80,7 +81,6 @@ def diagnostic(rows, cal, policy_map, draws=DRAWS):
         if obs.status == "decoded" and pilot_failure(obs.reading) is None:
             entries.append((r, obs))
     labels = np.array([keys.get(r["block"], -1) for r, _ in entries])
-    tokens = [f"{r['block']}/{o.index}" for r, o in entries]
     raw = np.array([o.path.transfer for _, o in entries]).reshape(-1, 4, 4, 16)
     residual = np.array([o.path.residual for _, o in entries]).reshape(-1, 4, 3, 16)
     features = (
@@ -90,7 +90,15 @@ def diagnostic(rows, cal, policy_map, draws=DRAWS):
         raw @ raw.swapaxes(-2, -1),
         residual @ residual.swapaxes(-2, -1),
     )
-    distances = np.column_stack([loo(x.reshape(1, len(x), 4, -1), labels)[2][0] for x in features])
+    metrics = [loo(x.reshape(1, len(x), 4, -1), labels) for x in features]
+    distances = np.column_stack([v[2][0] for v in metrics])
+    limits = np.array([v[1][0] for v in metrics])
+    return entries, labels, raw, distances, limits
+
+
+def diagnostic(rows, cal, policy_map, draws=DRAWS):
+    entries, labels, raw, distances, _ = fixed_measurements(rows, cal)
+    tokens = [f"{r['block']}/{o.index}" for r, o in entries]
     groups = np.array(
         [
             [r["condition"] in BINS[k] and r["group"] != "calibration" for k in BUCKETS]

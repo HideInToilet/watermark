@@ -101,8 +101,9 @@ def latex(doc):
         r"\begin{table*}[t]",
         r"\centering",
         r"\small",
-        r"\caption{Blind verification of SD 2.1 releases. The first panel compares fixed operating points on 64 sources. Each source contributes nine benign edits and six Reprompt queries. Affected sources have at least one accepted Reprompt. The second panel uses 32 independent sources and 900 unrelated photographs. W, F, U and N denote acceptance, a strong mismatch, abstention and no watermark detection, respectively. Only W counts as a forgery acceptance.}",
+        r"\caption{Blind verification of SD 2.1 releases. The first panel compares fixed operating points on 64 sources. Each source contributes nine benign edits and six Reprompt queries. Affected sources have at least one accepted Reprompt. The second panel uses 32 fresh sources under eight new keys and 900 unrelated photographs. W, F, U and N denote acceptance, a strong mismatch, abstention and no watermark detection, respectively. Only W counts as a forgery acceptance.}",
         r"\label{tab-pilotbind-decisions}",
+        r"\par\smallskip\renewcommand{\arraystretch}{1.14}",
         r"\begin{tabular}{lrrrrrr}",
         r"\hline",
         r"Selection & Clean W & Edit W & Edit F & Regen. W & Reprompt W & Affected \\",
@@ -140,10 +141,10 @@ def latex(doc):
     lines.extend(
         [
             r"\hline",
-            r"\multicolumn{6}{l}{Reprompt passed for at least one query on "
-            + str(doc["affected_sources"])
-            + r" of 32 held-out sources.} \\",
             r"\end{tabular}",
+            r"\par\smallskip\footnotesize "
+            + str(doc["affected_sources"])
+            + r" of 32 held-out sources had at least one accepted Reprompt.",
             r"\end{table*}",
         ]
     )

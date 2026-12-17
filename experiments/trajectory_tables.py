@@ -8,9 +8,15 @@ from pathlib import Path
 
 import numpy as np
 
-from .confirm.diagnostics import BUCKETS, STATS
+from pilotbind.decision import decide
+
+from .confirm.analysis import BINS
+from .confirm.diagnostics import BUCKETS, STATS, fixed_measurements
+from .confirm.final import read_final
+from .confirm.holdout import code_pin, deployed
+from .confirm.replay import load_panel
 from .decision_tables import EVIDENCE, LABELS
-from .sd21.archive import HOME, require
+from .sd21.archive import HOME, calibration, require
 from .sd21.controls import CONDITIONS, DRAWS, STAGES
 from .sd21.replay import as_csv, publish
 
@@ -123,6 +129,8 @@ def latex(rows, profile):
         + LABELS[profile]
         + r"). Fixed statistics give counts. Random controls give the median [minimum, maximum] "
         + r"over 512 draws. A dash indicates no eligible query.}",
+        r"\label{tab-pilotbind-trajectory}",
+        r"\par\smallskip\renewcommand{\arraystretch}{1.14}",
         r"\begin{tabular}{lrrrr}",
         r"\hline",
         r"Statistic & Clean & Edits & Regeneration & Reprompt \\",
@@ -146,11 +154,51 @@ def latex(rows, profile):
     return ("\n".join(lines) + "\n").encode()
 
 
+def cases(panel, rows, cal, policy, reference):
+    """Allow a paired comparison of the exact queries withdrawn by each fixed statistic."""
+    entries, _, _, distances, limits = fixed_measurements(rows, cal)
+    records = []
+    for (source, obs), values in zip(entries, distances, strict=True):
+        if source["group"] == "calibration" or not decide(obs, policy, use_path=False).accepted:
+            continue
+        record = {"panel": panel, **{k: source[k] for k in ("uid", "block", "condition")}}
+        for test, value, limit in zip(STATS, values, limits, strict=True):
+            record[test + "_distance"] = f"{value:.8f}"
+            record[test + "_limit"] = f"{limit:.8f}"
+            record[test + "_withdrawn"] = int(value > limit)
+        require(
+            record["transfer_withdrawn"] == int(not decide(obs, policy).accepted),
+            "Inconsistent deployed withdrawal",
+        )
+        records.append(record)
+    for check in reference:
+        if check["test"] in STATS and check["stage"] == "content_pc":
+            subset = [r for r in records if r["condition"] in BINS[check["condition"]]]
+            require(
+                len(subset) == check["exposed"]
+                and sum(r[check["test"] + "_withdrawn"] for r in subset) == check["minimum"],
+                "Fixed distances do not reproduce the comparison",
+            )
+    return records
+
+
 def compute(root=EVIDENCE):
     chosen, first = read_panel(root / "selection")
     fixed, second = read_panel(root / "holdout")
     require(chosen == fixed and chosen in LABELS, "Held-out policy changed")
-    return {"trajectory.csv": as_csv(first + second), "trajectory.tex": latex(second, fixed)}
+    name, policy = deployed()
+    require(name == chosen, "Unexpected deployed policy")
+    arm = "instance" if policy.instance_only else "main"
+    cal = calibration()[0][arm]
+    selected = load_panel(root / "selection/blocks")[0][arm]
+    held = read_final(root / "holdout/blocks", name, policy, code_pin(policy))[0]
+    paired = cases("selection", selected, cal, policy, [r for r in first if r["profile"] == chosen])
+    paired += cases("holdout", held, cal, policy, second)
+    return {
+        "trajectory.csv": as_csv(first + second),
+        "trajectory_cases.csv": as_csv(paired),
+        "trajectory.tex": latex(second, fixed),
+    }
 
 
 def main():
