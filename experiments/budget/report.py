@@ -1,0 +1,298 @@
+"""Regenerate the paired estimates and timings from numeric evidence only."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from pathlib import Path
+from statistics import mean, median
+
+import numpy as np
+
+from experiments.frontier.inference import BOOTSTRAPS, clopper, holm, interval, paired
+from experiments.frontier.report import canonical, encode
+from experiments.frontier.suite import ATTACKS, QUERY
+from experiments.sd21.protocol import hash_bytes
+
+from . import archive
+from .engine import BASES, CONDITIONS
+from .metrics import LOWER, MODES, SCALES, labels
+from .panel import public
+from .protocol import ARMS, CANDIDATE, EXTERNAL, PRIMARY, SECONDARY, arm
+from .quality import METHODS
+
+STRATA = ("test", "negative")
+
+
+def estimates(values, keys, scale=1):
+    n = len(values)
+    k = int(sum(values))
+    lo, hi = interval(values, keys, scale)
+    a, b = clopper(k, n) if scale == 1 else (None, None)
+    return {
+        "sources": n,
+        "hits": k,
+        "total": n * scale,
+        "rate": k / (n * scale),
+        "block_lo": lo,
+        "block_hi": hi,
+        "binomial_lo": a,
+        "binomial_hi": b,
+    }
+
+
+def summarize(data):
+    """One vector per source. Edits and rewrites stay paired within an image."""
+    rates, verdicts, blocks = [], [], []
+    vectors = {}
+    for part in STRATA:
+        rows = public()[part]
+        null = part == "negative"
+        keys = np.array([r["key"] for r in rows])
+        source = np.array([r["dataset"] for r in rows])
+        stratified = {"all": np.full(len(rows), True), **{s: source == s for s in sorted(set(source))}}
+        for m in ARMS:
+            for mode in MODES:
+                tags, counts = labels(rows, m, data[m][part], mode, null=null)
+                vectors.setdefault((m, mode), {}).update(counts)
+                for t, values in counts.items():
+                    basic = {"method": m, "mode": mode, "metric": t}
+                    scale = SCALES[t]
+                    for cohort, mask in stratified.items():
+                        rates.append(
+                            {
+                                **basic,
+                                "stratum": cohort,
+                                "lower_better": int(t in LOWER),
+                                **estimates(values[mask], keys[mask], scale),
+                            }
+                        )
+                    for key in sorted(set(keys)):
+                        a = values[keys == key]
+                        blocks.append(
+                            {**basic, "key": str(key), "hits": int(a.sum()), "total": len(a) * scale}
+                        )
+                for t in ("unmarked",) if null else CONDITIONS:
+                    answers = [tags[i, t] for i in range(len(rows))]
+                    defined = answers[0][1] is not None
+                    accepted = [v for c, v in answers if c == "W"]
+                    dist = Counter(c for c, _ in answers)
+                    verdicts.append(
+                        {
+                            "method": m,
+                            "mode": mode,
+                            "query": t,
+                            "total": len(answers),
+                            **{k: dist[k] for k in "WFUN"},
+                            "decoded_correct": sum(v for _, v in answers) if defined else None,
+                            "accepted_correct": sum(accepted) if defined else None,
+                            "accepted_wrong_id": len(accepted) - sum(accepted) if defined else None,
+                        }
+                    )
+    return vectors, {"rates": rates, "verdicts": verdicts, "blocks": blocks}
+
+
+def comparisons(vectors, keys):
+    result = []
+    for mode in MODES:
+        for m in BASES:
+            for t, scale in SCALES.items():
+                row = paired(
+                    vectors[CANDIDATE, mode][t],
+                    vectors[m, mode][t],
+                    keys["negative" if t == "unmarked" else "test"],
+                    scale,
+                    lower=t in LOWER,
+                )
+                family = "descriptive"
+                if mode == "matched" and m in EXTERNAL:
+                    if t == PRIMARY:
+                        family = "primary"
+                    elif t in SECONDARY:
+                        family = "secondary"
+                result.append(
+                    {
+                        "comparator": m,
+                        "mode": mode,
+                        "metric": t,
+                        "family": family,
+                        **row,
+                        "key_p_holm": None,
+                    }
+                )
+    for name, size in (("primary", 3), ("secondary", 12)):
+        active = [r for r in result if r["family"] == name]
+        if len(active) != size:
+            raise ValueError("Wrong size of multiplicity family")
+        values = holm([r["key_p"] for r in active])
+        for r, value in zip(active, values, strict=True):
+            r["key_p_holm"] = float(value)
+    return result
+
+
+def signed_times(method, records):
+    if method == CANDIDATE:
+        v = arm(method)[1]
+        previews = len(v.recipe.previews)
+        guided = v.recipe.steps
+        invert = v.steps
+        check = v.guard
+    else:
+        previews = 4 if method == "pilotbind" else 1
+        guided = 50 * (1 + previews)
+        invert = 50
+        check = method in ("pilotbind", "pilotbind_2p")
+    issue = [d["runtime"]["clean"]["render"] / 4 for d in records]
+    read = [d["runtime"][t]["verify"] / 4 for d in records for t in QUERY]
+    clean = [d["runtime"]["clean"]["verify"] / 4 for d in records]
+    raw = [s["raw"] for d in records for s in d["scores"] if s["task"] in QUERY]
+    check_rate = mean(int("pc" in r) for r in raw)
+    return {
+        "method": method,
+        "n": len(issue) * 4,
+        "n_verifications": len(read) * 4,
+        "previews": previews,
+        "guided_steps": guided,
+        "inversion_steps": invert,
+        "max_verify_steps": invert + 10 * int(check),
+        "fraction_purified": check_rate,
+        "mean_verify_steps": invert + 10 * check_rate,
+        "issue_s": mean(issue),
+        "issue_median_s": median(issue),
+        "verify_s": mean(read),
+        "verify_median_s": median(read),
+        "clean_verify_s": mean(clean),
+        "combined_s": mean(issue) + mean(read),
+        "combined_clean_s": mean(issue) + mean(clean),
+        "devices": len({d["device"]["gpu"] for d in records}),
+    }
+
+
+def per_card(records):
+    rows = []
+    for batch in (1, 4):
+        entry = records[str(batch)]
+        for m in ARMS:
+            runs = entry["runs"][m]
+            grouped = [r["observations"] for r in runs]
+            for label, data in (
+                ("forward", grouped[0]),
+                ("reverse", grouped[1]),
+                ("pooled", grouped[0] + grouped[1]),
+            ):
+                draw = [row["issue"] / batch for row in data]
+                verify = [row["verify"] / batch for row in data]
+                rows.append(
+                    {
+                        "method": m,
+                        "batch": batch,
+                        "order": label,
+                        "gpu": entry["card"]["model"],
+                        "n": len(draw) * batch,
+                        "issue_s": mean(draw),
+                        "clean_verify_s": mean(verify),
+                        "issue_median_s": median(draw),
+                        "clean_verify_median_s": median(verify),
+                        "combined_clean_s": mean(draw) + mean(verify),
+                        "issue_peak_gib": max(v["issue_peak"] for v in data) / 2**30,
+                        "verify_peak_gib": max(v["verify_peak"] for v in data) / 2**30,
+                    }
+                )
+    return rows
+
+
+def alignment(data, vectors, keys):
+    scores = {}
+    for m in METHODS:
+        rows = data[m] if m == "unsigned" else data[m]["quality"]
+        values = [z for r in rows for z in r["points"]]
+        for task in ("clean",) if m == "unsigned" else ("clean", *ATTACKS):
+            group = [z for z in values if z["task"] == task]
+            if [z["position"] for z in group] != list(range(len(keys))):
+                raise ValueError("Unexpected quality order")
+            for label in ("source", "target", "clean_image"):
+                scores[m, task, label] = np.array([z[label] for z in group], float)
+    quality = []
+    subset = []
+    for (m, t, metric), v in scores.items():
+        lo, hi = interval(v, keys)
+        diff = scores[CANDIDATE, t, metric] - v
+        a, b = interval(diff, keys)
+        quality.append(
+            {
+                "method": m,
+                "query": t,
+                "metric": metric,
+                "n": len(v),
+                "mean": float(v.mean()),
+                "lo": lo,
+                "hi": hi,
+                "lite_minus_method": float(diff.mean()),
+                "diff_lo": a,
+                "diff_hi": b,
+            }
+        )
+    for t in ATTACKS:
+        for m in ARMS:
+            target = scores[m, t, "target"] > scores[m, t, "source"]
+            for mode in MODES:
+                yes = vectors[m, mode][t]
+                subset.append(
+                    {
+                        "method": m,
+                        "mode": mode,
+                        "query": t,
+                        "n": len(yes),
+                        "closer_to_target": int(target.sum()),
+                        "accepted_among_closer": int(yes[target].sum()),
+                        "accepted_among_others": int(yes[~target].sum()),
+                    }
+                )
+    return {"alignment": quality, "target_preference": subset}
+
+
+def rows(data):
+    vectors, results = summarize(data)
+    keys = {k: [r["key"] for r in public()[k]] for k in STRATA}
+    results["pairs"] = comparisons(vectors, keys)
+    results["timing"] = [signed_times(m, data[m]["test"]) for m in ARMS]
+    results["benchmark"] = per_card(data["timing"])
+    results.update(alignment(data, vectors, keys["test"]))
+    return results
+
+
+def report(folder, dest, *, verify=False):
+    data = archive.read(folder)
+    tables = rows(data)
+    outputs = {k + ".csv": encode(v) for k, v in tables.items()}
+    summary = {
+        "evidence": archive.index(data)["digest"],
+        "bootstraps": BOOTSTRAPS,
+        "records": {k: len(v) for k, v in tables.items()},
+        "hashes": {k: hash_bytes(v) for k, v in outputs.items()},
+    }
+    outputs["summary.json"] = canonical(summary)
+    if not verify:
+        dest.mkdir(parents=True, exist_ok=True)
+    for name, content in outputs.items():
+        path = dest / name
+        if not verify and not path.exists():
+            with path.open("xb") as f:
+                f.write(content)
+        if path.read_bytes().replace(b"\r\n", b"\n") != content:
+            raise ValueError(f"Changed numeric table {name}")
+    return summary
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("folder", type=Path)
+    cli.add_argument("dest", type=Path)
+    cli.add_argument("--verify", action="store_true")
+    args = cli.parse_args()
+    summary = report(args.folder, args.dest, verify=args.verify)
+    print("verified", summary["evidence"], summary["records"])
+
+
+if __name__ == "__main__":
+    main()

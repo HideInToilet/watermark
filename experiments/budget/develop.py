@@ -25,6 +25,12 @@ OPTIONS = {
     "two16o2": Variant(Recipe((16, 16), (1.0, 0.85), 0.85, 2), 32),
     "one40": Variant(Recipe((40,), (1.0,), 0.80), 32),
     "two18": Variant(Recipe((18, 18), (1.0, 0.8), 0.8), 32),
+    # Keep the 50-step release and measure verification without a separate purification pass.
+    "one24fast": Variant(Recipe((24,), (1.0,), 0.85, 2), 20, False),
+    "two13fast": Variant(Recipe((12, 14), (1.0, 0.85), 0.95, 2), 20, False),
+    "three8fast": Variant(Recipe((8, 8, 12), (1.0, 0.85, 0.7), 1.0, 2), 20, False),
+    "three10fast": Variant(Recipe((8, 10, 14), (1.0, 0.85, 0.7), 1.0), 20, False),
+    "four7fast": Variant(Recipe((6, 7, 8, 10), (1.0, 1.0, 0.7, 0.7), 1.0, 2), 20, False),
 }
 
 
@@ -35,7 +41,12 @@ def shortened(name, steps):
 BASE_OPTIONS = tuple(OPTIONS)
 READER_STEPS = (12, 16, 20, 24, 40)
 OPTIONS.update(
-    {shortened(name, n): replace(OPTIONS[name], steps=n) for name in BASE_OPTIONS for n in READER_STEPS}
+    {
+        shortened(name, n): replace(OPTIONS[name], steps=n)
+        for name in BASE_OPTIONS
+        for n in READER_STEPS
+        if n != OPTIONS[name].steps
+    }
 )
 
 

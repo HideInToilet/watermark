@@ -51,6 +51,8 @@ def rescore(system, rows, reference, folder):
 def evaluate(directory, backend, base, steps, rows):
     method = shortened(base, steps)
     original = OPTIONS[base]
+    if steps == original.steps:
+        raise ValueError("A replay requires a different inversion length")
     variant = OPTIONS[method]
     if original.recipe != variant.recipe:
         raise ValueError("Cannot change the issuer in a read-only comparison")
