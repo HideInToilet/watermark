@@ -64,7 +64,8 @@ def main():
         if args.method == CANDIDATE and args.stage != "calibration":
             from .select import calibration
 
-            calibration(args.work)
+            if not calibration(args.work)["within_cap"]:
+                raise ValueError("Lite calibration exceeds the prespecified maximum")
     ready(args.wait)
     backend = LiteBackend(
         Assets.from_env(transfer=args.stage == "signed", instance_only=bank or args.method == "seal")

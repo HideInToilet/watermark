@@ -23,3 +23,5 @@ cache/
 *.npy
 *.npz
 *.sqlite*
+/experiments/budget/response*.json
+/evidence/budget/response*.json.gz
