@@ -65,6 +65,19 @@ class TestCalibrated(unittest.TestCase):
         with self.assertRaises(ValueError):
             replace(deployed, response=None)
 
+    def test_ten_step_previews(self):
+        for name in ("solo10", "pair10", "weak10"):
+            profile = OPTIONS[name]
+            bound = OPTIONS["response_" + name]
+            self.assertEqual(profile.recipe, bound.recipe)
+            self.assertEqual(profile.recipe.steps, 60)
+            self.assertEqual((profile.steps, bound.steps), (20, 20))
+            self.assertFalse(profile.guard or bound.guard)
+            self.assertIsNone(profile.response)
+        self.assertEqual(len(OPTIONS["solo10"].recipe.previews), 1)
+        self.assertEqual(OPTIONS["pair10"].recipe.previews, (4, 6))
+        self.assertEqual(replace(OPTIONS["weak10"].recipe, strength=0.85), OPTIONS["pair10"].recipe)
+
     def test_bound_reader(self):
         source = {**public()["tune"][0], "text": "forest"}
         b = Mock()

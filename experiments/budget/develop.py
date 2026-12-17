@@ -40,6 +40,13 @@ def shortened(name, steps):
 
 
 OPTIONS.update(shaping.OPTIONS)
+OPTIONS.update(
+    {
+        "solo10": shaping.Measured(Recipe((10,), (1.0,), 0.85, 2), 20),
+        "pair10": shaping.Measured(Recipe((4, 6), (1.0, 0.85), 0.85, 2), 20),
+        "weak10": shaping.Measured(Recipe((4, 6), (1.0, 0.85), 0.65, 2), 20),
+    }
+)
 OPTIONS.update({"response_" + name: calibrated.calibrated(v) for name, v in OPTIONS.items()})
 BASE_OPTIONS = tuple(OPTIONS)
 READER_STEPS = (12, 16, 20, 24, 40)
