@@ -63,7 +63,7 @@ def rows_by_priority(rows, salt):
 def coco(root, split):
     data = json.loads((root / f"annotations/captions_{split}2017.json").read_bytes())
     return [
-        dict(dataset=split, uid=x["image_id"], caption=x["id"], text=x["caption"].strip())
+        {"dataset": split, "uid": x["image_id"], "caption": x["id"], "text": x["caption"].strip()}
         for x in data["annotations"]
     ]
 
@@ -99,7 +99,7 @@ def build(root, sdp_path, encode):
     normalized = set()
     clip_ids = set()
     sdp = [
-        dict(dataset="SDP", uid=i, caption=None, text=r.strip())
+        {"dataset": "SDP", "uid": i, "caption": None, "text": r.strip()}
         for i, r in enumerate(pq.read_table(sdp_path)["Prompt"].to_pylist())
     ]
     val = coco(root, "val")
@@ -170,7 +170,7 @@ def build(root, sdp_path, encode):
                         continue
                     prior.add(sha)
                     used["COCO"].add(uid)
-                    row = dict(dataset="natural", file=path.name, uid=uid, sha256=sha)
+                    row = {"dataset": "natural", "file": path.name, "uid": uid, "sha256": sha}
                     break
                 else:
                     raise ValueError("Insufficient new natural images")
