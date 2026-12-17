@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.coverage import counts
+from experiments.serialization import comparison
 from pilotbind.blind import Observation
 from pilotbind.channel import INSTANCE, WEIGHTS
 from pilotbind.decision import F, N, Policy, U, W, decide, path_distance, pilot_failure
@@ -255,12 +256,11 @@ def publish(outputs, destination, check):
     for name, data in outputs.items():
         path = destination / name
         if check:
-            require(
-                path.read_bytes().replace(b"\r\n", b"\n") == data, f"Changed analysis output: {name}"
-            )
+            status = comparison(name, path.read_bytes(), data)
         else:
             path.write_bytes(data)
-        print(name, len(data), hash_bytes(data)[:16])
+            status = "written"
+        print(name, status, len(data), hash_bytes(data)[:16])
 
 
 def main():
