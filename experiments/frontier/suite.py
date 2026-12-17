@@ -133,6 +133,8 @@ def code_files():
                 "eigen_codec",
                 "eigen_prepare",
                 "eigen_fit",
+                "quality",
+                "inference",
             )
         ],
         ROOT / "protocol.md",

@@ -159,7 +159,14 @@ class TestRecovery(unittest.TestCase):
         self.assertEqual(decision({"index_hat": None})[0], "N")
         row = {"index_hat": 1, "fused": {}, "pc": {"cos": 0.01, "bits": 3}}
         self.assertEqual(decision(row)[0], "U")
-        for score, label in [(0.95, "W"), (0.56, "U"), (0.15, "F")]:
+        for score, label in [
+            (0.95, "W"),
+            (0.57, "W"),
+            (0.5699, "U"),
+            (0.52, "U"),
+            (0.5199, "F"),
+            (0.15, "F"),
+        ]:
             raw = dict.fromkeys(("sscd", "dinov2", "phys_lf", "local_grid"), score)
             row["fused"] = {**raw, "signed": 30, "precision": 30}
             self.assertEqual(decision(row)[0], label)
@@ -168,6 +175,21 @@ class TestRecovery(unittest.TestCase):
         row["fused"]["sscd"] = float("nan")
         with self.assertRaises(ValueError):
             agreement(row["fused"])
+
+    def test_content_readout_and_purification_veto(self):
+        high = {
+            "sscd": 1.4,
+            "dinov2": 0.8,
+            "phys_lf": 0.4,
+            "local_grid": -0.2,
+            "signed": 5,
+            "precision": 3,
+        }
+        self.assertAlmostEqual(agreement(high), 0.35 + 0.32 + 0.04 - 0.03)
+        row = {"index_hat": 0, "fused": high}
+        for cos, bits, label in [(0.2, 34, "W"), (0.201, 34, "U"), (0.2, 35, "U")]:
+            row["pc"] = {"cos": cos, "bits": bits}
+            self.assertEqual(decision(row)[0], label)
 
     def test_no_candidate_output_for_unrelated_channel(self):
         key = SignTrellis(b"2" * 32)

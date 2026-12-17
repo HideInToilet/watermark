@@ -15,7 +15,9 @@ from .trellis import SignTrellis
 
 CHANNELS = ("sscd", "dinov2", "local_grid", "phys_lf")
 # The readout weights need not equal the amplitude allocation. They sum to one.
-READ_WEIGHTS = (0.40, 0.35, 0.15, 0.10)
+READ_WEIGHTS = (0.35, 0.40, 0.15, 0.10)
+ACCEPT = 0.57
+REPORT = 0.52
 RATES = (1.0, 1.0, 0.70, 0.70)
 
 
@@ -54,7 +56,7 @@ def agreement(scores):
     x = np.array([scores[k] for k in CHANNELS])
     if not np.isfinite(x).all():
         raise ValueError("Non-finite descriptor estimate")
-    return float(np.clip(x, -1, 1) @ READ_WEIGHTS)
+    return math.fsum(np.clip(x, -1, 1) * READ_WEIGHTS)
 
 
 def decision(row):
@@ -73,9 +75,9 @@ def decision(row):
     if read["signed"] < 5 or read["precision"] < 3:
         return "U", "weak_pilot"
     score = agreement(read)
-    if score < 0.52:
+    if score < REPORT:
         return "F", "content_mismatch"
-    if score < 0.61:
+    if score < ACCEPT:
         return "U", "uncertain_content"
     if row["pc"]["cos"] > 0.20 or row["pc"]["bits"] > 34:
         return "U", "purification_drift"
