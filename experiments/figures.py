@@ -487,7 +487,10 @@ def mechanism_figure(doc):
 
 
 def outputs():
-    result = {"coverage": (coverage_figure, DATA / "synthetic.json")}
+    result = {
+        "pilot-coverage": (coverage_figure, DATA / "synthetic.json"),
+        "coverage": (coverage_figure, DATA / "selected-synthetic.json"),
+    }
     sheet = ROOT / "figures" / "decisions.json"
     if sheet.is_file():
         result["decisions"] = (decisions_figure, sheet)

@@ -72,4 +72,4 @@
 
 真实图像上，四通道正常编辑的覆盖数由 111/126 提高到 117/126，单通道由 120/127 提高到 122/127。这里仅统计正确解码且有分数的查询。真实反演的相关性、频带选择和内容依赖性仍会影响覆盖率。校正不能挽回没有读出编号的样本。
 
-[模拟结果](../evidence/synthetic.json) · [逐图判决与真值](../evidence/queries.csv) · [汇总数据](../evidence/summary.json) · [向量图](../figures/coverage.pdf)
+[模拟结果](../evidence/synthetic.json) · [逐图判决与真值](../evidence/queries.csv) · [汇总数据](../evidence/summary.json) · [向量图](../figures/pilot-coverage.pdf)

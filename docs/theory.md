@@ -35,7 +35,7 @@ $$
 K=\operatorname{reshape}_{4\times4096}\big[\hat s\odot H(p_{\hat i})\big].
 $$
 
-This template uses the content-independent part of the issuer. It can differ from the draft noise. A failed sign check ends verification. A wrong index, when it occurs, is counted by the evaluator, never used to correct the verifier. [Reader](../pilotbind/blind.py) accepts only the trajectory, query descriptors and a descriptor of a purified query. Oracle angles and issue IDs enter the [audit](../experiments/sd21/run.py) separately.
+This template uses the content-independent part of the issuer. It can differ from the draft noise. The [template moments](template.md) derive the cosine discrepancy from the randomized sign channel and the expected readout gain with content binding. A failed sign check ends verification. A wrong index, when it occurs, is counted by the evaluator, never used to correct the verifier. [Reader](../pilotbind/blind.py) accepts only the trajectory, query descriptors and a descriptor of a purified query. Oracle angles and issue IDs enter the [audit](../experiments/sd21/run.py) separately.
 
 ## 3. Continuous readout and the uncertainty from estimating gain
 
@@ -91,6 +91,23 @@ $$
 For a single channel of share $\alpha$, substitute $\sqrt{\alpha}t$ for $t$ and divide the entire variance by $\alpha$. Only the first term scales as $1/\alpha$. A local cell has share $0.20/16$ in the four-descriptor allocation. The code evaluates [Reading.se](../pilotbind/channel.py) at a tested boundary during verification and at the true cosine only during interval auditing.
 
 The observation model is an approximation. Query vectors come from the generated image, bands share a diffusion process, sign reconstruction is data-dependent and weak bands can cross the selection boundary. Evaluate interval coverage conditional on a correct index and a usable score. Report that denominator separately. The [simulation](../experiments/coverage.py) and [image measurements](../evidence/summary.json) test different assumptions.
+
+### Calibration at the deployed boundary
+
+The [selected-policy simulation](../evidence/selected-synthetic.json) uses eight keys disjoint from the first coverage study. Each key provides 512 releases per case and each release shares its perturbation draw across the four signal levels. In one case the component cosines give a weighted value of 0.8725. In the other, all four cosines equal the selected content threshold 0.572012. Each cell below reports how often the interval includes the true pooled cosine among correct index recoveries with a score. The columns use the same observations and differ only in the standard error.
+
+| True cosine | Signal | Scored /4,096 | Fixed gain | Estimated gain |
+|---:|---:|---:|---:|---:|
+| 0.8725 | 0.85 | 4,096 | 3,703 | 3,898 |
+| 0.8725 | 0.60 | 4,096 | 3,754 | 3,911 |
+| 0.8725 | 0.35 | 176 | 165 | 173 |
+| 0.8725 | 0.25 | 0 | Undefined | Undefined |
+| 0.572012 | 0.85 | 4,096 | 3,832 | 3,910 |
+| 0.572012 | 0.60 | 4,096 | 3,837 | 3,907 |
+| 0.572012 | 0.35 | 194 | 183 | 184 |
+| 0.572012 | 0.25 | 0 | Undefined | Undefined |
+
+At signal 0.60 the boundary coverage changes from 93.68% to 95.39%. At 0.35, only 370 of the 8,192 trials across the two cases yield a usable score. Conditional coverage at this level says little about end-to-end verification. No threshold or projection was fitted using these numerical trials. See the [figure](../figures/coverage.pdf) and [reproduction commands](reproduction.md).
 
 ## 4. Trajectory directions, endpoint-orthogonal residuals and second moments
 
