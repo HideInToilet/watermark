@@ -14,11 +14,11 @@ from experiments.frontier.points import collect
 from experiments.frontier.suite import load
 from experiments.sd21.protocol import digest
 from pilotbind.lite.api import VERSION, Policy
-from pilotbind.lite.codec import decision
 
+from .calibrated import verdict
 from .develop import OPTIONS, stamp
 from .diagnose import summary
-from .engine import Variant, score_file, validate
+from .engine import score_file, validate
 from .panel import public
 from .protocol import CANDIDATE, CHOICE, REFERENCE, arm, lock, protocol
 
@@ -60,7 +60,9 @@ def register(work, name):
 def choice():
     record = load(CHOICE)
     settings = Policy.from_dict(record["policy"]["variant"])
-    variant = Variant(settings.recipe, settings.steps, settings.guard, settings.accept)
+    variant = OPTIONS[record["name"]]
+    if settings != Policy.from_dict(asdict(variant)):
+        raise ValueError("Unexpected configuration for registered candidate")
     if record != package(record["name"], variant, record["tuning"]) or record["policy"] != load(POLICY):
         raise ValueError("Release and registered Lite policy disagree")
     return record, variant
@@ -71,7 +73,7 @@ def negative_point(observed, signature, variant):
         raise ValueError("Missing independent calibration data")
     if any(r["task"] != "unmarked" for r in observed):
         raise ValueError("Unexpected calibration input")
-    yes = [decision(r["raw"], guard=variant.guard, accept=variant.accept)[0] == "W" for r in observed]
+    yes = [verdict(r["raw"], variant)[0] == "W" for r in observed]
     return {
         "signature": signature,
         "sample": digest(observed),

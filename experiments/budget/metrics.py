@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 
 from experiments.frontier.suite import ATTACKS, EDITS, can_identify, family
-from pilotbind.lite.codec import decision
 
+from .calibrated import verdict
 from .engine import CONDITIONS
 from .protocol import ARMS, CANDIDATE, PRIMARY, arm, protocol
 
@@ -30,7 +30,7 @@ def validate_labels(rows, method, raw, mode):
         variant = arm(method)[1]
 
         def classify(r):
-            return decision(r, guard=variant.guard, accept=variant.accept)[0]
+            return verdict(r, variant)[0]
 
         identify = True
     else:

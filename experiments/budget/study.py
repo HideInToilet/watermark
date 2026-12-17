@@ -10,8 +10,9 @@ from experiments.frontier.inputs import prompts
 from pilotbind.images import Assets
 from pilotbind.lite.backend import LiteBackend
 
+from .calibrated import system_for
 from .controls import prepare, score_controls
-from .engine import System, execute, ready
+from .engine import execute, ready
 from .panel import read
 from .protocol import ARMS, CANDIDATE, arm, protocol
 
@@ -71,7 +72,7 @@ def main():
     if bank:
         prepare(backend, args.work, rows, args.stage == "reference")
     else:
-        system = System(args.method, backend, variant)
+        system = system_for(args.method, backend, variant)
         if args.stage == "signed":
             execute(system, rows, args.work / "test", stamp)
         else:

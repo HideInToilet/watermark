@@ -15,7 +15,8 @@ from experiments.sd21.protocol import digest
 from pilotbind.images import Assets
 from pilotbind.lite.backend import LiteBackend
 
-from .engine import System, master, ready, runtime_id, timed
+from .calibrated import system_for
+from .engine import master, ready, runtime_id, timed
 from .panel import read
 from .protocol import ARMS, arm, lock
 
@@ -48,7 +49,7 @@ def measure(system, rows):
 def one(method, stamp, variant, rows, warm, batch):
     start = time.perf_counter()
     b = LiteBackend(Assets.from_env(instance_only=method == "seal"))
-    system = System(method, b, variant)
+    system = system_for(method, b, variant)
     b.torch.cuda.synchronize()
     loaded = time.perf_counter() - start
     warm_cost = measure(system, warm)

@@ -14,7 +14,7 @@ from pilotbind.images import Assets
 from pilotbind.lite.backend import LiteBackend
 from pilotbind.lite.codec import Recipe
 
-from . import shaping
+from . import calibrated, shaping
 from .engine import BASES, Variant, execute, fingerprint_files, ready
 
 OPTIONS = {
@@ -40,6 +40,7 @@ def shortened(name, steps):
 
 
 OPTIONS.update(shaping.OPTIONS)
+OPTIONS.update({"response_" + name: calibrated.calibrated(v) for name, v in OPTIONS.items()})
 BASE_OPTIONS = tuple(OPTIONS)
 READER_STEPS = (12, 16, 20, 24, 40)
 OPTIONS.update(
@@ -60,6 +61,8 @@ def stamp(method, variant):
     if isinstance(variant, shaping.Measured):
         sources += [root / "pilotbind/lite" / f for f in ("subbands.py", "response.py")]
         sources.append(root / "experiments/budget/shaping.py")
+    if isinstance(variant, calibrated.Calibrated):
+        sources += [root / "pilotbind/lite/calibration.py", root / "experiments/budget/calibrated.py"]
     return digest(
         {
             "base": fingerprint("test"),
@@ -95,7 +98,7 @@ def run():
     ready(args.wait)
     b = LiteBackend(Assets.from_env(transfer=True, instance_only=args.methods == ["seal"]))
     for method, variant, release in methods:
-        s = shaping.system_for(method, b, variant)
+        s = calibrated.system_for(method, b, variant)
         execute(s, rows[args.first : args.stop], directory, release)
         del s
         b.torch.cuda.empty_cache()

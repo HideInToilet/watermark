@@ -11,9 +11,9 @@ import numpy as np
 
 from experiments.frontier.inputs import panel
 from experiments.frontier.suite import ATTACKS, BENIGN, QUERY, load
-from pilotbind.lite.codec import decision
 from pilotbind.recovery.verified import agreement
 
+from .calibrated import verdict
 from .develop import OPTIONS, stamp
 from .engine import CONDITIONS, score_file, validate
 
@@ -37,7 +37,7 @@ def aggregate(method, variant, rows, batches):
         peak = max(peak, times["clean"]["issue_peak"])
         for s in data["scores"]:
             pos, t, raw = s["position"], s["task"], s["raw"]
-            status, reason = decision(raw, guard=variant.guard, accept=variant.accept)
+            status, reason = verdict(raw, variant)
             group = "edits" if t in BENIGN[1:] else "attack" if t in ATTACKS else t
             if status == "W":
                 yes[t].add(pos)

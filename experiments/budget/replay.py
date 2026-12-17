@@ -14,8 +14,9 @@ from experiments.sd21.protocol import digest
 from pilotbind.images import Assets
 from pilotbind.lite.backend import LiteBackend
 
+from .calibrated import system_for
 from .develop import BASE_OPTIONS, OPTIONS, READER_STEPS, shortened, stamp
-from .engine import System, master, observations, pixels, ready, record, score_file, timed, validate
+from .engine import master, observations, pixels, ready, record, score_file, timed, validate
 
 
 def rescore(system, rows, reference, folder):
@@ -58,7 +59,7 @@ def evaluate(directory, backend, base, steps, rows):
         raise ValueError("Cannot change the issuer in a read-only comparison")
     source_stamp = stamp(base, original)
     target_stamp = stamp(method, variant)
-    system = System(method, backend, variant)
+    system = system_for(method, backend, variant)
     for start in range(0, len(rows), 4):
         group = rows[start : start + 4]
         first = group[0]["position"]
