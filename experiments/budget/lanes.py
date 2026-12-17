@@ -16,7 +16,7 @@ from .calibrated import system_for
 from .controls import score_controls
 from .engine import BASES, execute, ready, score_file, validate
 from .panel import read
-from .protocol import ARMS, CANDIDATE, arm, lock, protocol
+from .protocol import ARMS, CANDIDATE, EXTERNAL, arm, lock, protocol
 from .study import window
 
 # Every method uses the same GPU on a given source. The final segment has seven keys.
@@ -34,6 +34,8 @@ def segment(part, lane):
     order = ORDERS[lane]
     if len(order) != len(BASES) or set(order) != set(BASES):
         raise ValueError("Incomplete baseline set")
+    if part in ("external", "prior"):
+        return tuple(m for m in order if (m in EXTERNAL) == (part == "external"))
     if part == "early":
         return order[:2]
     if part == "late":
@@ -105,6 +107,8 @@ def run(work, lane, part, wait):
             import torch
 
             for m in pending:
+                if completed(work, m, rows, control, device) == len(rows):
+                    continue
                 start = torch.cuda.memory_allocated()
                 run_method(work, m, rows, control)
                 gc.collect()
@@ -128,7 +132,7 @@ def run(work, lane, part, wait):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("work", type=Path)
-    cli.add_argument("part", choices=("early", "late", "lite", "controls"))
+    cli.add_argument("part", choices=("early", "late", "external", "prior", "lite", "controls"))
     cli.add_argument("lane", type=int, choices=range(len(RANGES)))
     cli.add_argument("--wait", type=int, default=0)
     args = cli.parse_args()

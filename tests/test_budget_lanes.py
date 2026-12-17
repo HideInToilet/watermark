@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from experiments.budget import lanes
-from experiments.budget.protocol import ARMS
+from experiments.budget.protocol import ARMS, EXTERNAL
 
 
 class TestLanes(unittest.TestCase):
@@ -22,6 +22,13 @@ class TestLanes(unittest.TestCase):
         self.assertCountEqual(records, [(m, j) for m in ARMS for j in range(500)])
         with self.assertRaises(ValueError):
             lanes.segment("early", -1)
+
+    def test_external_block_shares_device_assignment(self):
+        for lane in range(len(lanes.RANGES)):
+            external = lanes.segment("external", lane)
+            self.assertCountEqual(external, EXTERNAL)
+            history = lanes.segment("prior", lane)
+            self.assertCountEqual(external + history + lanes.segment("lite", lane), ARMS)
 
     def test_read_only_recovery(self):
         rows = [{"position": i} for i in range(8)]
