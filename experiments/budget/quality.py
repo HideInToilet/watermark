@@ -15,6 +15,7 @@ from experiments.sd21.protocol import digest
 from .controls import unsigned
 from .engine import pixels, ready, score_file, validate
 from .panel import read
+from .preview import CONTROL, definition
 from .protocol import ARMS, arm, protocol
 from .study import window
 
@@ -22,6 +23,8 @@ METHODS = (*ARMS, "unsigned")
 
 
 def signature(method):
+    if method == CONTROL:
+        return definition()
     if method == "unsigned":
         return digest({"experiment": digest(protocol()), "method": method}), None
     return arm(method)
@@ -62,7 +65,7 @@ def file(work, method, first):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("work", type=Path)
-    cli.add_argument("methods", nargs="+", choices=METHODS)
+    cli.add_argument("methods", nargs="+", choices=(*METHODS, CONTROL))
     cli.add_argument("--first", type=int, default=0)
     cli.add_argument("--stop", type=int)
     cli.add_argument("--wait", type=int, default=0)
