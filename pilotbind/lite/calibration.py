@@ -41,8 +41,13 @@ class Calibration:
 def _read(spec, file, mtime, size):
     if size > 65536 or not file.is_file():
         raise ValueError("Unexpected calibration file")
-    model = json.loads(file.read_bytes())["model"]
-    if set(model) != {"weights", "intercept", "fit_digest"} or model["fit_digest"] != spec.fit_digest:
+    data = json.loads(file.read_bytes())
+    model = data.get("model") if isinstance(data, dict) else None
+    if (
+        not isinstance(model, dict)
+        or set(model) != {"weights", "intercept", "fit_digest"}
+        or model["fit_digest"] != spec.fit_digest
+    ):
         raise ValueError("Unexpected response calibration")
     raw = json.dumps(
         model, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":")

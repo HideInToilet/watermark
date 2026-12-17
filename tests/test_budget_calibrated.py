@@ -46,6 +46,16 @@ class TestCalibrated(unittest.TestCase):
         with patch.dict(os.environ, {"PILOTBIND_LITE_RESPONSE": ""}), self.assertRaises(ValueError):
             self.spec.resolve()
 
+    def test_invalid_asset_structure(self):
+        for i, value in enumerate(({}, [], {"model": []}, {"model": {"fit_digest": "a" * 64}})):
+            f = self.file.with_name(f"unexpected{i}.json")
+            f.write_text(json.dumps(value), encoding="utf8")
+            with (
+                patch.dict(os.environ, {"PILOTBIND_LITE_RESPONSE": str(f)}),
+                self.assertRaises(ValueError),
+            ):
+                self.spec.resolve()
+
     def test_response_registry(self):
         v = OPTIONS["response_core18"]
         self.assertEqual(v.steps, 20)
