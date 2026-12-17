@@ -19,11 +19,11 @@ class TestProtocol(unittest.TestCase):
     def setUpClass(cls):
         cls.rows, cls.policy = calibration()
 
-    def test_recalibration_and_package(self):
+    def test_pilot_recalibration(self):
         for arm in ARMS:
             self.assertEqual(len(self.rows[arm]), 96)
             equivalent(fit(self.rows[arm][::-1], arm, escalation=False), self.policy[arm])
-        public = Policy.load(Path(__file__).resolve().parents[1] / "pilotbind" / "policy.json")
+        public = Policy.load(Path(__file__).resolve().parents[1] / "evidence" / "pilot-policy.json")
         equivalent(public, fit(self.rows["main"], "main"))
         self.assertFalse(public.instance_only)
         self.assertTrue(self.policy["instance"].instance_only)

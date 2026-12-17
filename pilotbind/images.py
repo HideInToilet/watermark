@@ -17,18 +17,23 @@ from .trajectory import STEPS
 class Assets:
     sd21: Path
     sscd: Path
-    dinov2: Path
+    dinov2: Path | None = None
     sd15: Path | None = None
 
     @classmethod
-    def from_env(cls, transfer: bool = False) -> Assets:
+    def from_env(cls, transfer: bool = False, *, instance_only: bool = False) -> Assets:
         def path(name: str) -> Path:
             value = os.environ.get("PILOTBIND_" + name)
             if not value or not Path(value).exists():
                 raise ValueError(f"Set PILOTBIND_{name} to a locally staged model on the GPU server")
             return Path(value).resolve()
 
-        return cls(path("SD21"), path("SSCD"), path("DINOV2"), path("SD15") if transfer else None)
+        return cls(
+            path("SD21"),
+            path("SSCD"),
+            None if instance_only else path("DINOV2"),
+            path("SD15") if transfer else None,
+        )
 
 
 def offline_gpu():
@@ -59,7 +64,6 @@ class Backend:
         torch = offline_gpu()
         from diffusers import DDIMInverseScheduler, StableDiffusionImg2ImgPipeline
         from torchvision import transforms
-        from transformers import AutoModel
 
         self.torch = torch
         torch.backends.cuda.matmul.allow_tf32 = True
@@ -78,6 +82,12 @@ class Backend:
                 transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
             ]
         )
+        self.dino = None
+        self.n_reg = 0
+        if assets.dinov2 is None:
+            return
+        from transformers import AutoModel
+
         self.dino = (
             AutoModel.from_pretrained(
                 str(assets.dinov2), local_files_only=True, trust_remote_code=False, use_safetensors=True
@@ -186,6 +196,8 @@ class Backend:
         emb = self.sscd(images)
         if instance_only:
             return [{"sscd": x} for x in emb]
+        if self.dino is None:
+            raise RuntimeError("The four-descriptor experiment needs DINOv2 assets")
         with torch.no_grad():
             pixels = np.stack(
                 [

@@ -19,7 +19,7 @@ from pilotbind.decision import Policy, pilot_failure
 
 SEED = 2026121615
 LEVELS = (0.85, 0.60, 0.35, 0.25)
-POLICY = Path(__file__).resolve().parents[1] / "pilotbind" / "policy.json"
+POLICY = Path(__file__).resolve().parents[1] / "evidence" / "pilot-policy.json"
 
 
 def vectors(cosines):
@@ -151,7 +151,7 @@ def run_batched(n, keys, workers, work=None):
         work.mkdir(parents=True, exist_ok=True)
     versions = {name: version(name) for name in ("numpy", "scipy", "ldpc")}
     content = hashlib.sha256(json.dumps(versions, sort_keys=True).encode())
-    for path in [Path(__file__), POLICY, *sorted(POLICY.parent.glob("*.py"))]:
+    for path in [Path(__file__), POLICY, *sorted((POLICY.parent.parent / "pilotbind").glob("*.py"))]:
         content.update(path.read_bytes().replace(b"\r\n", b"\n"))
     threshold = Policy.load(POLICY).pooled_min
     jobs = [(n, kid, threshold, content.hexdigest(), work) for kid in range(keys)]

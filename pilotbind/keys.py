@@ -30,18 +30,36 @@ def _connect(path: Path, mode: str):
     return sqlite3.connect(path.resolve().as_uri() + "?mode=" + mode, uri=True, timeout=20)
 
 
+def _record(db):
+    row = db.execute("SELECT seed,next_id FROM issuer WHERE id=1").fetchone()
+    if row is None or not isinstance(row[0], bytes) or len(row[0]) != 32:
+        raise ValueError("Invalid issuer store")
+    return row
+
+
 def verifier_key(path: Path) -> BlindGSPP:
     with closing(_connect(path, "ro")) as db:
-        (seed,) = db.execute("SELECT seed FROM issuer WHERE id=1").fetchone()
+        seed, _ = _record(db)
     return BlindGSPP.keygen("pilotbind-v1", seed)
 
 
-def reserve(path: Path) -> int:
+def _reserve_record(path: Path) -> tuple[bytes, int]:
     """Commit first so a generation failure cannot cause reuse on retry."""
     with closing(_connect(path, "rw")) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        (number,) = db.execute("SELECT next_id FROM issuer WHERE id=1").fetchone()
+        seed, number = _record(db)
         if type(number) is not int or not 0 <= number < 2**32:
             raise OverflowError("Rotate the key before issuing further images")
         db.execute("UPDATE issuer SET next_id=? WHERE id=1", (number + 1,))
-    return number
+    return seed, number
+
+
+def reserve(path: Path) -> int:
+    """Commit a number without generating an image."""
+    return _reserve_record(path)[1]
+
+
+def issuance_key(path: Path) -> tuple[BlindGSPP, int]:
+    """Read the key and reserve its index in the same database transaction."""
+    seed, index = _reserve_record(path)
+    return BlindGSPP.keygen("pilotbind-v1", seed), index

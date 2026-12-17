@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +14,13 @@ from .carrier import BlindGSPP
 from .channel import Sketch
 from .decision import Decision, Policy, decide
 from .images import image512
-from .keys import reserve, verifier_key
+from .keys import issuance_key
+
+
+@lru_cache(maxsize=1)
+def deployed_policy() -> Policy:
+    """Immutable packaged operating point shared by issuance and verification."""
+    return Policy.load(Path(__file__).with_name("policy.json"))
 
 
 @dataclass(frozen=True)
@@ -36,27 +43,27 @@ def issue(backend: Any, store: Path, prompt: str):
     """Issue a lossless RGB release using a fresh committed index."""
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Expected a nonempty prompt")
-    key = verifier_key(store)
-    i = reserve(store)
+    instance_only = deployed_policy().instance_only
+    key, i = issuance_key(store)
     signs = key.encode_signs(i, np.random.default_rng())[0]
     sketch = Sketch(key.k_prng, i)
     draft = backend.generate([prompt], sketch.draft(signs)[None])[0]
-    bundle = backend.features([draft])[0]
-    latent = sketch.embed(signs, bundle)
+    bundle = backend.features([draft], instance_only=instance_only)[0]
+    latent = sketch.embed(signs, bundle, instance_only=instance_only)
     return i, backend.generate([prompt], latent[None])[0]
 
 
 def verify(backend: Any, key: BlindGSPP, policy: Policy, image) -> Verdict:
     """Production decision always includes the consistency and trajectory checks."""
-    if policy.instance_only:
-        raise ValueError("An ablation policy cannot be used for main verification")
+    if policy.instance_only != deployed_policy().instance_only:
+        raise ValueError("The supplied calibration uses another descriptor allocation")
     view = image512(image)
     trace = backend.invert([view])[0]
-    try:
-        bundle = backend.features([view])[0]
+
+    def describe():
+        bundle = backend.features([view], instance_only=policy.instance_only)[0]
         purified = backend.sscd(backend.purify([view]))[0]
-    except ValueError:
-        obs = Observation("degenerate_features")
-    else:
-        obs = Reader(key).read(trace, bundle, purified)
+        return bundle, purified
+
+    obs = Reader(key, instance_only=policy.instance_only).read_lazy(trace, describe)
     return Verdict(decide(obs, policy), obs)

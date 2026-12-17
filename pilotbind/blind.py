@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -48,6 +49,12 @@ class Reader:
     def read(
         self, trace: dict[int, np.ndarray], descriptors: dict, purified_sscd: np.ndarray
     ) -> Observation:
+        return self.read_lazy(trace, lambda: (descriptors, purified_sscd))
+
+    def read_lazy(
+        self, trace: dict[int, np.ndarray], describe: Callable[[], tuple[dict, np.ndarray]]
+    ) -> Observation:
+        """Extract visual descriptors only if the query first passes the sign layer."""
         if set(trace) != set(STEPS) or any(
             np.shape(x) != (4, 64, 64) or not np.isfinite(x).all() for x in trace.values()
         ):
@@ -57,6 +64,10 @@ class Reader:
         if not decoded["detected"]:
             return Observation("no_sign")
         index = int(decoded["index_hat"])
+        try:
+            descriptors, purified_sscd = describe()
+        except ValueError:
+            return Observation("degenerate_features", index)
         if self._last is None or self._last.index != index:
             self._last = Sketch(self.key.k_prng, index, cache=self._cache)
         sketch = self._last
@@ -67,7 +78,7 @@ class Reader:
             pc = drift(bundle["sscd"], purified_sscd)
             path = measure(trace, sketch.reference(signs))
             path.direction()
-        except (ValueError, FloatingPointError, np.linalg.LinAlgError):
+        except (KeyError, ValueError, FloatingPointError, np.linalg.LinAlgError):
             return Observation("degenerate", index)
         if not reading.scores:
             return Observation("low_information", index, reading, path, pc)

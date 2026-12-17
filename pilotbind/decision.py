@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import numpy as np
 from scipy.special import ndtri
 
 from .blind import Observation
-from .channel import Reading
+from .channel import BANDS, Reading
 from .trajectory import normalize
 
 VERSION = "pilotbind-sd21-v1"
@@ -52,7 +53,11 @@ class Policy:
             or not 0 <= self.cosine_max <= 2
         ):
             raise ValueError("Invalid consistency limits")
-        if not 0.0 <= self.distance_max <= 4.0 or len(self.calibration_digest) != 64:
+        if (
+            not 0.0 <= self.distance_max <= 4.0
+            or not isinstance(self.calibration_digest, str)
+            or re.fullmatch(r"[0-9a-f]{64}", self.calibration_digest) is None
+        ):
             raise ValueError("Invalid calibration record")
         if not math.isfinite(self.content_z) or self.content_z < 0.0:
             raise ValueError("Invalid content escalation threshold")
@@ -114,7 +119,11 @@ def decide(obs: Observation, policy: Policy, *, use_pc: bool = True, use_path: b
         return Decision(N, "no_sign")
     if obs.status != "decoded" or obs.reading is None:
         return Decision(U, obs.status)
+    if type(obs.index) is not int or not 0 <= obs.index < 2**32:
+        return Decision(U, "invalid_index")
     r = obs.reading
+    if set(r.bands) != {name for name, _, _ in BANDS}:
+        return Decision(U, "missing_band")
     if r.instance_only != policy.instance_only:
         raise ValueError("Calibration belongs to another carrier")
     if not math.isfinite(r.information) or r.information <= 1e-6:
@@ -149,7 +158,12 @@ def decide(obs: Observation, policy: Policy, *, use_pc: bool = True, use_path: b
     if failed:
         return Decision(U, "uncertain_" + "_".join(failed))
     if use_pc:
-        if obs.pc is None or not (0 <= obs.pc["cos"] <= 2 and 0 <= obs.pc["bits"] <= 128):
+        if (
+            obs.pc is None
+            or type(obs.pc.get("bits")) is not int
+            or not isinstance(obs.pc.get("cos"), (float, int))
+            or not (0 <= obs.pc["cos"] <= 2 and 0 <= obs.pc["bits"] <= 128)
+        ):
             return Decision(U, "missing_consistency")
         if obs.pc["cos"] > policy.cosine_max or obs.pc["bits"] > policy.bit_max:
             return Decision(U, "purification_drift")

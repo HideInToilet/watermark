@@ -219,7 +219,7 @@ def compute(folder=ARCHIVE, pin=PIN):
         cal = [r for r in records[arm] if r["group"] == "calibration"]
         policy = fit(cal, arm)
         if arm == "main" and pin == PIN:
-            equivalent(policy, Policy.load(HOME / "pilotbind" / "policy.json"))
+            equivalent(policy, Policy.load(HOME / "evidence" / "pilot-policy.json"))
         summary_doc["arms"][arm], scored[arm] = analyze(
             records[arm], policy, fit(cal, arm, escalation=False)
         )

@@ -130,7 +130,9 @@ def main():
             f = args.out / f"{block}.json.gz"
             if not f.exists():
                 if model is None:
-                    model = Backend(Assets.from_env(transfer=not is_photo))
+                    model = Backend(
+                        Assets.from_env(transfer=not is_photo, instance_only=policy.instance_only)
+                    )
                 if is_photo:
                     rows = natural(model, batch, block, policy, img_dir)
                 else:
