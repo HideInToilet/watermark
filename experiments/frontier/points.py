@@ -58,7 +58,7 @@ def choose(method, negative, clean=None):
         if clean is not None:
             raise ValueError("Unexpected positive labels for fixed or null-only calibration")
         matched = module.calibrate(method, values)
-        native = None
+        native = module.calibrate(method, values, native=True) if FAMILY[method] == "eigen" else None
     counts = {}
     for mode, limit in [("native", native), ("matched", matched)]:
         hits = [int(module.classify(method, r, limit) == "W") for r in values]

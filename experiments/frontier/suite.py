@@ -24,6 +24,7 @@ HANDLERS = {
     "tripwire": ("tripwire_gspp", "tripwire_prc"),
     "seal": ("seal", "seal42"),
     "semantic": ("semantic8", "semantic16", "semantic32"),
+    "eigen": ("eigen_full", "eigen_fourier", "eigen_learned"),
     "geometry": ("gcos_gspp", "gcos_prc", "lspd_gspp", "lspd_prc"),
     "pgid": ("pgid_gspp", "pgid_prc", "pgid_gs"),
     "csguard": ("csguard",),
@@ -127,11 +128,17 @@ def code_files():
                 "seal",
                 "semantic",
                 "pools",
+                "eigen",
+                "eigen_inputs",
+                "eigen_codec",
+                "eigen_prepare",
+                "eigen_fit",
             )
         ],
         ROOT / "protocol.md",
         ROOT / "design.md",
         ROOT / "environment.json",
+        ROOT / "receiver.json",
         ROOT / "exclusions.json",
     ]
     return {

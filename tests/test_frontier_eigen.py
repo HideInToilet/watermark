@@ -3,11 +3,13 @@
 import math
 import tempfile
 import unittest
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
+from experiments.frontier.eigen import Coordinates, calibrate, classify
 from experiments.frontier.eigen_codec import (
     SIZE,
     carrier,
@@ -18,12 +20,70 @@ from experiments.frontier.eigen_codec import (
     spatial,
     unmarked,
 )
+from experiments.frontier.eigen_fit import criterion, diagonalize, regularize, variance
 from experiments.frontier.eigen_inputs import PUBLIC, verify
 from experiments.frontier.eigen_prepare import generate, location, verify_shard
 from experiments.frontier.suite import EDITS, load
 
 
 class TestEigen(unittest.TestCase):
+    def test_mutual_covariance_and_ordering(self):
+        samples = np.random.default_rng(33).normal(size=(42, 13))
+        cov = np.cov(samples.T, bias=True)
+        corr = np.corrcoef(samples.T)
+        np.fill_diagonal(corr, 0.0)
+        best = np.argsort(-np.abs(corr), axis=1, kind="stable")[:, :3]
+        reference = np.zeros_like(cov)
+        for i in range(len(reference)):
+            for j in range(len(reference)):
+                if i == j or (j in best[i] and i in best[j]):
+                    reference[i, j] = cov[i, j]
+        a, count = regularize(samples, 3)
+        self.assertEqual(count, np.count_nonzero(np.tril(reference, k=-1)))
+        reference += np.outer(samples.mean(axis=0), samples.mean(axis=0))
+        np.testing.assert_allclose(a, reference, atol=1e-11)
+        eig, u = diagonalize(a)
+        np.testing.assert_allclose((u * eig) @ u.T, reference, atol=1e-11)
+        np.testing.assert_allclose(u.T @ u, np.eye(len(a)), atol=1e-12)
+        self.assertTrue((np.diff(eig) >= 0).all())
+
+    def test_dimension_criterion_exhaustive(self):
+        rng = np.random.default_rng(484)
+        x = rng.normal(size=(4, 48))
+        y = x[:, None, :] + rng.normal(size=(4, 3, 48))
+        s, profile = criterion(x, y)
+        brute = []
+        for d in range(44, 49):
+            chi = np.sign(x[:, None, :d] * y[:, :, :d])
+            triplets = np.array(list(combinations(range(d), 3)))
+            lower = np.prod(chi[:, :, triplets], axis=-1).mean((0, 2)).min()
+            _, r, eta = parameters(d)
+            brute.append(lower * math.sqrt(r) * (1 - 2 * eta) ** 3)
+        np.testing.assert_allclose(brute, profile, atol=1e-12)
+        self.assertEqual(s, 44 + np.argmax(brute))
+        np.testing.assert_allclose(variance(x, y), np.mean((y - x[:, None, :]) ** 2, (0, 1)))
+
+    def test_subspace_replacement_preserves_outside_component(self):
+        rng = np.random.default_rng(58)
+        q, _ = np.linalg.qr(rng.standard_normal((SIZE, 64)))
+        key = bytes(32)
+        for m, base in (("eigen_fourier", None), ("eigen_learned", q)):
+            reader = Coordinates(m, np.full(64, 0.8), base)
+            signal = reader.encode(key, [104])
+            np.testing.assert_array_equal(
+                np.sign(reader.project(signal)[0]), carrier(key, 64).encode(104)
+            )
+            d = fourier(signal[0]) - fourier(unmarked(104))
+            residual = d[64:] if base is None else d - (d @ q) @ q.T
+            self.assertLess(np.linalg.norm(residual), 1e-5)
+
+    def test_receiver_calibration_order_statistics(self):
+        v = [{"score": i / 100} for i in range(1000)]
+        for native, expected in ((True, 9), (False, 5)):
+            method = "eigen_fourier"
+            p = calibrate(method, v, native=native)
+            self.assertEqual(sum(classify(method, r, p) == "W" for r in v), expected)
+
     def test_public_groups(self):
         inputs = verify(load(PUBLIC))
         self.assertEqual(sum(v["marked"] for v in inputs["basis"]), 400)
