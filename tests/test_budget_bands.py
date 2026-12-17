@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 import numpy as np
 
+from experiments.budget import allocation as a
 from experiments.budget.profile import inputs
 from pilotbind.carrier import latent_to_dct
 from pilotbind.channel import RADIUS, SIZE, WEIGHTS
@@ -16,6 +17,21 @@ from pilotbind.recovery.multitime import equalize
 
 
 class TestSubbands(unittest.TestCase):
+    def test_constrained_band_allocation(self):
+        q = np.array(a.CORRELATION2)
+        t = a.allocate(q)
+        baseline = np.square(np.asarray(a.BASE) * a.SHORT.strength)
+        np.testing.assert_array_equal(a.COUNTS, [808, 3288, 8228, 2984])
+        self.assertAlmostEqual(a.cost(t), a.cost(baseline), places=6)
+        self.assertEqual(tuple(np.round(np.sqrt(t), 3)), a.ALLOCATED.levels)
+        self.assertGreater(a.objective(t, q), a.objective(baseline, q))
+        rates = a.marginal(t, q)
+        self.assertEqual(t[0], a.LOW)
+        self.assertLess(rates[0], rates[1])
+        np.testing.assert_allclose(rates[1:], rates[1], atol=1e-8)
+        with self.assertRaises(ValueError):
+            a.allocate((0, 1, 1, 1))
+
     def test_equivalent_uniform_schedule(self):
         standard = subbands.Spectrum(12, (0.30, 0.45, 0.55, 0.55))
         for seed, strength in enumerate((0.7, 0.85, 1.0, 1.1)):
