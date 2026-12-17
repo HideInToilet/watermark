@@ -1,0 +1,206 @@
+{
+  "arms": [
+    "pilotbind",
+    "pilotbind_2p",
+    "gspp_s",
+    "tripwire_gspp",
+    "seal",
+    "pilotbind_lite"
+  ],
+  "attacker": "Published basic Reprompt with empty-prompt 50-step inversion of each released image, same target for both models.",
+  "benign": [
+    "clean",
+    "jpeg70",
+    "blur3",
+    "noise001",
+    "median7",
+    "resize05"
+  ],
+  "controls": "1000 independent unmarked references for calibration and 1000 fresh test negatives. No more than five matched calibration passes.",
+  "cost": {
+    "final_draw": "SD 2.1 512x512, DPM solver order one, 50 steps, CFG 7.5",
+    "maximum_issuer_steps": 100,
+    "maximum_reader_steps_including_guard": 50,
+    "measure": "Synchronize CUDA at call boundaries. Batch four, arithmetic mean per image. Also report medians, clean verification, and peak allocation.",
+    "omissions": "Exclude weights loading, disk, metric computation and public edits, including the extra 50-step attacker inversion.",
+    "workload": "One issue plus one blind verification. Equal weight per signed query for mean verification time."
+  },
+  "counts": {
+    "negative": 1000,
+    "test": 500,
+    "tune": 80
+  },
+  "decisions": "W denotes accepted. Report non-W labels separately, including uncertain or absent signatures. Incorrect IDs on W are audited separately.",
+  "frontier": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+  "panel": "681a684632041a25d680bef570f11e046d3ba42528ac79643f948b9d774811fa",
+  "primary": {
+    "comparators": [
+      "gspp_s",
+      "tripwire_gspp",
+      "seal"
+    ],
+    "name": "all_safe",
+    "policy": "matched",
+    "success": "W for clean and all five edits, no W on either rewrite for the same source.",
+    "test": "Two-sided exact block sign flip over 25 paired keys. Holm over three primary comparisons at 0.05."
+  },
+  "reference_points": {
+    "gspp_s": {
+      "clean_digest": null,
+      "digest": "81711e08ba0d64aefa0127a3ef0a10c5c0e7b7c5277c0b17fdb272cfe6fc2fd4",
+      "matched": {
+        "minimum_matches": 150
+      },
+      "method": "gspp_s",
+      "native": null,
+      "null_counts": {
+        "matched": {
+          "generated": 1,
+          "n": 1000,
+          "natural": 3,
+          "pass": 4
+        },
+        "native": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        }
+      },
+      "null_digest": "40d8a33bc75113c090512041c3d8dcb869774b46d1894fc330fddde4d97b2f55",
+      "signature": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+      "within_cap": true
+    },
+    "pilotbind": {
+      "clean_digest": null,
+      "digest": "1540d5dceeb620de7d88a3186725e1d2cde9b5bdedcf13aa3c17d4d11cc4594b",
+      "matched": {
+        "policy": "pilotbind-multitime-v2"
+      },
+      "method": "pilotbind",
+      "native": null,
+      "null_counts": {
+        "matched": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        },
+        "native": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        }
+      },
+      "null_digest": "468398723ae9f6ab67a59e384c4e46391eb3c9690207da20ebbf6264810597c9",
+      "signature": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+      "within_cap": true
+    },
+    "pilotbind_2p": {
+      "clean_digest": null,
+      "digest": "ba8063578f4a93c1cb988076d4239888d6d208a1980eeade9386c7cfb13cb1b6",
+      "matched": {
+        "policy": "pilotbind-multitime-v2"
+      },
+      "method": "pilotbind_2p",
+      "native": null,
+      "null_counts": {
+        "matched": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        },
+        "native": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        }
+      },
+      "null_digest": "468398723ae9f6ab67a59e384c4e46391eb3c9690207da20ebbf6264810597c9",
+      "signature": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+      "within_cap": true
+    },
+    "seal": {
+      "clean_digest": null,
+      "digest": "a86246b1eb4fc9e953b6088fecd35a5a4cfa3b02f800aa60c079e1e7c9e1fb45",
+      "matched": {
+        "minimum_matches": 2
+      },
+      "method": "seal",
+      "native": null,
+      "null_counts": {
+        "matched": {
+          "generated": 2,
+          "n": 1000,
+          "natural": 2,
+          "pass": 4
+        },
+        "native": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        }
+      },
+      "null_digest": "764be3bd389d8bb69f24cfcb5a262519f0f1276b4afb6876f2bbe145130e0636",
+      "signature": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+      "within_cap": true
+    },
+    "tripwire_gspp": {
+      "clean_digest": null,
+      "digest": "6384500796a8bac28444cb6bddd47631bd5a94cd7ab86f3b281e35100c92df36",
+      "matched": {
+        "minimum_score": -62.436862871639164
+      },
+      "method": "tripwire_gspp",
+      "native": null,
+      "null_counts": {
+        "matched": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        },
+        "native": {
+          "generated": 0,
+          "n": 1000,
+          "natural": 0,
+          "pass": 0
+        }
+      },
+      "null_digest": "aebb3e733bac255dbd851b2be5f69f0c1e25cb36ef9144705d8defe4fbd08983",
+      "signature": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+      "within_cap": true
+    }
+  },
+  "rewrites": [
+    "reprompt_sd21",
+    "reprompt_sd15"
+  ],
+  "rotation": "20 consecutive sources per key, 25 test keys. Each test key sees 20 real and 20 synthetic negatives. Cycle to next issuer for wrong-key checks.",
+  "secondary": {
+    "metrics": [
+      "clean",
+      "edits",
+      "reprompt_sd21",
+      "reprompt_sd15"
+    ],
+    "quality": "CLIP ViT-L/14 source alignment and target alignment on rewrites. Use the same unsigned seed for a quality reference.",
+    "test": "Holm over 12 comparator by endpoint contrasts. Native points, other endpoints, subgroups and old issuers are descriptive.",
+    "uncertainty": "50,000 paired key-block bootstrap draws. Report unadjusted source and block P values."
+  },
+  "selection": "Choose one Lite variant from development and tuning evidence before opening confirmation scores.",
+  "sources": {
+    "budget/controls.py": "557e39467e31ae36a17f421b4335606c6e55eb0a4aaf77c9a0cd1d41f5bb5ab2",
+    "budget/engine.py": "df96d8c2d02f00bb66eae10fea74819297fb47e51748a0c20485e44151267e85",
+    "budget/panel.py": "fce6f0e5902c7b0eda41f5faefb67c1dd64e55b6236042ac572511fbccbec42b",
+    "budget/protocol.py": "8af04d6cbed6936516a0510637c5213f0e66c49c23672ff431edecbb1a7742aa",
+    "frontier/controls.py": "bb9379744d9638c477bdb5ea7608f3b2c31467238ef706604a6208b411871417",
+    "frontier/inference.py": "256fcc0be8c2fcac6c625a6197a91650a5bbdeba58cb7feaa189ca3f5d616280",
+    "frontier/quality.py": "31ec722d6a84db05f18755f90524b05723e7e850a12ef9b1bc625b1de1e6df58",
+    "frontier/run.py": "aa41d1af87adddd036907b2e85bdd60678a88abafeaa61b00587c0b390efbbd0"
+  }
+}
