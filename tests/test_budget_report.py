@@ -48,6 +48,12 @@ class TestBudgetMetrics(unittest.TestCase):
         )
         primary = [r for r in rows if r["family"] == "primary"]
         secondary = [r for r in rows if r["family"] == "secondary"]
+        focus = report.comparisons(
+            {k: v for k, v in vectors.items() if k[0] in archive.scope(True)},
+            {"test": np.arange(500) // 20, "negative": np.arange(1000) % 25},
+            primary=True,
+        )
+        self.assertEqual(focus, [r for r in rows if r["comparator"] in archive.scope(True)])
         self.assertEqual(len(primary), 3)
         self.assertEqual(len(secondary), 12)
         for r in primary:
@@ -98,6 +104,11 @@ class TestBudgetMetrics(unittest.TestCase):
                     }
                 )
         summary = report.cost_pairs(rows)
+        only = [r for r in rows if r["method"] in archive.scope(True)]
+        expected = [r for r in summary if r["comparator"] in archive.scope(True)]
+        self.assertEqual(report.cost_pairs(only, primary=True), expected)
+        with self.assertRaises(ValueError):
+            report.cost_pairs(only)
         self.assertEqual(len(summary), 15)
         for row in summary:
             for name in ["fraction_saved", "fraction_lo", "fraction_hi", "min_by_card", "max_by_card"]:

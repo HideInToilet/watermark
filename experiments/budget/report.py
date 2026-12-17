@@ -15,11 +15,10 @@ from experiments.frontier.suite import ATTACKS, QUERY
 from experiments.sd21.protocol import hash_bytes
 
 from . import archive
-from .engine import BASES, CONDITIONS
+from .engine import CONDITIONS
 from .metrics import LOWER, MODES, SCALES, labels
 from .panel import public
-from .protocol import ARMS, CANDIDATE, EXTERNAL, PRIMARY, SECONDARY, arm
-from .quality import METHODS
+from .protocol import CANDIDATE, EXTERNAL, PRIMARY, SECONDARY, arm
 
 STRATA = ("test", "negative")
 
@@ -58,7 +57,7 @@ def decisions(method, mode, tags, rows, *, null):
         yield values
 
 
-def summarize(data):
+def summarize(data, *, primary=False):
     """One vector per source. Edits and rewrites stay paired within an image."""
     rates, verdicts, blocks = [], [], []
     vectors = {}
@@ -69,7 +68,7 @@ def summarize(data):
         keys = np.array([r["key"] for r in rows])
         source = np.array([r["dataset"] for r in rows])
         stratified = {"all": np.full(len(rows), True), **{s: source == s for s in sorted(set(source))}}
-        for m in ARMS:
+        for m in archive.scope(primary):
             for mode in MODES:
                 tags, counts = labels(rows, m, data[m][part], mode, null=null)
                 vectors.setdefault((m, mode), {}).update(counts)
@@ -111,10 +110,12 @@ def summarize(data):
     return vectors, {"rates": rates, "verdicts": verdicts, "blocks": blocks, **ledger}
 
 
-def comparisons(vectors, keys):
+def comparisons(vectors, keys, *, primary=False):
     result = []
     for mode in MODES:
-        for m in BASES:
+        for m in archive.scope(primary):
+            if m == CANDIDATE:
+                continue
             for t, scale in SCALES.items():
                 row = paired(
                     vectors[CANDIDATE, mode][t],
@@ -149,9 +150,9 @@ def comparisons(vectors, keys):
     return result
 
 
-def signed_times(method, records):
-    if method == CANDIDATE:
-        v = arm(method)[1]
+def signed_times(method, records, *, variant=None):
+    if method == CANDIDATE or variant is not None:
+        v = arm(method)[1] if variant is None else variant
         previews = len(v.recipe.previews)
         guided = v.recipe.steps
         invert = v.steps
@@ -187,11 +188,11 @@ def signed_times(method, records):
     }
 
 
-def per_card(records):
+def per_card(records, *, primary=False):
     rows = []
     for batch in (1, 4):
         entry = records[str(batch)]
-        for m in ARMS:
+        for m in archive.scope(primary):
             runs = entry["runs"][m]
             grouped = [r["observations"] for r in runs]
             for label, data in (
@@ -220,9 +221,9 @@ def per_card(records):
     return rows
 
 
-def alignment(data, vectors, keys):
+def alignment(data, vectors, keys, *, primary=False):
     scores = {}
-    for m in METHODS:
+    for m in (*archive.scope(primary), "unsigned"):
         rows = data[m] if m == "unsigned" else data[m]["quality"]
         values = [z for r in rows for z in r["points"]]
         for task in ("clean",) if m == "unsigned" else ("clean", *ATTACKS):
@@ -252,7 +253,7 @@ def alignment(data, vectors, keys):
             }
         )
     for t in ATTACKS:
-        for m in ARMS:
+        for m in archive.scope(primary):
             target = scores[m, t, "target"] > scores[m, t, "source"]
             for mode in MODES:
                 yes = vectors[m, mode][t]
@@ -270,13 +271,13 @@ def alignment(data, vectors, keys):
     return {"alignment": quality, "target_preference": subset}
 
 
-def measurements(data):
+def measurements(data, *, primary=False):
     """Provide paired numerical inputs for checking times and image-text alignment."""
-    devices = archive.devices(data)
+    devices = archive.devices(data, primary=primary)
     timed = []
     bench = []
     scores = []
-    for m in ARMS:
+    for m in archive.scope(primary):
         for item in data[m]["test"]:
             timing = item["runtime"]
             timed.append(
@@ -305,7 +306,7 @@ def measurements(data):
                             "verify_bytes": row["verify_peak"],
                         }
                     )
-    for m in METHODS:
+    for m in (*archive.scope(primary), "unsigned"):
         entries = data[m] if m == "unsigned" else data[m]["quality"]
         for d in entries:
             for q in d["points"]:
@@ -318,11 +319,17 @@ def measurements(data):
     return {"batches": timed, "benchmark_batches": bench, "clip": scores}
 
 
-def cost_pairs(batches):
+def cost_pairs(batches, *, primary=False):
+    return paired_costs(batches, archive.scope(primary), CANDIDATE)
+
+
+def paired_costs(batches, methods, candidate):
     """Descriptive cost ratios resampled on the same 25 key blocks for all arms."""
+    if len(set(methods)) != len(methods) or candidate not in methods or len(methods) < 2:
+        raise ValueError("Invalid paired methods")
     cards = None
     values = {}
-    for method in ARMS:
+    for method in methods:
         g = [r for r in batches if r["method"] == method]
         if [v["first"] for v in g] != list(range(0, 500, 4)):
             raise ValueError("Expected 125 ordered paired batches per method")
@@ -338,9 +345,11 @@ def cost_pairs(batches):
             values[method, measure] = x
     results = []
     draws = resamples(25)
-    for m in BASES:
+    for m in methods:
+        if m == candidate:
+            continue
         for measure in ("issue", "verify", "combined"):
-            x = values[CANDIDATE, measure]
+            x = values[candidate, measure]
             ref = values[m, measure]
             by_card = [1 - x[cards == c].mean() / ref[cards == c].mean() for c in sorted(set(cards))]
             samples = draws @ np.stack([v.reshape(25, 5).mean(axis=1) for v in (x, ref)], axis=1)
@@ -365,21 +374,21 @@ def cost_pairs(batches):
     return results
 
 
-def rows(data):
-    vectors, results = summarize(data)
+def rows(data, *, primary=False):
+    vectors, results = summarize(data, primary=primary)
     keys = {k: [r["key"] for r in public()[k]] for k in STRATA}
-    results["pairs"] = comparisons(vectors, keys)
-    results["timing"] = [signed_times(m, data[m]["test"]) for m in ARMS]
-    results["benchmark"] = per_card(data["timing"])
-    results.update(alignment(data, vectors, keys["test"]))
-    results.update(measurements(data))
-    results["paired_costs"] = cost_pairs(results["batches"])
+    results["pairs"] = comparisons(vectors, keys, primary=primary)
+    results["timing"] = [signed_times(m, data[m]["test"]) for m in archive.scope(primary)]
+    results["benchmark"] = per_card(data["timing"], primary=primary)
+    results.update(alignment(data, vectors, keys["test"], primary=primary))
+    results.update(measurements(data, primary=primary))
+    results["paired_costs"] = cost_pairs(results["batches"], primary=primary)
     return results
 
 
-def report(folder, dest, *, verify=False):
-    data = archive.read(folder)
-    tables = rows(data)
+def report(folder, dest, *, verify=False, primary=False):
+    data = archive.read(folder, primary=primary)
+    tables = rows(data, primary=primary)
     outputs = {k + ".csv": encode(v) for k, v in tables.items()}
     summary = {
         "evidence": archive.index(data)["digest"],
@@ -405,8 +414,9 @@ def main():
     cli.add_argument("folder", type=Path)
     cli.add_argument("dest", type=Path)
     cli.add_argument("--verify", action="store_true")
+    cli.add_argument("--primary", action="store_true")
     args = cli.parse_args()
-    summary = report(args.folder, args.dest, verify=args.verify)
+    summary = report(args.folder, args.dest, verify=args.verify, primary=args.primary)
     print("verified", summary["evidence"], summary["records"])
 
 

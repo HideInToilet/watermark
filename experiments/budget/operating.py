@@ -170,6 +170,7 @@ def main():
     cli.add_argument("work", type=Path)
     cli.add_argument("--tables", type=Path)
     cli.add_argument("--verify", action="store_true")
+    cli.add_argument("--primary", action="store_true")
     args = cli.parse_args()
     reg = fit(args.work.parent / "frontier")
     file = args.work / "operating.json"
@@ -181,7 +182,8 @@ def main():
     else:
         lock(file, reg)
     if args.tables:
-        result = encode(apply(archive.read(args.work / "reports"), reg))
+        folder = args.work / ("primary" if args.primary else "reports")
+        result = encode(apply(archive.read(folder, primary=args.primary), reg))
         dest = args.tables / "operating.csv"
         if not args.verify and not dest.exists():
             with dest.open("xb") as handle:

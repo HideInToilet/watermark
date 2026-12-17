@@ -15,15 +15,23 @@ from experiments.frontier.suite import QUERY, digest, load
 from . import benchmark, quality
 from .engine import score_file, validate
 from .panel import public
-from .protocol import ARMS, CANDIDATE, REFERENCE, arm, lock, protocol
+from .protocol import ARMS, CANDIDATE, EXTERNAL, REFERENCE, arm, lock, protocol
 from .select import choice, negative_point
 
 GROUPS = ("test", "negative", "calibration")
 SCHEDULE = {4: 40, 1: 10}
 
 
+def scope(primary):
+    """The primary family is indivisible. The full archive also includes both legacy issuers."""
+    return (*EXTERNAL, CANDIDATE) if primary else ARMS
+
+
 def check_observations(method, part, batches):
-    stamp, variant = arm(method)
+    return check_batches(method, part, batches, *arm(method))
+
+
+def check_batches(method, part, batches, stamp, variant):
     rows = panel()["null_cal"] if part == "calibration" else public()[part]
     if len(batches) * 4 != len(rows):
         raise ValueError("Unexpected number of batches")
@@ -54,7 +62,10 @@ def check_observations(method, part, batches):
 
 
 def alignment(method, batches, signed):
-    stamp, _ = quality.signature(method)
+    return check_alignment(method, batches, signed, quality.signature(method)[0])
+
+
+def check_alignment(method, batches, signed, stamp):
     rows = public()["test"]
     if len(batches) * 4 != len(rows):
         raise ValueError("Incomplete CLIP evidence")
@@ -102,24 +113,28 @@ def check_timing(table):
                 benchmark.check(row, method, stamp, k * 40, n, batch, device)
 
 
-def devices(data):
-    """Require the identical physical device on each paired batch across all six arms."""
-    first = [r["device"]["gpu"] for r in data[ARMS[0]]["test"]]
+def devices(data, *, primary=False):
+    """Require the identical physical device on each batch in the declared comparison."""
+    methods = scope(primary)
+    if not set(methods) <= data.keys():
+        raise ValueError("Incomplete declared comparison")
+    first = [r["device"]["gpu"] for r in data[methods[0]]["test"]]
     if len(first) != 125 or any(
-        [r["device"]["gpu"] for r in data[m]["test"]] != first for m in ARMS[1:]
+        [r["device"]["gpu"] for r in data[m]["test"]] != first for m in methods[1:]
     ):
         raise ValueError("Unpaired test GPU assignments")
     cards = dict.fromkeys(first)
     return {gpu: str(i) for i, gpu in enumerate(cards, 1)}
 
 
-def audit(data):
-    if set(data) != set(quality.METHODS) | {"timing", "calibrated"}:
+def audit(data, *, primary=False):
+    methods = scope(primary)
+    if set(data) != set(methods) | {"unsigned", "timing", "calibrated"}:
         raise ValueError("Unexpected groups in numeric archive")
     check_timing(data["timing"])
-    devices(data)
+    devices(data, primary=primary)
     calibration_queries = negative_queries = negative_traces = None
-    for m in ARMS:
+    for m in methods:
         group = data[m]
         if set(group) != {*GROUPS, "quality"}:
             raise ValueError("Unexpected evidence components")
@@ -151,12 +166,12 @@ def audit(data):
     return data
 
 
-def assemble(work):
+def assemble(work, *, primary=False):
     def series(directory, m, n):
         return [load(score_file(work / directory, m, i)) for i in range(0, n, 4)]
 
     data = {}
-    for m in quality.METHODS:
+    for m in (*scope(primary), "unsigned"):
         measured = [load(quality.file(work, m, i)) for i in range(0, 500, 4)]
         if m == "unsigned":
             data[m] = measured
@@ -174,7 +189,7 @@ def assemble(work):
         }
     data["timing"] = timing(work)
     data["calibrated"] = load(work / "calibrated.json")
-    return audit(data)
+    return audit(data, primary=primary)
 
 
 def index(data):
@@ -211,19 +226,21 @@ def clean(data):
             clean(v)
 
 
-def read(folder):
-    data = {k: load(folder / (k + ".json.gz")) for k in (*quality.METHODS, "timing", "calibrated")}
+def read(folder, *, primary=False):
+    parts = (*scope(primary), "unsigned", "timing", "calibrated")
+    data = {k: load(folder / (k + ".json.gz")) for k in parts}
     if load(folder / "index.json") != index(data):
         raise ValueError("Changed comparison archive")
-    return audit(data)
+    return audit(data, primary=primary)
 
 
-def write(folder, data):
+def write(folder, data, *, primary=False):
+    audit(data, primary=primary)
     clean(data)
     for k, obj in data.items():
         lock(folder / (k + ".json.gz"), obj)
     lock(folder / "index.json", index(data))
-    if read(folder) != data:
+    if read(folder, primary=primary) != data:
         raise ValueError("Could not round-trip numeric archive")
 
 
@@ -231,11 +248,12 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("folder", type=Path)
     cli.add_argument("--from-work", type=Path)
+    cli.add_argument("--primary", action="store_true")
     args = cli.parse_args()
     os.umask(0o077)
     if args.from_work:
-        write(args.folder, assemble(args.from_work))
-    print("verified", index(read(args.folder))["digest"])
+        write(args.folder, assemble(args.from_work, primary=args.primary), primary=args.primary)
+    print("verified", index(read(args.folder, primary=args.primary))["digest"])
 
 
 if __name__ == "__main__":

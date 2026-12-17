@@ -37,6 +37,11 @@ class TestRecount(unittest.TestCase):
     def test_match_device_per_batch(self):
         full = {m: {"test": [{"device": {"gpu": str(i // 45)}} for i in range(125)]} for m in ARMS}
         self.assertEqual(len(archive.devices(full)), 3)
+        focus = {k: v for k, v in full.items() if k in archive.scope(True)}
+        self.assertEqual(archive.scope(True), recount.scope(True))
+        self.assertEqual(archive.devices(focus, primary=True), archive.devices(full))
+        with self.assertRaisesRegex(ValueError, "Incomplete declared"):
+            archive.devices(focus)
         full[ARMS[-1]]["test"][0]["device"]["gpu"] = "2"
         with self.assertRaises(ValueError):
             archive.devices(full)

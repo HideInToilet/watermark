@@ -83,7 +83,11 @@ def counts(row):
     return x
 
 
-def ledger(tables):
+def scope(primary):
+    return (*EXTERNAL, LITE) if primary else METHODS
+
+
+def ledger(tables, *, primary=False):
     totals = defaultdict(list)
     verdicts = defaultdict(Counter)
     for null, filename in enumerate(("test_decisions", "negative_decisions")):
@@ -91,7 +95,9 @@ def ledger(tables):
         size = 1000 if null else 500
         for row in tables[filename]:
             m, mode, pos = row["method"], row["mode"], int(row["position"])
-            require((m in METHODS and mode in POINTS and pos == seen[m, mode]), "Position or method")
+            require(
+                (m in scope(primary) and mode in POINTS and pos == seen[m, mode]), "Position or method"
+            )
             seen[m, mode] += 1
             key = pos % 25 if null else pos // 20
             dataset = ("natural" if pos < 500 else "train") if null else ("SDP" if pos % 2 else "val")
@@ -112,7 +118,9 @@ def ledger(tables):
                     v["accepted_wrong_id"] += (1 - same) * int(c == "W")
             for metric, value in counts(row).items():
                 totals[m, mode, metric].append((value, key, dataset))
-        require(seen == Counter({(m, p): size for m in METHODS for p in POINTS}), "Incomplete panel")
+        require(
+            seen == Counter({(m, p): size for m in scope(primary) for p in POINTS}), "Incomplete panel"
+        )
     remaining = set(verdicts)
     for v in tables["verdicts"]:
         k = v["method"], v["mode"], v["query"]
@@ -124,7 +132,7 @@ def ledger(tables):
     return totals
 
 
-def check_rates(tables, observations):
+def check_rates(tables, observations, *, primary=False):
     for table, field in (("rates", "stratum"), ("blocks", "key")):
         seen = set()
         for row in tables[table]:
@@ -144,13 +152,14 @@ def check_rates(tables, observations):
             if table == "rates":
                 require(close(row["rate"], mean(entries) / scale), str(k))
         require(
-            len(seen) == len(METHODS) * 2 * len(KINDS) * (3 if field == "stratum" else 25),
+            len(seen) == len(scope(primary)) * 2 * len(KINDS) * (3 if field == "stratum" else 25),
             "Incomplete groups",
         )
 
 
-def check_pairs(tables, observations):
-    expected = {(m, p, t) for m in COMPARATORS for p in POINTS for t in KINDS}
+def check_pairs(tables, observations, *, primary=False):
+    baselines = EXTERNAL if primary else COMPARATORS
+    expected = {(m, p, t) for m in baselines for p in POINTS for t in KINDS}
     families = defaultdict(list)
     for row in tables["pairs"]:
         m, p, t = row["comparator"], row["mode"], row["metric"]
@@ -192,10 +201,10 @@ def check_pairs(tables, observations):
             require(same_probability(prev, value), "Holm correction")
 
 
-def check_costs(tables):
-    require(Counter(r["method"] for r in tables["timing"]) == Counter(METHODS), "Timing methods")
+def check_costs(tables, *, primary=False):
+    require(Counter(r["method"] for r in tables["timing"]) == Counter(scope(primary)), "Timing methods")
     expected = Counter(
-        (m, str(b), o) for m in METHODS for b in (1, 4) for o in ("forward", "reverse", "pooled")
+        (m, str(b), o) for m in scope(primary) for b in (1, 4) for o in ("forward", "reverse", "pooled")
     )
     require(
         Counter((r["method"], r["batch"], r["order"]) for r in tables["benchmark"]) == expected,
@@ -225,6 +234,12 @@ def check_costs(tables):
         }.items():
             require(close(row[k], v), "Test timing " + k)
     times = {r["method"]: r for r in tables["timing"]}
+    metrics = ("issue", "verify", "combined")
+    require(
+        Counter((r["comparator"], r["operation"]) for r in tables["paired_costs"])
+        == Counter((m, t) for m in scope(primary) if m != LITE for t in metrics),
+        "Incomplete paired timings",
+    )
     for p in tables["paired_costs"]:
         metric = p["operation"] + "_s"
         ours = float(times[LITE][metric])
@@ -264,10 +279,10 @@ def check_costs(tables):
             )
 
 
-def check_quality(tables):
+def check_quality(tables, *, primary=False):
     expected = Counter(
         (m, q, t)
-        for m in (*METHODS, "unsigned")
+        for m in (*scope(primary), "unsigned")
         for q in (("clean",) if m == "unsigned" else ("clean", *ATTACK))
         for t in ("source", "target", "clean_image")
     )
@@ -291,13 +306,15 @@ def check_quality(tables):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("folder", type=Path)
-    tables = load_csv(cli.parse_args().folder)
-    obs = ledger(tables)
-    check_rates(tables, obs)
-    check_pairs(tables, obs)
-    check_costs(tables)
-    check_quality(tables)
-    print("Verified rates, decisions, paired tests, timings and alignment on all 6 arms")
+    cli.add_argument("--primary", action="store_true")
+    args = cli.parse_args()
+    tables = load_csv(args.folder)
+    obs = ledger(tables, primary=args.primary)
+    check_rates(tables, obs, primary=args.primary)
+    check_pairs(tables, obs, primary=args.primary)
+    check_costs(tables, primary=args.primary)
+    check_quality(tables, primary=args.primary)
+    print("Verified rates, decisions, paired tests, timings and alignment on", scope(args.primary))
 
 
 if __name__ == "__main__":
