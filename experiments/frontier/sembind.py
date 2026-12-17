@@ -227,6 +227,8 @@ class Adapter:
         batch = np.stack(
             [_latent(self.base, key, seed, i) for seed, i in zip(seeds, indices, strict=True)]
         )
+        if self.method == "gspp_s" and hasattr(self.backend, "record_unmasked"):
+            self.backend.record_unmasked(batch)
         if self.masker is not None:
             aux = np.stack([unmarked(s) for s in seeds])
             codes = self.masker(self.backend.generate(prompts, aux))

@@ -16,7 +16,7 @@ from .controls import BATCH, pixel_digest
 from .inputs import prompts
 from .pools import sample
 from .run import pixels_path, read_cache
-from .suite import ATTACKS, FAMILY, fingerprint, load, name, origin, save_once, validate_record
+from .suite import ATTACKS, FAMILY, fingerprint, load, name, origin, save_once, size, validate_record
 
 CONDITIONS = ("clean", *ATTACKS)
 RELEASES = tuple(m for m in FAMILY if m == origin(m))
@@ -133,12 +133,17 @@ def main():
     os.umask(0o077)
     signature = fingerprint(args.phase)
     if args.phase == "test":
+        from .expanded import expanded_prompts
         from .study import require_points
 
         require_points(args.work, signature)
-    table = prompts(args.work, args.phase)
-    stop = args.stop if args.stop is not None else len(table)
-    if not 0 <= args.first < stop <= len(table) or args.first % BATCH or stop % BATCH:
+        table = expanded_prompts(args.work)
+        limit = min(size(m) for m in args.methods)
+    else:
+        table = prompts(args.work, args.phase)
+        limit = len(table)
+    stop = args.stop if args.stop is not None else limit
+    if not 0 <= args.first < stop <= limit or args.first % BATCH or stop % BATCH:
         raise ValueError("Use a complete batch range")
     reserve()
     clip = Clip()

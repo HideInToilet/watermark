@@ -33,9 +33,11 @@ from .suite import (
     needs_dino,
     origin,
     save_once,
+    size,
     tasks_for,
     validate_record,
 )
+from .witness import ISSUERS, Capture
 
 
 def pixels_path(work, phase, method, first, task):
@@ -139,9 +141,13 @@ def evaluate(backend, adapter, work, rows, method, signature):
                 continue
             file = pixels_path(work, phase, method, first, task)
             cost = {}
+            record_issuer = phase == "test" and method in ISSUERS and task == "clean"
+            receipt = file.with_name("carrier.json")
             if file.exists():
                 images, paths = read_cache(file, signature)
                 cost["cache"] = True
+                if record_issuer:
+                    issued = adapter.backend.finish(method, rows, receipt, cached=True)
             else:
                 t = time.monotonic()
                 if task == "clean" and FAMILY[method] == "semantic":
@@ -152,6 +158,8 @@ def evaluate(backend, adapter, work, rows, method, signature):
                 else:
                     images = query(backend, adapter, rows, method, task, original, endpoints)
                 cost["generate"] = time.monotonic() - t
+                if record_issuer:
+                    issued = adapter.backend.finish(method, rows, receipt, cached=False)
                 t = time.monotonic()
                 paths = backend.invert(images)
                 cost["invert"] = time.monotonic() - t
@@ -159,7 +167,11 @@ def evaluate(backend, adapter, work, rows, method, signature):
             if task == "clean":
                 original, endpoints = images, paths
             t = time.monotonic()
-            scores.extend(measure(adapter, images, paths, keys, positions, task))
+            observed = measure(adapter, images, paths, keys, positions, task)
+            if record_issuer:
+                for row, layers in zip(observed, issued, strict=True):
+                    row["issuance"] = layers
+            scores.extend(observed)
             cost["read"] = time.monotonic() - t
             runtime[task] = cost
         if "wrong_key" in required:
@@ -177,9 +189,9 @@ def configure(adapter, method, work, phase, signature):
     from .points import verify
 
     if phase in ("test", "null_test"):
-        from .study import require_points
+        from .study import group_for, require_points
 
-        require_points(work, signature)
+        require_points(work, signature, group_for([method]))
         spec = load(work / "points" / f"{method}.json")
         verify(spec, method, signature)
     if FAMILY[method] == "pgid" and phase != "dev":
@@ -190,10 +202,17 @@ def configure(adapter, method, work, phase, signature):
 
 def execute(backend, work, rows, method, signature):
     phase = rows[0]["phase"]
+    if phase == "test" and rows[-1]["position"] >= size(method):
+        raise ValueError("Source outside this method's registered panel")
     start = time.monotonic()
-    backend.torch.cuda.reset_peak_memory_stats()
+    if backend is None:
+        if phase != "null_cal" or method not in ("gspp", "gcos_gspp", "lspd_gspp"):
+            raise ValueError("An offline negative trace is required for CPU scoring")
+    else:
+        backend.torch.cuda.reset_peak_memory_stats()
     handler = family(method)
-    adapter = handler.Adapter(method, backend)
+    wrapped = Capture(backend) if phase == "test" and method in ISSUERS else backend
+    adapter = handler.Adapter(method, wrapped)
     configure(adapter, method, work, phase, signature)
     for i in range(0, len(rows), BATCH):
         batch = rows[i : i + BATCH]
@@ -223,7 +242,8 @@ def execute(backend, work, rows, method, signature):
                 "seconds",
                 round(time.monotonic() - start),
             )
-    print("complete", method, phase, len(rows), "peak_bytes", backend.torch.cuda.max_memory_allocated())
+    peak = backend.torch.cuda.max_memory_allocated() if backend is not None else 0
+    print("complete", method, phase, len(rows), "peak_bytes", peak)
 
 
 def main():
@@ -236,9 +256,16 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     signature = fingerprint(args.phase)
-    full = prompts(args.work, args.phase)
-    stop = args.stop if args.stop is not None else len(full)
-    if args.first % BATCH or stop % BATCH or not 0 <= args.first < stop <= len(full):
+    if args.phase == "test":
+        from .expanded import expanded_prompts
+
+        full = expanded_prompts(args.work)
+        limit = min(size(m) for m in args.methods)
+    else:
+        full = prompts(args.work, args.phase)
+        limit = len(full)
+    stop = args.stop if args.stop is not None else limit
+    if args.first % BATCH or stop % BATCH or not 0 <= args.first < stop <= limit:
         raise ValueError("Use complete batches from the designated panel")
     rows = full[args.first : stop]
     reserve()

@@ -7,9 +7,12 @@ import numpy as np
 from scipy.stats import binomtest
 
 from experiments.frontier.inference import (
+    ALPHA,
     BOOTSTRAPS,
     COMPARATORS,
     ENDPOINTS,
+    GS_CANDIDATE,
+    GS_COMPARATORS,
     apply_correction,
     clopper,
     exact,
@@ -60,6 +63,21 @@ class TestInference(unittest.TestCase):
         self.assertEqual(interval([1], [1]), (None, None))
 
     def test_holm_includes_all_hypotheses(self):
+        self.assertEqual((len(COMPARATORS), len(GS_COMPARATORS)), (35, 6))
+        self.assertEqual(ALPHA, 0.025)
+        focus = [
+            {"method": m, "task": t, "source_p": 1, "key_p": 1, "lo": 0.02}
+            for m in GS_COMPARATORS
+            for t in ENDPOINTS
+        ]
+        focus[0].update(source_p=0.001, key_p=0.0005)
+        focus[1].update(source_p=0.0011)
+        with self.assertRaises(ValueError):
+            apply_correction(focus)
+        a = apply_correction(focus, GS_CANDIDATE)
+        self.assertEqual(sum(v["supported"] for v in a), 1)
+        self.assertEqual(sum(v["key_supported"] for v in a), 1)
+        self.assertAlmostEqual(a[0]["holm_p"], 0.024)
         p = [0.1, 0.02, 0.005, 0.02]
         np.testing.assert_allclose(holm(p), [0.1, 0.06, 0.02, 0.06])
         complete = [

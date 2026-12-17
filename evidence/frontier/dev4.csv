@@ -1,0 +1,12 @@
+method,family,sources,clean_pass,jpeg70_pass,blur3_pass,noise001_pass,median7_pass,resize05_pass,edits_pass,edits_n,edits_verified_correct,reprompt_sd21_pass,reprompt_sd15_pass,rewrites_pass,rewrites_F,rewrites_n,wrong_key_pass,issue_seconds
+pilotbind,pilot,4,4,4,4,4,4,4,20,20,20,0,0,0,8,8,0,10.00069
+pilotbind_2p,pilot,4,4,4,4,4,4,4,20,20,20,0,0,0,8,8,0,4.79403
+gs_s,sembind,4,4,4,4,4,4,4,20,20,,0,1,1,,8,0,4.18735
+gspp_s,sembind,4,4,3,3,4,3,4,17,20,17,0,2,2,,8,0,4.05388
+prc_s,sembind,4,4,3,3,4,3,4,17,20,17,0,0,0,,8,0,4.0547
+tr_s,sembind,4,2,1,1,2,1,2,7,20,,0,0,0,,8,0,4.03915
+prc512_s,sembind,4,3,3,3,3,3,3,15,20,,0,0,0,,8,0,4.11385
+seal,seal,4,4,2,2,3,3,3,13,20,,0,0,0,,8,0,4.14029
+seal42,seal,4,3,2,1,3,2,3,11,20,,0,0,0,,8,,4.10263
+tripwire_gspp,tripwire,4,4,3,3,3,3,3,15,20,15,0,0,0,6,8,0,4.12205
+tripwire_prc,tripwire,4,4,3,3,3,3,3,15,20,15,0,0,0,6,8,0,4.08162

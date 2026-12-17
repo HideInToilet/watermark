@@ -206,9 +206,17 @@ def fit(work):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("work", type=Path)
+    parser.add_argument(
+        "--register", action="store_true", help="Record the fitted calibration parameters"
+    )
     args = parser.parse_args()
     os.umask(0o077)
     record = fit(args.work)
+    if args.register:
+        if not FITTED.exists():
+            save_once(FITTED, record)
+        if load(FITTED) != record:
+            raise ValueError("Registered receiver differs from the independent fit")
     print("complete", digest(record), record["shape"])
 
 

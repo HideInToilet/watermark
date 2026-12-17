@@ -102,6 +102,8 @@ class Adapter:
     def _eligible(self, raw):
         if _raw_gate(self.method, raw, native(self.method)):
             return True
+        if self.base == "gs" and _raw_gate(self.method, raw, {"minimum_matches": 167}):
+            return True
         if self.point is not None:
             return _raw_gate(self.method, raw, self.point)
         # PRC uses a fixed codeword test. Before GS or GS++ calibration, retain

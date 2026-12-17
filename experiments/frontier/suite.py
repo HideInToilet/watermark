@@ -20,6 +20,7 @@ QUERY = (*BENIGN, *ATTACKS)
 OBSERVATIONS = (*QUERY, "wrong_key")
 HANDLERS = {
     "pilot": ("pilotbind", "pilotbind_2p"),
+    "pilotgs": ("pilotbind_gspp",),
     "sembind": ("gs_s", "gspp_s", "prc_s", "tr_s", "gs", "gspp", "prc", "tr", "prc512_s", "prc512"),
     "tripwire": ("tripwire_gspp", "tripwire_prc"),
     "seal": ("seal", "seal42"),
@@ -41,6 +42,32 @@ SPLITS = ("dev", "cal", "null_cal", "test", "null_test")
 STUDY = "pilotbind-paired-sd21-20261217"
 LOCK = ROOT / "lock.json"
 DIRECT = ("pilotbind", "gs_s", "gspp_s", "seal", "tripwire_gspp", "tripwire_prc")
+GS_FOCUS = (
+    "gspp",
+    "gspp_s",
+    "tripwire_gspp",
+    "pilotbind_gspp",
+    "gcos_gspp",
+    "lspd_gspp",
+    "pgid_gspp",
+)
+LARGE = (*GS_FOCUS, "pilotbind", "pilotbind_2p", "seal")
+
+
+def size(method):
+    if method not in FAMILY and method != "unsigned":
+        raise ValueError("Unknown panel size")
+    return 500 if method in LARGE or method == "unsigned" else 200
+
+
+def population(method, phase):
+    from .inputs import panel
+
+    if phase == "test" and size(method) == 500:
+        from .expanded import entire
+
+        return entire()
+    return panel()[phase]
 
 
 def family(method):
@@ -54,13 +81,14 @@ def origin(method):
 
 
 def needs_dino(method):
-    return FAMILY[method] in ("tripwire", "pilot") or method.endswith("_s")
+    return FAMILY[method] in ("tripwire", "pilot", "pilotgs") or method.endswith("_s")
 
 
 def can_identify(method):
     return origin(method) in {
         "pilotbind",
         "pilotbind_2p",
+        "pilotbind_gspp",
         "gspp",
         "prc",
         "gspp_s",
@@ -71,26 +99,49 @@ def can_identify(method):
 
 
 def can_report(method):
-    return FAMILY[method] in ("pilot", "tripwire", "geometry", "pgid")
+    return FAMILY[method] in ("pilot", "pilotgs", "tripwire", "geometry", "pgid")
+
+
+def carrier_domain(method, phase):
+    """Same starting carrier for the entire registered family, including the wrong key."""
+    m = origin(method)
+    if m == "pilotbind_2p":
+        return "pilotbind"
+    if m == "pilotbind_gspp":
+        return "gspp"
+    if phase == "dev":
+        return m
+    if m == "csguard":
+        return "gs"
+    if FAMILY[m] == "tripwire":
+        return m.removeprefix("tripwire_")
+    if FAMILY[m] == "sembind":
+        return m.removesuffix("_s")
+    return m
+
+
+def key_block(method, row):
+    if row["phase"] == "null_test":
+        return row["position"] % (size(method) // 20)
+    return int(row["key"].split("-")[-1])
 
 
 def issuer_key(method, row, *, wrong=False):
     phase = row["phase"]
     if phase not in SPLITS:
         raise ValueError("Unknown key schedule")
-    block = int(row["key"].split("-")[-1])
+    block = key_block(method, row)
     if phase.startswith("null_"):
         if wrong:
             raise ValueError("No wrong-issuer query for an unmarked control")
-        # Negative calibration gets independent keys. Negative confirmation
-        # reuses each of the ten real test keys on 50 natural + 50 generated images.
+        # Negative confirmation covers every test key equally within each panel size.
         label = "test" if phase == "null_test" else "null_cal"
     else:
         label = phase
         if wrong:
-            n = {"dev": 2, "cal": 4, "test": 10}[phase]
+            n = {"dev": 2, "cal": 4, "test": size(method) // 20}[phase]
             block = (block + 1) % n
-    issuer = "pilotbind" if method == "pilotbind_2p" else origin(method)
+    issuer = carrier_domain(method, phase)
     return secret(f"issuer/{issuer}/{label}-{block:02d}")
 
 
@@ -121,9 +172,13 @@ def code_files():
                 "points",
                 "run",
                 "study",
+                "sensitivity",
                 "assets",
                 "recover",
                 "pilot",
+                "pilotgs",
+                "expanded",
+                "witness",
                 "tripwire",
                 "tripwire_polar",
                 "sembind",
@@ -151,7 +206,6 @@ def code_files():
         ROOT / "protocol.md",
         ROOT / "design.md",
         ROOT / "environment.json",
-        ROOT / "receiver.json",
         ROOT / "orthogonal.json",
         ROOT / "exclusions.json",
     ]
@@ -162,9 +216,16 @@ def code_files():
 
 
 def specification():
+    from .expanded import entire
+
     return {
         "study": STUDY,
         "panel": PANEL_SHA,
+        "expanded": digest(entire()),
+        "fit_inputs": digest(load(ROOT / "eigen_inputs.json.gz")),
+        "first": list(GS_FOCUS),
+        "large": list(LARGE),
+        "domains": {m: carrier_domain(m, "test") for m in FAMILY},
         "code": code_files(),
         "methods": sorted(FAMILY),
         "carriers": DERIVED,

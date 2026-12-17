@@ -90,10 +90,14 @@ def main():
     os.umask(0o077)
     rows = prompts(args.work, args.phase)
     if args.phase == "test":
+        from .expanded import FIRST, expanded_prompts
         from .study import require_points
         from .suite import fingerprint
 
         require_points(args.work, fingerprint("test"))
+        if args.stop > FIRST and args.draws > 1:
+            raise ValueError("Only an unsigned reference is needed outside the common set")
+        rows = expanded_prompts(args.work)
     if not 0 <= args.first < args.stop <= len(rows) or args.first % BATCH or args.stop % BATCH:
         raise ValueError("Invalid sample range")
     reserve()

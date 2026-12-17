@@ -8,7 +8,6 @@ from pathlib import Path
 from experiments.sd21.protocol import digest
 
 from .controls import BATCH
-from .inputs import panel
 from .suite import (
     FAMILY,
     family,
@@ -16,13 +15,14 @@ from .suite import (
     load,
     name,
     origin,
+    population,
     save_once,
     validate_record,
 )
 
 
 def collect(work, method, phase, signature, *, stop=None):
-    rows = panel()[phase]
+    rows = population(method, phase)
     n = len(rows) if stop is None else stop
     if not 0 < n <= len(rows) or n % BATCH:
         raise ValueError("Incomplete panel boundary")
@@ -32,6 +32,18 @@ def collect(work, method, phase, signature, *, stop=None):
         record = load(name(work, phase, method, first))
         output.extend(validate_record(record, method, group, signature))
     return sorted(output, key=lambda r: (r["position"], r["task"]))
+
+
+def fitted_state(method):
+    if FAMILY[method] != "eigen":
+        return {}
+    from .eigen_fit import FITTED
+    from .eigen_prepare import signature
+
+    state = load(FITTED)
+    if state["preparation"] != signature():
+        raise ValueError("Unrecognized independent fitting data")
+    return {"receiver_digest": digest(state)}
 
 
 def choose(method, negative, clean=None):
@@ -74,6 +86,7 @@ def choose(method, negative, clean=None):
         }
     return {
         "method": method,
+        **fitted_state(method),
         "native": native,
         "matched": matched,
         "null_counts": counts,
@@ -100,6 +113,7 @@ def verify(point, method, signature):
     if (
         point["signature"] != signature
         or point["method"] != method
+        or any(point.get(k) != v for k, v in fitted_state(method).items())
         or point["digest"] != digest({k: v for k, v in point.items() if k != "digest"})
     ):
         raise ValueError("Calibration record mismatch")

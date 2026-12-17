@@ -17,6 +17,7 @@ from experiments.frontier.run import cache, measure, read_cache
 from experiments.frontier.suite import (
     DERIVED,
     FAMILY,
+    GS_FOCUS,
     QUERY,
     family,
     issuer_key,
@@ -52,8 +53,11 @@ class TestPanel(unittest.TestCase):
                 self.assertEqual(
                     issuer_key(m, data["test"][0]), issuer_key(DERIVED[m], data["test"][0])
                 )
-        keys = {issuer_key(m, data["test"][0]) for m in FAMILY if m not in DERIVED}
-        self.assertEqual(len(keys), len(FAMILY) - len(DERIVED) - 1)
+        keys = {issuer_key(m, data["test"][0]) for m in GS_FOCUS}
+        self.assertEqual(len(keys), 1)
+        self.assertNotIn(issuer_key("pilotbind", data["test"][0]), keys)
+        self.assertNotIn(issuer_key("gs", data["test"][0]), keys)
+        self.assertEqual(issuer_key("gs", data["test"][0]), issuer_key("gs_s", data["test"][0]))
         for split in ["null_cal", "null_test"]:
             counts = Counter(issuer_key("gs", row) for row in data[split])
             self.assertEqual(sorted(counts.values()), [100] * 10)

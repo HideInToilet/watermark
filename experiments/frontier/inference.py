@@ -8,7 +8,7 @@ from functools import lru_cache
 import numpy as np
 from scipy.stats import beta
 
-from .suite import FAMILY
+from .suite import FAMILY, GS_FOCUS
 
 BOOTSTRAPS = 50000
 RNG_SEED = 20261217
@@ -16,7 +16,11 @@ ENDPOINTS = ("clean", "edits", "reprompt_sd21", "reprompt_sd15")
 FOCUS = ("blur3", "median7")
 CANDIDATE = "pilotbind"
 COST_CONTROL = "pilotbind_2p"
-COMPARATORS = tuple(m for m in FAMILY if m not in {CANDIDATE, COST_CONTROL})
+GS_CANDIDATE = "pilotbind_gspp"
+COMPARATORS = tuple(m for m in FAMILY if m not in {CANDIDATE, COST_CONTROL, GS_CANDIDATE})
+GS_COMPARATORS = tuple(m for m in GS_FOCUS if m != GS_CANDIDATE)
+FAMILIES = {CANDIDATE: COMPARATORS, GS_CANDIDATE: GS_COMPARATORS}
+ALPHA = 0.05 / len(FAMILIES)
 
 
 @lru_cache(maxsize=4096)
@@ -145,11 +149,15 @@ def paired(ours, theirs, blocks, scale, *, lower=False):
     }
 
 
-def apply_correction(pairs):
-    """The family includes all comparator settings and all four primary endpoints."""
-    expected = {(m, t) for m in COMPARATORS for t in ENDPOINTS}
+def apply_correction(pairs, reference=CANDIDATE):
+    """Reserve half the family-wise error budget for each preregistered comparison."""
+    expected = {(m, t) for m in FAMILIES[reference] for t in ENDPOINTS}
     names = [(r["method"], r["task"]) for r in pairs]
-    if set(names) != expected or len(names) != len(expected):
+    if (
+        set(names) != expected
+        or len(names) != len(expected)
+        or any(r.get("reference", reference) != reference for r in pairs)
+    ):
         raise ValueError("The test family is incomplete")
     adjusted = holm([r["source_p"] for r in pairs])
     adjusted_key = holm([r["key_p"] for r in pairs])
@@ -157,6 +165,7 @@ def apply_correction(pairs):
         row.update(
             holm_p=float(p),
             key_holm_p=float(q),
-            supported=int(p <= 0.05 and row["lo"] is not None and row["lo"] > 0),
+            supported=int(p <= ALPHA and row["lo"] is not None and row["lo"] > 0),
+            key_supported=int(q <= ALPHA and row["lo"] is not None and row["lo"] > 0),
         )
     return pairs
