@@ -1,0 +1,57 @@
+{
+  "choices": {
+    "gspp_s": {
+      "controls": "40d8a33bc75113c090512041c3d8dcb869774b46d1894fc330fddde4d97b2f55",
+      "feasible": 107,
+      "historical_tally": {
+        "all_safe": 289,
+        "clean": 499,
+        "edits": 2331,
+        "rewrites": 188,
+        "unmarked": 0,
+        "wrong_key": 0
+      },
+      "observations": "0fb5732de4e2513f1b05c936a35212f29dbdd348bff3dc3788c83c0865d0243c",
+      "point": {
+        "minimum_matches": 236
+      },
+      "rank_bound": 428
+    },
+    "seal": {
+      "controls": "764be3bd389d8bb69f24cfcb5a262519f0f1276b4afb6876f2bbe145130e0636",
+      "feasible": 1023,
+      "historical_tally": {
+        "all_safe": 147,
+        "clean": 481,
+        "edits": 1809,
+        "rewrites": 77,
+        "unmarked": 0,
+        "wrong_key": 0
+      },
+      "observations": "45c4a99baf05b7d961df79b8291bbaef0549743849e8c5ef498a8acd6c25fdf4",
+      "point": {
+        "minimum_matches": 5
+      },
+      "rank_bound": 272
+    },
+    "tripwire_gspp": {
+      "controls": "aebb3e733bac255dbd851b2be5f69f0c1e25cb36ef9144705d8defe4fbd08983",
+      "feasible": 2,
+      "historical_tally": {
+        "all_safe": 429,
+        "clean": 479,
+        "edits": 2338,
+        "rewrites": 17,
+        "unmarked": 0,
+        "wrong_key": 0
+      },
+      "observations": "160807dc456157203272eabd52aefc654245c5bb28d5440463eb5730424a0c9a",
+      "point": {
+        "minimum_score": -15.885868470073836
+      },
+      "rank_bound": 463
+    }
+  },
+  "historical": "a6faf62de80f918e5b511c2b2e47af88efb5df7c38db07eb30dc00d7a8080ac1",
+  "protocol": "6038b753987ccada54bc19731b684c3685c6fd0a79c5dc74456b19aacf3b85a4"
+}

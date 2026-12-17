@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -11,6 +12,16 @@ from experiments.frontier import tripwire
 
 
 class TestOperating(unittest.TestCase):
+    def test_registered_cutoffs(self):
+        data = o.suite.load(Path(o.__file__).with_suffix(".json"))
+        self.assertEqual(data["protocol"], o.digest(o.protocol()))
+        self.assertEqual(set(data["choices"]), set(o.EXTERNAL))
+        for m, r in data["choices"].items():
+            self.assertEqual(r["controls"], o.protocol()["reference_points"][m]["null_digest"])
+            self.assertLessEqual(r["historical_tally"]["unmarked"], 5)
+            self.assertGreaterEqual(r["rank_bound"], r["historical_tally"]["all_safe"])
+            self.assertIn(next(iter(r["point"].values())), o.allowed(m))
+
     def test_ordering_bound(self):
         a = np.full((4, 9), 10.0)
         a[:, 6:] = 2

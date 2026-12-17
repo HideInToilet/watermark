@@ -157,6 +157,8 @@ def main():
     args = cli.parse_args()
     reg = fit(args.work.parent / "frontier")
     file = args.work / "operating.json"
+    if suite.load(Path(__file__).with_suffix(".json")) != reg:
+        raise ValueError("The historical comparison thresholds differ from registration")
     if args.verify or args.tables:
         if suite.load(file) != reg:
             raise ValueError("Historical thresholds changed")
