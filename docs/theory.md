@@ -114,6 +114,25 @@ Flatten each transfer to a length-16 row and stack by time into $T$. The time Gr
 
 The [matched controls](../experiments/sd21/controls.py) use 512 deterministic Haar bases of time, including one- and three-axis projections matching the endpoint and residual dimensions. Each projection has its own leave-key-out limit from the same benign calibration observations. The early-only control excludes the endpoint coordinate. All report withdrawn acceptances and exposed candidates. If there are no accepted forgeries entering a gate, its incremental detection rate is undefined.
 
+### Randomized and quadratic controls
+
+Let $T_b$ stack the four flattened time steps for band $b$. For each random draw, apply the same projection to all bands and images before normalizing the result within each band. One and three rows of a Haar orthogonal matrix give controls with respectively 16 and 48 entries per band. The early-only draw renormalizes its first row after removing the endpoint coefficient. The [additional checks](../experiments/confirm/diagnostics.py) use two further controls with 64 entries per band.
+
+- Left multiplication by an independent dense Gaussian $4\times4$ matrix randomly reweights the time coordinates. A full orthogonal change of time basis shared by all observations would preserve every Euclidean distance and cannot test this sensitivity.
+- Right multiplication of each $B_t$ by the same Haar $4\times4$ matrix for all views of a decoded index within an issuer key preserves norms and within-image time Gram matrices. Using independent matrices across decoded templates breaks the alignment of their channel axes with the calibration center. Each draw recomputes that center and the limits without using any evaluation image.
+
+These are changes of the test statistic on archived measurements. The images and the issuer do not change. The draws within a control are repeated projections of the same dataset. Their distribution describes sensitivity to the projection and cannot serve as the sampling distribution over new issuers or new images.
+
+### What a monotone veto can separate
+
+For a query that the packaged method accepts, form the vector of five calibrated distances for the endpoint, four-time transfer, endpoint-orthogonal residual and both time Gram statistics. Suppose a supplementary veto is nondecreasing in each distance. If it rejects a missed Reprompt with vector $y$, it must also withdraw any currently valid acceptance $x$ with $x_j\ge y_j$ for every $j$. To reject every observed miss $Y$, it therefore sacrifices at least
+
+$$
+\left|\left\{x\in X:\ \exists y\in Y,\ x_j\ge y_j\ \text{for all }j\right\}\right|
+$$
+
+benign queries, with $X$ including accepted clean, edited and regenerated observations. Count observations with multiplicity, even when vectors coincide. The union of the upper orthants of the missed points is itself a monotone veto, so the bound is sharp on this finite labeled sample. It uses the answers to define that set and is never deployed or used to fit a threshold. A zero bound is consistent with severe overfitting. With no misses or no retained benign examples, the diagnostic is left undefined.
+
 ## 5. Decisions and scope
 
 [The decision rule](../pilotbind/decision.py) reports four states. A sign failure returns **Unwatermarked**. Gross pilot inconsistency or a sufficiently large content deficit returns **Forged**. A marginal mismatch, missing evidence or failed consistency check returns **Unverified**. Only **Watermarked** is a positive verification.

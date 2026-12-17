@@ -184,69 +184,78 @@ def decisions_figure(doc):
 
     fig = plt.figure(figsize=(WIDTH_MM / 25.4, 128 / 25.4), layout="constrained")
     slots = fig.add_gridspec(3, 2, height_ratios=(1.0, 0.13, 1.48), width_ratios=(1.0, 1.0))
-    selection = doc["selection"]
+    selections = doc["selection"]
     selected = doc["profile"]
-    for col, (metric, title, n, d) in enumerate(
-        (
-            ("edits_W", "a   Benign edits accepted", 36, 576),
-            ("accepted_sources", "b   Sources with any accepted Reprompt", 4, 64),
-        )
-    ):
-        ax = fig.add_subplot(slots[0, col])
-        ax.set_title(title, loc="left")
-        for y, k in enumerate(LABELS):
-            sample = selection[k]
-            counts = np.array([v[metric] for v in sample["blocks"]])
-            avg = 100.0 * np.sum(counts) / d
-            if len(counts) != 16 or np.any((counts < 0) | (counts > n)):
-                raise ValueError("Invalid paired source data")
-            if k == selected:
-                ax.axhspan(y - 0.43, y + 0.43, color="#E8F2F8", lw=0, zorder=0)
-            for val in np.unique(counts):
-                number = np.count_nonzero(counts == val)
-                offsets = np.linspace(-0.24, 0.24, number) if number > 1 else [0.0]
-                ax.scatter(
-                    np.full(number, 100.0 * val / n),
-                    y + np.array(offsets),
-                    s=8,
-                    edgecolor="#576E7E",
-                    facecolor="white",
-                    lw=0.55,
-                    clip_on=False,
-                    zorder=2,
-                )
-            ax.scatter(
-                avg,
-                y,
-                marker="D" if k == selected else "s",
-                s=27,
-                ec=INK,
-                lw=0.45,
-                color=BLUE if k == selected else "#465E70",
+    chart = fig.add_subplot(slots[0, 0])
+    chart.set_title("a   Benign edits accepted", loc="left")
+    hist = fig.add_subplot(slots[0, 1], sharey=chart)
+    hist.set_title("b   Keys by number of affected sources", loc="left")
+    chart.set(
+        ylim=(3.54, -0.53),
+        yticks=range(4),
+        yticklabels=list(LABELS.values()),
+        xlim=(-1.0, 49.0),
+        xticks=(0, 9, 18, 27, 36),
+    )
+    chart.spines["bottom"].set_bounds(0, 36)
+    chart.grid(axis="x", color=GRID, linewidth=0.55)
+    chart.set_xlabel("Accepted edits per key (out of 36)")
+    chart.get_yticklabels()[list(LABELS).index(selected)].set_weight("bold")
+    hist.set(
+        xlim=(-0.5, 6.5), xticks=[0, 1, 2, 3, 4, 5.65], xticklabels=["0", "1", "2", "3", "4", "Total"]
+    )
+    hist.tick_params(labelleft=False, bottom=False)
+    hist.set_xlabel("Sources with an accepted Reprompt per key")
+    hist.axvline(4.74, color=GRID, lw=0.5)
+    for y, k in enumerate(LABELS):
+        block = selections[k]["blocks"]
+        good = np.array([v["edits_W"] for v in block])
+        bad = np.array([v["accepted_sources"] for v in block])
+        if len(block) != 16 or np.any((good < 0) | (good > 36) | (bad < 0) | (bad > 4)):
+            raise ValueError("Invalid per-key counts")
+        highlight = k == selected
+        if highlight:
+            for axis in (chart, hist):
+                axis.axhspan(y - 0.43, y + 0.43, color="#E8F2F8", lw=0, zorder=0)
+        for value, count in zip(*np.unique(good, return_counts=True), strict=True):
+            offsets = np.arange(count) - (count - 1) / 2
+            gap = min(0.14, 0.55 / max(1, count - 1))
+            chart.scatter(
+                np.full(count, value),
+                y + offsets * gap,
+                s=8,
+                edgecolor="#576E7E",
+                facecolor="white",
+                lw=0.55,
                 clip_on=False,
-                zorder=3,
+                zorder=2,
             )
-            ax.text(
-                105,
-                y,
-                f"{counts.sum()}/{d}",
-                fontsize=7.2,
-                va="center",
-                fontweight="bold" if k == selected else "normal",
-            )
-        ax.set(
-            ylim=(3.54, -0.53),
-            yticks=range(4),
-            yticklabels=list(LABELS.values()) if not col else [""] * 4,
-            xlim=(-3.0, 136.0),
-            xticks=(0, 25, 50, 75, 100),
-            xticklabels=("0", "25", "50", "75", "100"),
+        chart.scatter(
+            good.mean(),
+            y,
+            marker="D" if highlight else "s",
+            s=27,
+            ec=INK,
+            lw=0.45,
+            color=BLUE if highlight else "#465E70",
+            clip_on=False,
+            zorder=3,
         )
-        ax.spines["bottom"].set_bounds(0, 100)
-        ax.grid(axis="x", color=GRID, linewidth=0.55)
-        ax.set_xlabel("Acceptance (%)" if not col else "Affected sources (%)")
-        if not col:
-            ax.get_yticklabels()[list(LABELS).index(selected)].set_weight("bold")
+        weight = "bold" if highlight else "normal"
+        chart.text(38, y, f"{good.sum()}/576", fontsize=7.25, va="center", fontweight=weight)
+        for x, count in enumerate(np.bincount(bad, minlength=5)):
+            hist.text(
+                x,
+                y,
+                str(count),
+                ha="center",
+                va="center",
+                color=INK if count else "#6A7883",
+                fontweight=weight,
+                fontsize=7.5,
+            )
+        hist.text(5.65, y, f"{bad.sum()}/64", ha="center", va="center", fontsize=7.5, fontweight=weight)
+        hist.axhline(y + 0.5, color=GRID, lw=0.5)
     guide = fig.add_subplot(slots[1, :])
     guide.set_axis_off()
     keys = [
