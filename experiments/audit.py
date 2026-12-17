@@ -71,7 +71,7 @@ def main():
     pilot.publish(pilot.compute(), EVIDENCE, True)
     if args.pilot_only:
         return
-    from . import decision_tables, trajectory_tables
+    from . import decision_tables, mechanism, trajectory_tables
     from .confirm import diagnostics, fidelity, final, replay
 
     for mod in (replay, final):
@@ -81,6 +81,7 @@ def main():
     pilot.publish(fidelity.compute(), fidelity.DEST, True)
     pilot.publish(decision_tables.compute(), HOME / "figures", True)
     pilot.publish(trajectory_tables.compute(), HOME / "figures", True)
+    pilot.publish(mechanism.compute(), HOME / "figures", True)
     smoke(EVIDENCE / "holdout" / "cli.json")
     print("All numerical evidence, selected method and decision tables verified")
 
