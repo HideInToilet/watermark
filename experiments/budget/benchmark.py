@@ -18,9 +18,21 @@ from pilotbind.lite.backend import LiteBackend
 from .calibrated import system_for
 from .engine import master, ready, runtime_id, timed
 from .panel import read
-from .protocol import ARMS, arm, lock
+from .protocol import ARMS, CANDIDATE, EXTERNAL, arm, lock
 
 ORDER = ("tripwire_gspp", "pilotbind", "gspp_s", "pilotbind_lite", "seal", "pilotbind_2p")
+
+
+def ordering(primary):
+    if len(ORDER) != len(ARMS) or set(ORDER) != set(ARMS):
+        raise ValueError("Invalid timing sequence")
+    if not primary:
+        return ORDER
+    return tuple(m for m in ORDER if m in (*EXTERNAL, CANDIDATE))
+
+
+def directory(work, batch, primary):
+    return work / ("benchmark_primary" if primary else "benchmark") / str(batch)
 
 
 def measure(system, rows):
@@ -96,20 +108,21 @@ def main():
     cli.add_argument("work", type=Path)
     cli.add_argument("--batch", type=int, choices=(1, 4), default=4)
     cli.add_argument("--wait", type=int, default=0)
+    cli.add_argument("--primary", action="store_true")
     args = cli.parse_args()
     os.umask(0o077)
-    assert set(ORDER) == set(ARMS)
-    methods = {m: arm(m) for m in ORDER}
+    sequence = ordering(args.primary)
+    methods = {m: arm(m) for m in sequence}
     tune = read(args.work, "tune")
     sample = prompts(args.work.parent / "frontier", "dev")
     n = 40 if args.batch == 4 else 10
-    directory = args.work / "benchmark" / str(args.batch)
+    folder = directory(args.work, args.batch, args.primary)
     ready(args.wait)
     import torch
 
     device = runtime_id()["gpu"]
     lock(
-        directory / "card.json",
+        folder / "card.json",
         {
             "uuid": device,
             "model": torch.cuda.get_device_name(),
@@ -117,13 +130,13 @@ def main():
             "batch": args.batch,
         },
     )
-    for k, order in enumerate((ORDER, ORDER[::-1])):
+    for k, order in enumerate((sequence, sequence[::-1])):
         a = k * 40
         group = tune[a : a + n]
         warm = sample[k * 4 : k * 4 + args.batch]
         for m in order:
             stamp, variant = methods[m]
-            f = directory / f"{m}-{k}.json"
+            f = folder / f"{m}-{k}.json"
             if not f.exists():
                 data = one(m, stamp, variant, group, warm, args.batch)
                 check(data, m, stamp, a, n, args.batch, device)

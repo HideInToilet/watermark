@@ -6,7 +6,7 @@ import unittest
 from fractions import Fraction
 from itertools import product
 
-from experiments.budget import archive, recount, report
+from experiments.budget import archive, benchmark, recount, report
 from experiments.budget.protocol import ARMS
 from experiments.frontier.suite import BENIGN
 
@@ -47,6 +47,14 @@ class TestRecount(unittest.TestCase):
             archive.devices(full)
         with self.assertRaises(ValueError):
             archive.clean({"response": {"weights": [0.1]}})
+
+    def test_paired_benchmark_order(self):
+        self.assertCountEqual(benchmark.ordering(False), ARMS)
+        seq = benchmark.ordering(True)
+        self.assertCountEqual(seq, archive.scope(True))
+        self.assertEqual(seq, tuple(m for m in benchmark.ORDER if m in seq))
+        self.assertNotIn("pilotbind_2p", seq)
+        self.assertNotIn("pilotbind", seq)
 
     def test_consistent_environment(self):
         measurements = {str(b): {"card": {"uuid": str(b), "model": "A", "torch": "x"}} for b in (1, 4)}

@@ -83,18 +83,18 @@ def check_alignment(method, batches, signed, stamp):
     return values
 
 
-def timing(work):
+def timing(work, *, primary=False):
     assembled = {}
     for batch in SCHEDULE:
-        f = work / "benchmark" / str(batch)
+        f = benchmark.directory(work, batch, primary)
         assembled[str(batch)] = {
             "card": load(f / "card.json"),
-            "runs": {m: [load(f / f"{m}-{k}.json") for k in range(2)] for m in ARMS},
+            "runs": {m: [load(f / f"{m}-{k}.json") for k in range(2)] for m in scope(primary)},
         }
     return assembled
 
 
-def check_timing(table):
+def check_timing(table, *, primary=False):
     if set(table) != set(map(str, SCHEDULE)):
         raise ValueError("Missing single-image or batch timing")
     cards = {(v["card"]["uuid"], v["card"]["model"], v["card"]["torch"]) for v in table.values()}
@@ -103,7 +103,7 @@ def check_timing(table):
     for batch, n in SCHEDULE.items():
         data = table[str(batch)]
         device = data["card"]["uuid"]
-        if set(data["runs"]) != set(ARMS) or data["card"]["batch"] != batch:
+        if set(data["runs"]) != set(scope(primary)) or data["card"]["batch"] != batch:
             raise ValueError("Incomplete timing study")
         for method, entries in data["runs"].items():
             stamp, _ = arm(method)
@@ -131,7 +131,7 @@ def audit(data, *, primary=False):
     methods = scope(primary)
     if set(data) != set(methods) | {"unsigned", "timing", "calibrated"}:
         raise ValueError("Unexpected groups in numeric archive")
-    check_timing(data["timing"])
+    check_timing(data["timing"], primary=primary)
     devices(data, primary=primary)
     calibration_queries = negative_queries = negative_traces = None
     for m in methods:
@@ -187,7 +187,7 @@ def assemble(work, *, primary=False):
             "calibration": calibration,
             "quality": measured,
         }
-    data["timing"] = timing(work)
+    data["timing"] = timing(work, primary=primary)
     data["calibrated"] = load(work / "calibrated.json")
     return audit(data, primary=primary)
 
