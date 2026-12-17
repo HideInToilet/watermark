@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 from scipy.fft import dct
 
-from experiments.budget.profile import inputs
+from experiments.budget.profile import agreement, inputs, profile
 from experiments.frontier.suite import fingerprint
 from pilotbind.channel import SIZE, WEIGHTS, Sketch
 from pilotbind.lite.projection import OrthogonalSketch, Rotation
@@ -21,6 +21,18 @@ def explicit(rotation):
 
 
 class TestRotation(unittest.TestCase):
+    def test_cold_pairing(self):
+        a = {"input_sha": "a", "output_sha": "b", "seed": 0, "scores": {"sscd": 1.0}}
+        b = {**a, "scores": {"sscd": 1.0 + 1e-13}}
+        dense = {**a, "output_sha": "c"}
+        sample = {"structured": a, "adjoint": b, "dense": dense}
+        self.assertLess(agreement(sample), 5e-12)
+        for bad in ({"seed": 2}, {"input_sha": "b"}, {"output_sha": "c"}, {"scores": {"sscd": 1.001}}):
+            with self.assertRaises(ValueError):
+                agreement({**sample, "adjoint": {**b, **bad}})
+        with self.assertRaises(ValueError):
+            profile("all", 2)
+
     def test_full_operator_float64(self):
         for size in (64, 128, 512):
             x = np.random.default_rng(size).standard_normal((5, size))
