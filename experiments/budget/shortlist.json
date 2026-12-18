@@ -1,0 +1,487 @@
+{
+  "advance": {
+    "double": "response_pair10",
+    "multiple": "response_three8fast",
+    "single": "response_one24fast",
+    "subbands": "response_core14"
+  },
+  "development": {
+    "alloc18": {
+      "fixed57": {
+        "all_safe": 27,
+        "clean": 30,
+        "edits": 149,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 30,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 3,
+        "wrong_key": 0
+      },
+      "guided": 70,
+      "issue": 2.74,
+      "n": 32,
+      "name": "response_alloc18",
+      "observations": "f828c1ea66567bdb90e7de3f5716d96a353f79e766aafe8c4e7aa35c83aa4507",
+      "response35": {
+        "all_safe": 32,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.504,
+      "wrong_id": 0
+    },
+    "core12": {
+      "fixed57": {
+        "all_safe": 25,
+        "clean": 30,
+        "edits": 142,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "guided": 62,
+      "issue": 2.336,
+      "n": 32,
+      "name": "response_core12",
+      "observations": "002d4f126cf10d1a7f737617722c781f7fb34ebf1250247f4b9645535284deaa",
+      "response35": {
+        "all_safe": 29,
+        "clean": 31,
+        "edits": 159,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.503,
+      "wrong_id": 0
+    },
+    "core14": {
+      "fixed57": {
+        "all_safe": 27,
+        "clean": 31,
+        "edits": 151,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 4,
+        "wrong_key": 0
+      },
+      "guided": 64,
+      "issue": 2.534,
+      "n": 32,
+      "name": "response_core14",
+      "observations": "19c28987cba29b3f8f186c11237b3fa1498f816da44c7cdffbda8dbafe3620b9",
+      "response35": {
+        "all_safe": 32,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.503,
+      "wrong_id": 0
+    },
+    "core18": {
+      "fixed57": {
+        "all_safe": 26,
+        "clean": 29,
+        "edits": 145,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 5,
+        "wrong_key": 0
+      },
+      "guided": 70,
+      "issue": 2.744,
+      "n": 32,
+      "name": "response_core18",
+      "observations": "e9e247a176a0d943576374f5136f308f70d13a220fa28db0f707bdfe1ed73c4a",
+      "response35": {
+        "all_safe": 32,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.504,
+      "wrong_id": 0
+    },
+    "core22": {
+      "fixed57": {
+        "all_safe": 30,
+        "clean": 31,
+        "edits": 157,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 5,
+        "wrong_key": 0
+      },
+      "guided": 72,
+      "issue": 2.937,
+      "n": 32,
+      "name": "response_core22",
+      "observations": "61e24060dcf302f43c037e699b52dde25826d2b23cc1f5716bf1048d052764df",
+      "response35": {
+        "all_safe": 32,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.503,
+      "wrong_id": 0
+    },
+    "four7fast": {
+      "fixed57": {
+        "all_safe": 29,
+        "clean": 30,
+        "edits": 153,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 4,
+        "wrong_key": 0
+      },
+      "guided": 81,
+      "issue": 3.397,
+      "n": 32,
+      "name": "response_four7fast",
+      "observations": "a2705e52d4e80b8504f8ddf61bd69c701b080f3c9bad62b081b07301b22b22b7",
+      "response35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.504,
+      "wrong_id": 0
+    },
+    "one24fast": {
+      "fixed57": {
+        "all_safe": 28,
+        "clean": 31,
+        "edits": 154,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "guided": 74,
+      "issue": 2.764,
+      "n": 32,
+      "name": "response_one24fast",
+      "observations": "4dd0c24e8602ed6d9c9f5b68d3099f4109ff70536462575c3be6d815cb6454ec",
+      "response35": {
+        "all_safe": 32,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.503,
+      "wrong_id": 0
+    },
+    "pair10": {
+      "fixed57": {
+        "all_safe": 22,
+        "clean": 27,
+        "edits": 133,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 28,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 5,
+        "wrong_key": 0
+      },
+      "guided": 60,
+      "issue": 2.392,
+      "n": 32,
+      "name": "response_pair10",
+      "observations": "8a090a1683a6d9800f8b220917f5bbf23deb73d1418dd6d10ed54ac48b2bdb74",
+      "response35": {
+        "all_safe": 32,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.5,
+      "wrong_id": 0
+    },
+    "pair14": {
+      "fixed57": {
+        "all_safe": 26,
+        "clean": 29,
+        "edits": 144,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 5,
+        "wrong_key": 0
+      },
+      "guided": 64,
+      "issue": 2.535,
+      "n": 32,
+      "name": "response_pair14",
+      "observations": "0352733ec5920d20fda2a2733579fd60ca8c09d5195c9150bd1d881e116e7e0d",
+      "response35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.503,
+      "wrong_id": 0
+    },
+    "pair20": {
+      "fixed57": {
+        "all_safe": 28,
+        "clean": 31,
+        "edits": 155,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 4,
+        "wrong_key": 0
+      },
+      "guided": 70,
+      "issue": 2.742,
+      "n": 32,
+      "name": "response_pair20",
+      "observations": "198f3fb96aa105c4c9a51e765fc1e5a5bb66be89798097d873a66eb3d2f5fe80",
+      "response35": {
+        "all_safe": 30,
+        "clean": 32,
+        "edits": 159,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.504,
+      "wrong_id": 0
+    },
+    "solo10": {
+      "fixed57": {
+        "all_safe": 24,
+        "clean": 30,
+        "edits": 143,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 28,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 5,
+        "wrong_key": 0
+      },
+      "guided": 60,
+      "issue": 2.266,
+      "n": 32,
+      "name": "response_solo10",
+      "observations": "cd5c4b237dc94de9e747dfdffa304f89068f1861663435177d824e169976ba7e",
+      "response35": {
+        "all_safe": 31,
+        "clean": 31,
+        "edits": 157,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.502,
+      "wrong_id": 0
+    },
+    "three10fast": {
+      "fixed57": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 4,
+        "wrong_key": 0
+      },
+      "guided": 82,
+      "issue": 3.297,
+      "n": 32,
+      "name": "response_three10fast",
+      "observations": "29086a63e0461e4c35e855400a173f4d5eaabdb045c8965a050c783b5d9f6770",
+      "response35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.504,
+      "wrong_id": 0
+    },
+    "three8fast": {
+      "fixed57": {
+        "all_safe": 28,
+        "clean": 31,
+        "edits": 153,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "guided": 78,
+      "issue": 3.164,
+      "n": 32,
+      "name": "response_three8fast",
+      "observations": "4156353cdce3a794faf434a294429879d9efb59798014c54258e62dfed522f3a",
+      "response35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.506,
+      "wrong_id": 0
+    },
+    "two13fast": {
+      "fixed57": {
+        "all_safe": 28,
+        "clean": 30,
+        "edits": 152,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "guided": 76,
+      "issue": 2.969,
+      "n": 32,
+      "name": "response_two13fast",
+      "observations": "b00dcdfe8e42031e2c0ef45e14ab286adfe85870a726774413e215a87bb71a7a",
+      "response35": {
+        "all_safe": 31,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 1,
+        "wrong_key": 0
+      },
+      "verify": 0.505,
+      "wrong_id": 0
+    },
+    "weak10": {
+      "fixed57": {
+        "all_safe": 21,
+        "clean": 27,
+        "edits": 128,
+        "rewrites": 2,
+        "wrong_key": 0
+      },
+      "floor35": {
+        "all_safe": 29,
+        "clean": 32,
+        "edits": 160,
+        "rewrites": 4,
+        "wrong_key": 0
+      },
+      "guided": 60,
+      "issue": 2.395,
+      "n": 32,
+      "name": "response_weak10",
+      "observations": "6e0292db65a5e6781ae39fdd186e046f8123ad8d3fe36a0f46e7f863bab832ef",
+      "response35": {
+        "all_safe": 30,
+        "clean": 31,
+        "edits": 159,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.501,
+      "wrong_id": 0
+    }
+  },
+  "fit": "ef7d46dddffc01df8acef50d1033d7d517070ba135b87462014c3e0696c31aa5",
+  "groups": {
+    "double": [
+      "pair10",
+      "weak10",
+      "pair14",
+      "pair20",
+      "two13fast"
+    ],
+    "multiple": [
+      "three8fast",
+      "four7fast",
+      "three10fast"
+    ],
+    "single": [
+      "solo10",
+      "core12",
+      "one24fast"
+    ],
+    "subbands": [
+      "core14",
+      "core18",
+      "alloc18",
+      "core22"
+    ]
+  },
+  "protocol": "6038b753987ccada54bc19731b684c3685c6fd0a79c5dc74456b19aacf3b85a4"
+}

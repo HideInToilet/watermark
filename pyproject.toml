@@ -16,12 +16,14 @@ figures = ["matplotlib>=3.8,<3.11"]
 [project.scripts]
 pilotbind = "pilotbind.cli:main"
 pilotbind-v2 = "pilotbind.recovery.cli:main"
+pilotbind-lite = "pilotbind.lite.cli:main"
 
 [tool.setuptools]
-packages = ["pilotbind", "pilotbind.recovery"]
+packages = ["pilotbind", "pilotbind.recovery", "pilotbind.lite"]
 
 [tool.setuptools.package-data]
 pilotbind = ["policy.json"]
+"pilotbind.lite" = ["policy.json"]
 
 [tool.ruff]
 line-length = 104

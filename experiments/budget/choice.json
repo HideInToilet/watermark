@@ -1,0 +1,97 @@
+{
+  "candidate": "pilotbind_lite",
+  "implementation": "e9d38208b1504e09ae76d36d516081030ddddf20c308ed4d4fb8d3b33113b003",
+  "name": "response_three8fast",
+  "policy": {
+    "variant": {
+      "accept": 0.35,
+      "guard": false,
+      "recipe": {
+        "order": 2,
+        "previews": [
+          8,
+          8,
+          12
+        ],
+        "rates": [
+          1.0,
+          0.85,
+          0.7
+        ],
+        "strength": 1.0
+      },
+      "response": {
+        "fit_digest": "ef7d46dddffc01df8acef50d1033d7d517070ba135b87462014c3e0696c31aa5",
+        "sha256": "000f5c737ef86a27cd8f51a56eccc501a9590698ece3030931e0330499dbff72"
+      },
+      "spectrum": null,
+      "steps": 20
+    },
+    "version": "pilotbind-lite-v1"
+  },
+  "protocol": "6038b753987ccada54bc19731b684c3685c6fd0a79c5dc74456b19aacf3b85a4",
+  "tuning": {
+    "all_safe": 79,
+    "attacks_q": [
+      0.17,
+      0.316,
+      0.453
+    ],
+    "batches": "96df7e8b1fc5efaee0760c36bf2c112f4e4886a7aaf602addd1ce4c007ed1606",
+    "benign6": 79,
+    "clean": [
+      0.554,
+      0.654,
+      0.823
+    ],
+    "edits": 398,
+    "edits_q": [
+      0.518,
+      0.625,
+      0.805
+    ],
+    "errors": [
+      [
+        27,
+        "blur3",
+        "channel_uncertain"
+      ],
+      [
+        27,
+        "clean",
+        "channel_uncertain"
+      ],
+      [
+        27,
+        "resize05",
+        "channel_uncertain"
+      ]
+    ],
+    "issue": 3.137,
+    "leaked_sources": 0,
+    "n": 80,
+    "pass": [
+      79,
+      80,
+      79,
+      80,
+      80,
+      79,
+      0,
+      0,
+      0
+    ],
+    "peak": 11.37,
+    "reasons": {
+      "channel_uncertain": 3
+    },
+    "selection": "ac816c395dcc2554ba93c34fc5c5e86dfb361a2079fdeea95753326c85e4e23d",
+    "variant": "response_three8fast",
+    "verify": 0.5,
+    "verify_clean": 0.501,
+    "views": {
+      "endpoint": 480
+    },
+    "wrong_id": 0
+  }
+}

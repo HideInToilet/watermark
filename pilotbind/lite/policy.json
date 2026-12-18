@@ -1,0 +1,27 @@
+{
+  "variant": {
+    "accept": 0.35,
+    "guard": false,
+    "recipe": {
+      "order": 2,
+      "previews": [
+        8,
+        8,
+        12
+      ],
+      "rates": [
+        1.0,
+        0.85,
+        0.7
+      ],
+      "strength": 1.0
+    },
+    "response": {
+      "fit_digest": "ef7d46dddffc01df8acef50d1033d7d517070ba135b87462014c3e0696c31aa5",
+      "sha256": "000f5c737ef86a27cd8f51a56eccc501a9590698ece3030931e0330499dbff72"
+    },
+    "spectrum": null,
+    "steps": 20
+  },
+  "version": "pilotbind-lite-v1"
+}

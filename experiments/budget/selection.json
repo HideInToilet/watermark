@@ -1,0 +1,70 @@
+{
+  "development": "faaa81c78861a38e5cc481e5990aa3efab38dc78d502331f97293f468a60b613",
+  "selected": "response_three8fast",
+  "tune": {
+    "response_core14": {
+      "batches": "69a87175b855824d9da49c9506cf2ebbff32abc7c15324570a20a2ab219de446",
+      "guided": 64,
+      "issue": 2.531,
+      "n": 80,
+      "name": "response_core14",
+      "response35": {
+        "all_safe": 78,
+        "clean": 78,
+        "edits": 395,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.5,
+      "wrong_id": 0
+    },
+    "response_one24fast": {
+      "batches": "34b3c29c030287a4cc33c4fa6e263ccd7630496417852d322694f8cd713b866f",
+      "guided": 74,
+      "issue": 2.746,
+      "n": 80,
+      "name": "response_one24fast",
+      "response35": {
+        "all_safe": 76,
+        "clean": 78,
+        "edits": 389,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.5,
+      "wrong_id": 0
+    },
+    "response_pair10": {
+      "batches": "5fb5120ff38bd23dde64a90eccdfda04cfeca6f39e0141685fa9681c771f26d5",
+      "guided": 60,
+      "issue": 2.393,
+      "n": 80,
+      "name": "response_pair10",
+      "response35": {
+        "all_safe": 73,
+        "clean": 75,
+        "edits": 380,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.5,
+      "wrong_id": 0
+    },
+    "response_three8fast": {
+      "batches": "96df7e8b1fc5efaee0760c36bf2c112f4e4886a7aaf602addd1ce4c007ed1606",
+      "guided": 78,
+      "issue": 3.137,
+      "n": 80,
+      "name": "response_three8fast",
+      "response35": {
+        "all_safe": 79,
+        "clean": 79,
+        "edits": 398,
+        "rewrites": 0,
+        "wrong_key": 0
+      },
+      "verify": 0.5,
+      "wrong_id": 0
+    }
+  }
+}
