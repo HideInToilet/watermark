@@ -2,6 +2,8 @@
 
 `watermark` 是论文主方法的独立仓库。签发器给 SD 2.1 生成的图片写入编号与内容特征。验证器只需要**待检图和签发方密钥**，可以在缺少生成提示词、签发草图和预期编号的情况下验证。
 
+**PilotBind Lite 实验交接**　[检查运行状态与日志](experiments/scale18/README.md) · [已核对的统计表](evidence/scale18) · [原有评测协议](experiments/budget/README.md)
+
 ## 主方法 PilotBind v2
 
 新图使用 [PilotBind v2](pilotbind/recovery/verified.py) 签发。每张图用同一个编号和同一帧做一次草图、四次内容更新，共生成五次。读取时从同一条反演轨迹恢复编号，再用分频带的导频估计核验 SSCD、DINOv2 全局与局部特征、低频亮度。只有返回 `Watermarked` 时，`authenticated_index` 才是通过认证的编号。

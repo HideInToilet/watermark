@@ -1,0 +1,5 @@
+/analysis/data/
+/analysis/tables/
+/server/*
+!/server/*.py
+!/server/sha256.txt
