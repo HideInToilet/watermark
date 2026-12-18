@@ -4,7 +4,7 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from experiments.budget import engine, preview, quality
+from experiments.budget import engine, preview, preview_report, quality
 from experiments.budget.develop import OPTIONS
 from experiments.budget.protocol import ARMS, CANDIDATE
 
@@ -31,6 +31,18 @@ class TestPreview(unittest.TestCase):
                 preview.require_common_reader(base, replace(control, steps=24))
             with self.assertRaisesRegex(ValueError, "Only the preview"):
                 preview.require_common_reader(base, base)
+
+    def test_timing_comparison_preserves_device_and_key(self):
+        batches = [{"first": i, "device": {"gpu": str(i // 100)}} for i in range(0, 500, 4)]
+        keys = [i // 20 for i in range(500)]
+        cards = {str(i): i for i in range(5)}
+        preview_report.copair(keys, cards, batches, batches)
+        bad = [*batches[:-1], {"first": 496, "device": {"gpu": "0"}}]
+        for group in (batches[1:], batches[::-1], bad):
+            with self.assertRaises(ValueError):
+                preview_report.copair(keys, cards, batches, group)
+        with self.assertRaises(ValueError):
+            preview_report.copair([-1, *keys[1:]], cards, batches, batches)
 
     def test_shared_issuer_domain(self):
         with patch("experiments.budget.panel.issuer", side_effect=lambda key, r, wrong: (key, wrong)):
