@@ -1,0 +1,54 @@
+{
+  "gspp_s": {
+    "all8": 292,
+    "clean": 500,
+    "controls": 1000,
+    "cutoff": 208.0,
+    "design": "b3fe648a4113a5f27a1cd8f8d8301575437c916ec47a211ef56ea16b0563741a",
+    "distinct": 40,
+    "errors": 0,
+    "normal": 2860,
+    "old_null": "d984100da740f810184ba3ddcb69e5c871f53b4cb2d329892909eb8884b87971",
+    "old_scores": "6082e5a13f9c589fdfe42d7e008a27e8059504329c4c1de2c1b97f861b3feb22",
+    "rewrites": 205
+  },
+  "pilotbind_lite": {
+    "all8": 486,
+    "clean": 499,
+    "controls": 1000,
+    "cutoff": 0.4493044012080172,
+    "design": "b3fe648a4113a5f27a1cd8f8d8301575437c916ec47a211ef56ea16b0563741a",
+    "distinct": 3984,
+    "errors": 0,
+    "normal": 2987,
+    "old_null": "d67e1df32cf28a45eb736b9e3cd68e9a374b0631ff2b86280252fa701be45f26",
+    "old_scores": "4a67c5990ab43427632e40eba6fad6864ff81b405b55fb9dee255fab39b36d01",
+    "rewrites": 17
+  },
+  "seal": {
+    "all8": 160,
+    "clean": 488,
+    "controls": 1000,
+    "cutoff": 5.0,
+    "design": "b3fe648a4113a5f27a1cd8f8d8301575437c916ec47a211ef56ea16b0563741a",
+    "distinct": 403,
+    "errors": 0,
+    "normal": 2381,
+    "old_null": "1e34131eadd1521d4ad9f739ddf0a4f55658f84edf2ae020f26deb3d7dbd5bd6",
+    "old_scores": "38b204422ee02bdad18f83181f7005d50c763a33107a208376cb644045518ea0",
+    "rewrites": 88
+  },
+  "tripwire_gspp": {
+    "all8": 454,
+    "clean": 492,
+    "controls": 1000,
+    "cutoff": -29.48525823257476,
+    "design": "b3fe648a4113a5f27a1cd8f8d8301575437c916ec47a211ef56ea16b0563741a",
+    "distinct": 2673,
+    "errors": 0,
+    "normal": 2909,
+    "old_null": "5fb7495dbeb6479938cad67f452234f8066ce032f6ce00c94dd17198c3c61c63",
+    "old_scores": "231a15ed19409992d3ffce33fb9ea7d891dee3b5fab9bdfaaf996d35177d6385",
+    "rewrites": 16
+  }
+}

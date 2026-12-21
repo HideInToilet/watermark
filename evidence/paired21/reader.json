@@ -1,0 +1,1 @@
+{"reader":"ef9ac430b405326fbcccdcd4257d6b0795642bef0fdbec75e6f8d3fe6fbaeb16","reads":{"pilotbind_lite":[20,50],"tripwire_gspp":[50]},"release":"51dccc3e2c6816509aa402ce0286bfc4210a7969df87b0303a1457f7ac619ea9","surrogate":"SD 1.5 inversion and regeneration","tasks":["clean","jpeg70","blur3","noise001","median7","resize05","reprompt_sd21","reprompt_full15","wrong_key","unsigned"]}
