@@ -1,0 +1,11 @@
+mode,feature,joint50,gained50,gain_groups,already_joint20,lost50,blocked50,already_rejected20,joint20,gained20,lost20,joint20_only,joint50_only,missed_both
+calibrate_normal,image,491,1,1,1,0,1,1,497,0,0,8,1,3
+calibrate_normal,main,492,2,2,2,0,3,3,497,0,0,8,1,3
+calibrate_normal,core,493,3,2,3,0,4,4,497,0,0,8,1,3
+calibrate_normal,full,493,3,2,3,0,4,4,497,0,0,8,1,3
+calibrate_normal,permuted,491,1,1,1,0,1,1,497,0,0,8,1,3
+fit_old_joint,image,490,0,0,0,0,0,0,497,0,0,8,1,3
+fit_old_joint,main,493,3,2,3,0,4,4,497,0,0,8,1,3
+fit_old_joint,core,492,2,2,2,0,3,3,497,0,0,8,1,3
+fit_old_joint,full,493,3,2,3,0,4,4,497,0,0,8,1,3
+fit_old_joint,permuted,492,2,2,2,0,3,3,497,0,0,8,1,3

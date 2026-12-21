@@ -1,0 +1,25 @@
+{
+  "calibration_sha256": "79ce5c5e7d9693c8f98bb16d1e662e1b82d96d2ce461da04f4b7f35380a01cef",
+  "file": "observations.csv.gz",
+  "input_sha256": {
+    "fair_cases.csv": "783918729e19ad473f402791e3060b8e93ea66aa1515b8a2fe570d9111617c80",
+    "fair_controls.csv": "b76628c834a23f58562ccf7b7cbe5e3324f6ccf428ce62ea9576a0100178a4d2",
+    "fair_plan.json": "d4795574871c3685d7330b9bb5ba6c80ca2707105567f6aadd32344ba1a4d3ae",
+    "imprint2.csv": "aee5c6145391e0f24dbc069b2169c4fd62c2cfc57dc04dd5b8a52bc3278e9eaa",
+    "imprint50.csv": "c3f68b746543a0f88155cf0bcd473820097b17dcbe89171577657d7e106ccab5",
+    "lite_id50.csv": "d33c1c1a5867246025b0ca61ddbea60d68e8ff56ae44007312044b9b3470cb93",
+    "scalar_thresholds.json": "749fe6c76d6a16ba8ed102d825e53e55a13a578889d86175bc86eb7367b1c7e3"
+  },
+  "n_blocks": 25,
+  "n_null": 1000,
+  "n_pairs": 100,
+  "n_sources": 500,
+  "raw_sha256": "6de9a49eae662541bd775472b14730ffecc0ca0e0bc1c6cfacd658313ee97051",
+  "schema": 3,
+  "thresholds": {
+    "gspp_s": 208.0,
+    "pilotbind_lite": 0.4493044012080172,
+    "seal": 5.0,
+    "tripwire_gspp": -29.48525823257476
+  }
+}

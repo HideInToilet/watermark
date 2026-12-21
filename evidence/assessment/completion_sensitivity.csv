@@ -1,0 +1,9 @@
+scenario,threshold_scope,cutoffs,sources,lite_pessimistic,tw_optimistic,gap
+archived,pooled,1,500,479,472,7
+archived,domain,2,500,479,474,5
+archived,issuer,25,500,479,483,-4
+archived,release,500,500,479,495,-16
+absolute_replay_envelope,pooled,1,500,479,472,7
+absolute_replay_envelope,domain,2,500,479,474,5
+absolute_replay_envelope,issuer,25,500,479,483,-4
+absolute_replay_envelope,release,500,500,479,495,-16
