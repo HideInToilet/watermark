@@ -1,0 +1,120 @@
+{
+  "reprompt_full15": {
+    "means": {
+      "pilotbind_lite": {
+        "clean_image": 0.5769008656144142,
+        "source": 0.07341385606024414,
+        "target": 0.25737932821363213,
+        "target_above_source": 995,
+        "target_gain": 999
+      },
+      "tripwire_gspp": {
+        "clean_image": 0.5780559620410204,
+        "source": 0.07242053422494792,
+        "target": 0.2593737360164523,
+        "target_above_source": 997,
+        "target_gain": 1000
+      }
+    },
+    "paired_diagnostics": {
+      "both": {
+        "accepted": {
+          "common": {
+            "pilotbind_lite": 10,
+            "tripwire_gspp": 13
+          },
+          "native": {
+            "pilotbind_lite": 2,
+            "tripwire_gspp": 69
+          }
+        },
+        "n": 992
+      },
+      "target_above_source": {
+        "accepted": {
+          "common": {
+            "pilotbind_lite": 11,
+            "tripwire_gspp": 14
+          },
+          "native": {
+            "pilotbind_lite": 3,
+            "tripwire_gspp": 70
+          }
+        },
+        "n": 993
+      },
+      "target_gain": {
+        "accepted": {
+          "common": {
+            "pilotbind_lite": 12,
+            "tripwire_gspp": 14
+          },
+          "native": {
+            "pilotbind_lite": 2,
+            "tripwire_gspp": 72
+          }
+        },
+        "n": 999
+      }
+    }
+  },
+  "reprompt_sd21": {
+    "means": {
+      "pilotbind_lite": {
+        "clean_image": 0.5713526993989945,
+        "source": 0.0699577953084372,
+        "target": 0.25992706695199014,
+        "target_above_source": 1000,
+        "target_gain": 1000
+      },
+      "tripwire_gspp": {
+        "clean_image": 0.5734598461091518,
+        "source": 0.06958509728265926,
+        "target": 0.2600910135060549,
+        "target_above_source": 998,
+        "target_gain": 999
+      }
+    },
+    "paired_diagnostics": {
+      "both": {
+        "accepted": {
+          "common": {
+            "pilotbind_lite": 10,
+            "tripwire_gspp": 15
+          },
+          "native": {
+            "pilotbind_lite": 6,
+            "tripwire_gspp": 67
+          }
+        },
+        "n": 998
+      },
+      "target_above_source": {
+        "accepted": {
+          "common": {
+            "pilotbind_lite": 10,
+            "tripwire_gspp": 15
+          },
+          "native": {
+            "pilotbind_lite": 6,
+            "tripwire_gspp": 67
+          }
+        },
+        "n": 998
+      },
+      "target_gain": {
+        "accepted": {
+          "common": {
+            "pilotbind_lite": 10,
+            "tripwire_gspp": 15
+          },
+          "native": {
+            "pilotbind_lite": 6,
+            "tripwire_gspp": 68
+          }
+        },
+        "n": 999
+      }
+    }
+  }
+}

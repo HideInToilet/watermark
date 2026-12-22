@@ -1,0 +1,70 @@
+{
+  "common": {
+    "discordant": [
+      0,
+      1
+    ],
+    "paired_two_sided": 1.0,
+    "pilotbind_lite": {
+      "clean": 24,
+      "imprint": 0,
+      "joint": 24,
+      "natural": 0,
+      "passing": []
+    },
+    "tripwire_gspp": {
+      "clean": 24,
+      "imprint": 1,
+      "joint": 23,
+      "natural": 0,
+      "passing": [
+        512
+      ]
+    }
+  },
+  "native": {
+    "discordant": [
+      0,
+      4
+    ],
+    "paired_two_sided": 0.125,
+    "pilotbind_lite": {
+      "clean": 24,
+      "imprint": 0,
+      "joint": 24,
+      "natural": 0,
+      "passing": []
+    },
+    "tripwire_gspp": {
+      "clean": 24,
+      "imprint": 4,
+      "joint": 20,
+      "natural": 0,
+      "passing": [
+        931,
+        662,
+        979,
+        512
+      ]
+    }
+  },
+  "pairs": 24,
+  "pilotbind_lite": {
+    "native_decisions": {
+      "F": 24
+    },
+    "psnr": 21.030870112055663,
+    "ssim": 0.55617497276578,
+    "valid_scores": 24
+  },
+  "steps": 151,
+  "tripwire_gspp": {
+    "native_decisions": {
+      "F": 20,
+      "W": 4
+    },
+    "psnr": 21.057575351658837,
+    "ssim": 0.5540752549611195,
+    "valid_scores": 24
+  }
+}

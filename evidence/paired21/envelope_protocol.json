@@ -1,0 +1,14 @@
+{
+  "reader": "5228e0ad9be9869def7c5f125e6fa25f3bf002e324ee74b092c8a805dbc0085c",
+  "purpose": "Supplementary robustness analysis. The registered joint endpoint and Holm family are unchanged.",
+  "primary_supplement": "Frozen Lite common rule minus best Tripwire common scalar threshold chosen separately after seeing all 20 sources in each of the 50 issuer groups. No constraint from controls. Missing scores reject.",
+  "ci": "If paired groups are independent, a one-sided 95% lower bound for the equally weighted mean expected difference is exp((sum(log(1+d_j))+log(.05))/50)-1, d_j being the paired fractional group difference. Return -1 when a difference equals -1.",
+  "diagnostics": [
+    "Perfect decisions on all Tripwire missing scores",
+    "Single optimum and minimum edits for a tie per table, two missing-score treatments",
+    "Per-source separability ceiling",
+    "Target cosine above source cosine on both systems for the same rewrite",
+    "Target cosine gains relative to the original RGB on both systems"
+  ],
+  "nuance": "The oracle uses labels and never acts as a deployable reader. The independence calculation is separate from the pre-registered confirmatory tests."
+}
