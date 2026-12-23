@@ -25,3 +25,9 @@ cache/
 *.sqlite*
 /experiments/budget/response*.json
 /evidence/budget/response*.json.gz
+.env.*
+!.env.example
+outputs/
+/evidence/assessment/pilotbind-audit.zip
+/figures/coverage.png
+/figures/decisions.png

@@ -11,7 +11,7 @@ class AssessmentTests(unittest.TestCase):
         rows, limits = a.records()
         base = a.old_originals()
         counted = a.imprint_points(rows, limits, base)
-        text = (a.ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        text = (a.ROOT / "docs" / "assessment.md").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(counted), 4)
         for line in counted:
             self.assertEqual(text.count(line), 1)
@@ -39,7 +39,7 @@ class AssessmentTests(unittest.TestCase):
 
     def test_table(self):
         records, limits = a.records()
-        lines = (a.ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        lines = (a.ROOT / "docs" / "assessment.md").read_text(encoding="utf-8").splitlines()
         for row in a.report(records, limits) + a.attribution(records, limits):
             self.assertEqual(lines.count(row), 1)
         self.assertEqual(len(records), 22600)
@@ -48,7 +48,7 @@ class AssessmentTests(unittest.TestCase):
         records, _ = a.records()
         calibration = a.old_originals()
         self.assertEqual(len(calibration), 6000)
-        lines = (a.ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        lines = (a.ROOT / "docs" / "assessment.md").read_text(encoding="utf-8").splitlines()
         rows = a.clean_policy(records, calibration)
         for row in rows:
             self.assertEqual(lines.count(row), 1)

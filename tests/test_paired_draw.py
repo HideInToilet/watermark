@@ -6,7 +6,7 @@ from experiments.visual_quality import paired_draw as q
 class PairedDrawTest(unittest.TestCase):
     def test_table(self):
         results = q.summarize(q.load())
-        text = (q.ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        text = (q.ROOT / "docs" / "assessment.md").read_text(encoding="utf-8").splitlines()
         for line in q.lines(results):
             self.assertEqual(text.count(line), 1)
         self.assertEqual(len(results), 5)

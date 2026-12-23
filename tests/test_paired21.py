@@ -34,6 +34,21 @@ class Paired21Test(unittest.TestCase):
         pos=extra["positions"]
         self.assertEqual((len(pos),len({i//20 for i in pos}),sum(i%2 for i in pos)),(24,24,12))
 
+    def test_published_panel(self):
+        panel = json.loads((a.ROOT / "paired.json").read_bytes())["all"]["common"]
+        lines = (a.ROOT.parents[1] / "README.md").read_text(encoding="utf-8").splitlines()
+        for key, label, arrow in (
+            ("normal_total", "正常图通过", " ↑"),
+            ("rewrite_total", "改写误放", " ↓"),
+            ("keep", "同一来源六项正常图全部通过", " ↑"),
+            ("joint", "联合成功", " ↑"),
+            ("strict", "联合成功且八次编号正确、两次改写都有有效分数", " ↑"),
+        ):
+            row = panel[key]
+            line = (f"| {label} /{row['denominator']:,}{arrow} | "
+                    f"{row['lite']:,} | {row['tripwire']:,} |")
+            self.assertEqual(lines.count(line), 1, key)
+
     def test_randomization(self):
         for observed in ([0], [1,0,1,-2,2], [3,-1,0,1,5,-2], [-1]*10):
             seen=abs(sum(observed))

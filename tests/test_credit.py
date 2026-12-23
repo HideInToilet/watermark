@@ -78,7 +78,7 @@ class CreditTests(unittest.TestCase):
     def test_replay(self):
         bank, cut = a.records()
         rows = c.report(bank, cut)
-        doc = (a.ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        doc = (a.ROOT / "docs" / "assessment.md").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(rows), 3)
         for line in rows:
             self.assertEqual(doc.count(line), 1)
